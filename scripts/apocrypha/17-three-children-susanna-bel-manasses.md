@@ -8,8 +8,8 @@ the Lord to bless Him. Catholic and Orthodox Bibles read it within Daniel.
 ## 1 | Azariah's prayer and the song in the furnace
 
 {1} They walked in the midst of the fire, praising God and blessing the Lord.
-{2} Then Azariah stood up and prayed in this way; opening his mouth in the midst
-of the fire, he said:
+[Daniel 3:23–25] {2} Then Azariah stood up and prayed in this way; opening his
+mouth in the midst of the fire, he said: [Daniel 1:6–7]
 
 > {3} "Blessed are You, O Lord God of our fathers,
 > and Your name is worthy to be praised and glorified forevermore.
@@ -21,7 +21,7 @@ of the fire, he said:
 > You have carried out true judgment;
 > for in truth and judgment You brought all these things on us because of our sins.
 >
-> {6} For we have sinned and done wrong, departing from You.
+> {6} For we have sinned and done wrong, departing from You. [Daniel 9:5]
 > {7} In all things we have trespassed;
 > we have not obeyed Your commandments or kept them,
 > nor done as You commanded us, so that it might go well with us.
@@ -42,14 +42,14 @@ of the fire, he said:
 > and for the sake of Israel Your holy one,
 > {13} to whom You spoke and promised
 > that You would multiply their offspring like the stars of heaven,
-> and like the sand that lies on the seashore.
+> and like the sand that lies on the seashore. [Genesis 22:17]
 >
 > {14} For we, O Lord, have become less than any nation,
 > and are brought low this day in all the world because of our sins.
 > {15} At this time there is no prince, or prophet, or leader,
 > no burnt offering or sacrifice, no oblation or incense,
-> no place to sacrifice before You and to find mercy.
-> {16} Yet with a contrite heart and a humble spirit let us be accepted.
+> no place to sacrifice before You and to find mercy. [Hosea 3:4]
+> {16} Yet with a contrite heart and a humble spirit let us be accepted. [Psalm 51:16–17]
 > {17} As though it were with burnt offerings of rams and bulls,
 > and with tens of thousands of fat lambs,
 > so let our sacrifice be in Your sight this day,
@@ -67,16 +67,16 @@ of the fire, he said:
 > {21} let them be disgraced in all their power and might,
 > and let their strength be broken;
 > {22} and let them know that You are God, the only God,
-> glorious over the whole world."
+> glorious over the whole world." [Psalm 83:17–18]
 
 {23} Now the king's servants who had put them in did not stop heating the
-furnace with resin, pitch, tow, and kindling, {24} so that the flame streamed
-out above the furnace forty-nine cubits. {25} It spread out and burned those
-Chaldeans it found around the furnace. {26} But the angel of the Lord came down
-into the furnace together with Azariah and his companions, and drove the flame
-of the fire out of the furnace, {27} and made the midst of the furnace as though
-a moist wind were whistling through it, so that the fire did not touch them at
-all, nor hurt them, nor trouble them.
+furnace with resin, pitch, tow, and kindling, [Daniel 3:19–22] {24} so that the
+flame streamed out above the furnace forty-nine cubits. {25} It spread out and
+burned those Chaldeans it found around the furnace. {26} But the angel of the
+Lord came down into the furnace together with Azariah and his companions, and
+drove the flame of the fire out of the furnace, [Daniel 3:27–28] {27} and made
+the midst of the furnace as though a moist wind were whistling through it, so
+that the fire did not touch them at all, nor hurt them, nor trouble them.
 
 {28} Then the three, as with one mouth, praised and glorified and blessed God in
 the furnace, saying:
@@ -95,7 +95,7 @@ the furnace, saying:
 > and above all to be praised and glorified forever.
 >
 > {35} Bless the Lord, all you works of the Lord;
-> praise and exalt Him above all forever.
+> praise and exalt Him above all forever. [Psalm 103:20–22; Psalm 148:1–12]
 > {36} Bless the Lord, you heavens;
 > praise and exalt Him above all forever.
 > {37} Bless the Lord, you angels of the Lord;
@@ -166,7 +166,7 @@ the furnace, saying:
 > and delivered us out of the midst of the furnace and the burning flame;
 > out of the midst of the fire He has delivered us.
 > {67} Give thanks to the Lord, for He is gracious,
-> for His mercy endures forever.
+> for His mercy endures forever. [Psalm 136:1–2]
 > {68} All you who worship the Lord, bless the God of gods;
 > praise Him and give Him thanks,
 > for His mercy endures forever."
@@ -240,8 +240,8 @@ and mother, her children, and all her relatives.
 {32} These wicked men ordered her face to be uncovered (for she was veiled), so
 that they might have their fill of her beauty. {33} So her friends and all who
 saw her wept. {34} Then the two elders stood up in the midst of the people and
-laid their hands on her head. {35} Weeping, she looked up toward heaven, for her
-heart trusted in the Lord.
+laid their hands on her head. [Leviticus 24:14] {35} Weeping, she looked up
+toward heaven, for her heart trusted in the Lord.
 
 {36} The elders said, "As we were walking in the garden alone, this woman came
 in with two maids, shut the garden doors, and sent the maids away. {37} Then a
@@ -251,7 +251,7 @@ them. {39} When we saw them together, we could not hold the man, for he was
 stronger than we, and he opened the door and leaped out. {40} But we took hold
 of this woman and asked who the young man was, and she would not tell us. These
 things we testify." {41} The assembly believed them, since they were elders and
-judges of the people, and they condemned her to death.
+judges of the people, and they condemned her to death. [Deuteronomy 17:6]
 
 {42} Then Susanna cried out with a loud voice and said, "O everlasting God, You
 who know what is hidden, and know all things before they come to be, {43} You
@@ -277,11 +277,11 @@ will examine them."
 said to him, "You who have grown old in wickedness, now the sins that you
 committed in the past have come to light. {53} For you have given false
 judgments, condemning the innocent and letting the guilty go free, though the
-Lord says, 'You shall not put the innocent and righteous to death.' {54} Now
-then, if you saw her, tell me: under what tree did you see them being intimate
-with each other?" He answered, "Under a mastic tree." {55} And Daniel said,
-"Very well! You have lied against your own head; for even now the angel of God
-has received the sentence from God to cut you in two."
+Lord says, 'You shall not put the innocent and righteous to death.'
+[Exodus 23:7] {54} Now then, if you saw her, tell me: under what tree did you
+see them being intimate with each other?" He answered, "Under a mastic tree."
+{55} And Daniel said, "Very well! You have lied against your own head; for even
+now the angel of God has received the sentence from God to cut you in two."
 
 {56} Then he put him aside and ordered the other to be brought, and said to him,
 "You offspring of Canaan, and not of Judah, beauty has deceived you, and lust
@@ -298,7 +298,7 @@ saves those who trust in Him. {61} They rose up against the two elders, for
 Daniel had convicted them of false witness out of their own mouths; {62} and
 according to the law of Moses they did to them what they had maliciously
 intended to do to their neighbor, and they put them to death. So innocent blood
-was saved that day.
+was saved that day. [Deuteronomy 19:16–19]
 
 {63} Therefore Chelcias and his wife praised God for their daughter Susanna,
 together with Joacim her husband and all the relatives, because nothing shameful
@@ -316,18 +316,19 @@ the Greek it is part of Daniel; Catholic Bibles read it as Daniel 14.
 
 {1} King Astyages was gathered to his fathers, and Cyrus of Persia received his
 kingdom. {2} Daniel was a companion of the king, and was honored above all his
-friends.
+friends. [Daniel 6:28]
 
 {3} Now the Babylonians had an idol called Bel, and every day they spent on him
 twelve great measures of fine flour, forty sheep, and six vessels of wine.
-{4} The king worshiped it and went daily to bow down before it, but Daniel
-worshiped his own God. And the king said to him, "Why do you not worship Bel?"
-{5} He answered, "Because I may not worship idols made with hands, but the
-living God, who created heaven and earth and has sovereignty over all flesh."
-{6} Then the king said to him, "Do you not think that Bel is a living god? Do
-you not see how much he eats and drinks every day?" {7} Then Daniel smiled and
-said, "O king, do not be deceived; for this is only clay inside and bronze
-outside, and it has never eaten or drunk anything."
+[Isaiah 46:1; Jeremiah 51:44] {4} The king worshiped it and went daily to bow
+down before it, but Daniel worshiped his own God. And the king said to him, "Why
+do you not worship Bel?" {5} He answered, "Because I may not worship idols made
+with hands, but the living God, who created heaven and earth and has sovereignty
+over all flesh." [Psalm 115:4; Jeremiah 10:10–11] {6} Then the king said to him,
+"Do you not think that Bel is a living god? Do you not see how much he eats and
+drinks every day?" {7} Then Daniel smiled and said, "O king, do not be deceived;
+for this is only clay inside and bronze outside, and it has never eaten or drunk
+anything."
 
 {8} So the king was angry, and he called for his priests and said to them, "If
 you do not tell me who it is that devours these provisions, you will die.
@@ -379,29 +380,29 @@ Bel, he has killed the dragon, and he has put the priests to death." {29} So
 they came to the king and said, "Hand Daniel over to us, or else we will destroy
 you and your household." {30} When the king saw that they were pressing him
 hard, he was forced to hand Daniel over to them, {31} and they threw him into
-the lions' den, where he was six days. {32} In the den there were seven lions,
-and every day they had been given two carcasses and two sheep; but now these
-were not given to them, so that they would devour Daniel.
+the lions' den, where he was six days. [Daniel 6:14–16] {32} In the den there
+were seven lions, and every day they had been given two carcasses and two sheep;
+but now these were not given to them, so that they would devour Daniel.
 
 {33} Now there was in Judea a prophet named Habakkuk, who had made stew and
 broken bread into a bowl, and was going into the field to bring it to the
-reapers. {34} But the angel of the Lord said to Habakkuk, "Go, take the meal
-that you have to Babylon, to Daniel, who is in the lions' den." {35} Habakkuk
-said, "Lord, I have never seen Babylon, and I do not know where the den is."
-{36} Then the angel of the Lord took him by the crown of his head, and carried
-him by the hair of his head, and by the force of his spirit set him down in
-Babylon over the den. {37} And Habakkuk cried out, "Daniel, Daniel, take the
-meal that God has sent you." {38} Daniel said, "You have remembered me, O God,
-and You have not forsaken those who seek You and love You." {39} So Daniel got
-up and ate; and the angel of the Lord immediately set Habakkuk back in his own
-place.
+reapers. [Habakkuk 1:1] {34} But the angel of the Lord said to Habakkuk, "Go,
+take the meal that you have to Babylon, to Daniel, who is in the lions' den."
+{35} Habakkuk said, "Lord, I have never seen Babylon, and I do not know where
+the den is." {36} Then the angel of the Lord took him by the crown of his head,
+and carried him by the hair of his head, and by the force of his spirit set him
+down in Babylon over the den. [Ezekiel 8:3] {37} And Habakkuk cried out,
+"Daniel, Daniel, take the meal that God has sent you." {38} Daniel said, "You
+have remembered me, O God, and You have not forsaken those who seek You and love
+You." {39} So Daniel got up and ate; and the angel of the Lord immediately set
+Habakkuk back in his own place.
 
 {40} On the seventh day the king went to mourn for Daniel. When he came to the
-den, he looked in, and there Daniel was, sitting. {41} Then the king cried out
-with a loud voice, saying, "Great are You, O Lord God of Daniel, and there is no
-other besides You!" {42} And he drew him out, and threw those who had been the
-cause of his ruin into the den, and they were devoured in a moment before his
-eyes.
+den, he looked in, and there Daniel was, sitting. [Daniel 6:19–24] {41} Then the
+king cried out with a loud voice, saying, "Great are You, O Lord God of Daniel,
+and there is no other besides You!" {42} And he drew him out, and threw those
+who had been the cause of his ruin into the den, and they were devoured in a
+moment before his eyes.
 
 # The Prayer of Manasses
 
@@ -414,7 +415,7 @@ in an appendix.
 ## 1 | Manasseh's prayer of repentance
 
 > {1} O Lord, Almighty God of our fathers,
-> of Abraham, Isaac, and Jacob, and of their righteous offspring;
+> of Abraham, Isaac, and Jacob, and of their righteous offspring; [2 Chronicles 33:11–13, 18–19]
 > {2} You who made heaven and earth with all their array;
 > {3} who bound the sea by the word of Your command;
 > who shut up the deep and sealed it by Your terrible and glorious name;
@@ -428,12 +429,12 @@ in an appendix.
 > You, O Lord, according to Your great goodness,
 > have promised repentance and forgiveness to those who have sinned against You,
 > and in Your infinite mercies You have appointed repentance for sinners,
-> so that they may be saved.
+> so that they may be saved. [Joel 2:13; Jonah 4:2]
 >
 > {8} You therefore, O Lord, who are the God of the just,
 > have not appointed repentance for the just,
 > for Abraham, and Isaac, and Jacob, who have not sinned against You;
-> but You have appointed repentance for me, who am a sinner.
+> but You have appointed repentance for me, who am a sinner. [Luke 5:32]
 > {9} For I have sinned more than the number of the sands of the sea.
 > My transgressions, O Lord, are multiplied; my transgressions are multiplied,
 > and I am not worthy to look up and see the height of heaven
@@ -442,12 +443,12 @@ in an appendix.
 > so that I cannot lift up my head, and have no release;
 > for I have provoked Your wrath and done evil before You.
 > I did not do Your will, nor did I keep Your commandments;
-> I have set up abominations and multiplied offenses.
+> I have set up abominations and multiplied offenses. [2 Chronicles 33:2–7]
 >
 > {11} Now therefore I bend the knee of my heart,
 > pleading with You for grace.
 > {12} I have sinned, O Lord, I have sinned,
-> and I acknowledge my iniquities.
+> and I acknowledge my iniquities. [Psalm 51:3]
 > {13} Therefore I humbly plead with You: forgive me, O Lord, forgive me,
 > and do not destroy me with my iniquities.
 > Do not be angry with me forever by storing up evil for me,
