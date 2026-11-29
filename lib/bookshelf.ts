@@ -98,6 +98,17 @@ export const SHELF: ShelfBook[] = [
     unit: "canto",
   },
   {
+    slug: "book-of-enoch",
+    title: "The Book of Enoch",
+    subtitle: "1 Enoch, in modern English",
+    author: "After R. H. Charles’s translation (1917)",
+    lang: "en",
+    blurb: {
+      en: "The ancient book of Enoch, who walked with God: the fall of the Watchers, Enoch’s journeys through heaven and earth, his visions of the Son of Man and the judgment to come, the laws of the sun, moon and stars, and his last words to his children. The Letter of Jude quotes it, though most churches do not count it as Scripture. R. H. Charles’s translation of 1917 in modern English, verse for verse, with nothing added and nothing taken away.",
+      es: "El antiguo libro de Enoc, el que caminó con Dios: la caída de los Vigilantes, los viajes de Enoc por el cielo y la tierra, sus visiones del Hijo del Hombre y del juicio venidero, las leyes del sol, la luna y las estrellas, y sus últimas palabras a sus hijos. La Epístola de Judas lo cita, aunque la mayoría de las iglesias no lo cuentan como Escritura. La traducción de R. H. Charles de 1917 en inglés moderno, versículo por versículo, sin añadir ni quitar nada.",
+    },
+  },
+  {
     slug: "sion",
     title: "Sion",
     author: "Jack Malachuk",

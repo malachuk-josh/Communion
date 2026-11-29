@@ -107,7 +107,7 @@ for the angel who went with me made their names known to me and showed me all
 the hidden things.
 
 {3} And I heard the voices of those four presences as they uttered praises
-before the Lord of glory. {4} The first voice blesses the Lord of Spirits
+before the Lord of Glory. {4} The first voice blesses the Lord of Spirits
 forever and ever. {5} And the second voice I heard blessing the Elect One and
 the chosen ones who depend on the Lord of Spirits. {6} And the third voice I
 heard praying and interceding for those who dwell on the earth, and pleading in

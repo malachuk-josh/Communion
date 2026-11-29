@@ -275,7 +275,7 @@ the Lord of Spirits, and say:
 
 > "Blessed is the Lord of Spirits and the Lord of kings,
 > and the Lord of the mighty and the Lord of the rich,
-> and the Lord of glory and the Lord of wisdom.
+> and the Lord of Glory and the Lord of wisdom.
 >
 > {3} Splendid in every secret thing is Your power from generation to generation,
 > and Your glory forever and ever.

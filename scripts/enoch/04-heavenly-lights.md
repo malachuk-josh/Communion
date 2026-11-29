@@ -191,7 +191,7 @@ portal. And the exactness of the year is accomplished through its three hundred
 and sixty-four separate stations.
 
 {3} The angel Uriel showed me the signs and the times and the years and the
-days: Uriel, whom the Lord of glory has set forever over all the lights of
+days: Uriel, whom the Lord of Glory has set forever over all the lights of
 heaven, in heaven and in the world, so that they should rule on the face of
 heaven and be seen on the earth, and be leaders for the day and the night,
 that is, the sun, moon and stars, and all the ministering creatures that make
@@ -388,7 +388,7 @@ them, and understood everything. I read the book of all the deeds of mankind,
 and of all the children of flesh who will be on the earth to the remotest
 generations.
 
-> {3} At once I blessed the great Lord, the King of glory forever,
+> {3} At once I blessed the great Lord, the King of Glory forever,
 > because He has made all the works of the world,
 > and I praised the Lord because of His patience,
 > and blessed Him because of the children of men.

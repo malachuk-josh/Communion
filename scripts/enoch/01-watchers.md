@@ -142,7 +142,7 @@ who came down in the days of Jared on the summit of Mount Hermon, and they
 called it Mount Hermon because they had sworn and bound themselves by mutual
 curses upon it.
 
-{7} These are the names of their leaders: Semiazaz, their leader, Arakiba,
+{7} These are the names of their leaders: Semjaza, their leader, Arakiba,
 Rameel, Kokabiel, Tamiel, Ramiel, Danel, Ezeqeel, Baraqijal, Asael, Armaros,
 Batarel, Ananel, Zaqiel, Samsapeel, Satarel, Turel, Jomjael, Sariel. {8} These
 are their chiefs of tens.
@@ -324,8 +324,8 @@ righteousness and to reprimand the heavenly Watchers.
 the eternal Watchers, in accordance with the command of the Holy Great One in
 that vision. {2} I saw in my sleep what I will now tell with a tongue of flesh
 and with the breath of my mouth, which the Great One has given to people to
-converse with and to understand with the heart. {3} As He has created man and
-given him the power of understanding the word of wisdom, so He has created me
+converse with and to understand with the heart. {3} As He has created and given
+to man the power of understanding the word of wisdom, so He has created me
 also and given me the power of reprimanding the Watchers, the children of
 heaven. {4} I wrote out your petition, and in my vision it appeared thus: that
 your petition will not be granted to you throughout all the days of eternity,
@@ -397,7 +397,7 @@ dwelling.
 {8} "'And now the giants, who are produced from the spirits and flesh, will be
 called evil spirits on the earth, and on the earth will be their dwelling.
 {9} Evil spirits have come out from their bodies; because they are born from
-men, and from the holy Watchers is their beginning and primal origin, they will
+men, and from the holy Watchers is their beginning and primal origin; they will
 be evil spirits on earth, and evil spirits they will be called. {10} As for the
 spirits of heaven, in heaven will be their dwelling; but as for the spirits of
 the earth, which were born on the earth, on the earth will be their dwelling.

@@ -24,6 +24,10 @@
 - Each era told on its map: the realms of the age shaded, its journeys drawn faint, its passages lighting where they happened, and "Play this era" stepping through its story with the ways travelled drawn on (written in `scripts/era-story.mjs`; `node scripts/build-era-story.mjs` checks every place and verse and writes `public/maps/era-story.json`, `journey-story.json` and `timeline.json`)
 - A timeline of the whole Bible, from Creation to Patmos: a ribbon of the eras pinned at the top, tapped or dragged to travel through time; 74 moments down a line, each opening to what happened, its verse, its era's map at that very step, its journey, and The Word; and the chapter you are reading, placed among them
 
+### 📚 Bookshelf
+- Books to read beside Scripture, each with its contents, its pictures and a download for offline reading: Bunyan's Pilgrim's Progress (both parts) and Holy War retold in modern English, Milton's Paradise Lost in modern verse, Dante in Longfellow's translation, Sion, a novel, and the Book of Enoch
+- The Book of Enoch (1 Enoch) in modern English, verse for verse after R. H. Charles's translation of 1917, under its five books, with Charles's chapter and verse numbers; written in `scripts/enoch/` and built by `node scripts/build-enoch.mjs`, which checks every chapter's verses against Charles's
+
 ### ✨ AI (Claude, by Anthropic), turned on per reader
 - Ask about a verse, from Compare
 - Ask the scholars, from Commentary: seven teachers of the church, answered in their manner
