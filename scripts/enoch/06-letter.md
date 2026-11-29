@@ -57,7 +57,7 @@ his relatives. {3} And he spoke to all the children of righteousness and said:
 > and will perish in wrath and in grievous judgment forever.
 >
 > {10} "And the righteous will arise from their sleep,
-> and wisdom will arise and be given to them.
+> and wisdom will arise and be given to them. [Daniel 12:2]
 
 {11} "And after that the roots of unrighteousness will be cut off, and the
 sinners will be destroyed by the sword … will be cut off from the blasphemers
@@ -82,7 +82,7 @@ will perish by the sword.
 >
 > {16} "And the first heaven will depart and pass away,
 > and a new heaven will appear,
-> and all the powers of the heavens will give sevenfold light.
+> and all the powers of the heavens will give sevenfold light. [Revelation 21:1; Isaiah 30:26]
 >
 > {17} "And after that there will be many weeks without number forever,
 > and all will be in goodness and righteousness,
@@ -134,31 +134,31 @@ will observe uprightness and peace.
 {3} And Enoch began to recount from the books and said:
 
 > "I was born the seventh in the first week,
-> while judgment and righteousness still endured.
+> while judgment and righteousness still endured. [Jude 14]
 >
 > {4} "And after me there will arise in the second week great wickedness,
 > and deceit will have sprung up;
 > and in it there will be the first end,
 > and in it a man will be saved;
 > and after it has ended, unrighteousness will grow up,
-> and a law will be made for the sinners.
+> and a law will be made for the sinners. [Genesis 6–9]
 >
 > {5} "And after that, in the third week, at its close,
 > a man will be chosen as the plant of righteous judgment,
-> and his descendants will become the plant of righteousness forevermore.
+> and his descendants will become the plant of righteousness forevermore. [Genesis 12:1–3]
 >
 > {6} "And after that, in the fourth week, at its close,
 > visions of the holy and righteous will be seen,
-> and a law for all generations and an enclosure will be made for them.
+> and a law for all generations and an enclosure will be made for them. [Exodus 19–20]
 >
 > {7} "And after that, in the fifth week, at its close,
-> the house of glory and dominion will be built forever.
+> the house of glory and dominion will be built forever. [1 Kings 6]
 >
 > {8} "And after that, in the sixth week, all who live in it will be blinded,
 > and the hearts of all of them will godlessly forsake wisdom.
 > And in it a man will ascend;
 > and at its close the house of dominion will be burned with fire,
-> and the whole race of the chosen root will be scattered.
+> and the whole race of the chosen root will be scattered. [2 Kings 2:11; 2 Kings 25:9–11]
 >
 > {9} "And after that, in the seventh week, an apostate generation will arise,
 > and many will be its deeds,
@@ -212,11 +212,11 @@ is, and where all the luminaries rest?"
 > {7} Woe to those who build their houses with sin;
 > for from all their foundations they will be overthrown,
 > and by the sword they will fall.
-> And those who acquire gold and silver will suddenly perish in judgment.
+> And those who acquire gold and silver will suddenly perish in judgment. [Jeremiah 22:13]
 >
 > {8} Woe to you, you rich, for you have trusted in your riches,
 > and from your riches you will depart,
-> because you have not remembered the Most High in the days of your riches.
+> because you have not remembered the Most High in the days of your riches. [Luke 6:24]
 >
 > {9} You have committed blasphemy and unrighteousness,
 > and have become ready for the day of slaughter,
@@ -225,7 +225,7 @@ is, and where all the luminaries rest?"
 > {10} So I speak and declare to you:
 > He who created you will overthrow you,
 > and for your fall there will be no compassion,
-> and your Creator will rejoice at your destruction.
+> and your Creator will rejoice at your destruction. [Deuteronomy 28:63]
 >
 > {11} And your righteous ones in those days will be
 > a reproach to the sinners and the godless.
@@ -235,7 +235,7 @@ is, and where all the luminaries rest?"
 > {1} Oh that my eyes were a cloud of waters,
 > that I might weep over you,
 > and pour down my tears like a cloud of waters,
-> so that I might rest from the trouble of my heart!
+> so that I might rest from the trouble of my heart! [Jeremiah 9:1]
 >
 > {2} Who has allowed you to practice reproaches and wickedness?
 > And so judgment will overtake you, sinners.
@@ -252,7 +252,7 @@ is, and where all the luminaries rest?"
 >
 > {6} Woe to you, lying witnesses,
 > and to those who weigh out injustice,
-> for you will suddenly perish.
+> for you will suddenly perish. [Proverbs 19:9]
 >
 > {7} Woe to you, sinners, for you persecute the righteous;
 > for you will be handed over and persecuted because of injustice,
@@ -268,7 +268,7 @@ is, and where all the luminaries rest?"
 > and your nest will be higher than the vultures',
 > and you will go up and enter the crevices of the earth
 > and the clefts of the rock forever, like rock badgers before the unrighteous,
-> and the sirens will sigh because of you—and weep.
+> and the sirens will sigh because of you—and weep. [Isaiah 40:31]
 >
 > {3} So do not fear, you who have suffered;
 > for healing will be your portion,
@@ -281,11 +281,11 @@ is, and where all the luminaries rest?"
 >
 > {5} Woe to you who devour the finest of the wheat,
 > and drink wine in large bowls,
-> and trample the lowly with your might.
+> and trample the lowly with your might. [Amos 6:6]
 >
 > {6} Woe to you who drink water from every fountain,
 > for you will suddenly be consumed and wither away,
-> because you have forsaken the fountain of life.
+> because you have forsaken the fountain of life. [Jeremiah 2:13]
 >
 > {7} Woe to you who work unrighteousness
 > and deceit and blasphemy:
@@ -328,13 +328,13 @@ is, and where all the luminaries rest?"
 > {9} And now let us do what we planned:
 > for we have gathered silver,
 > and many are the farmhands in our houses,
-> and our granaries are full to the brim, as with water."
+> and our granaries are full to the brim, as with water." [Luke 12:16–20]
 >
 > {10} Yes, and like water your lies will flow away;
 > for your riches will not stay,
 > but will quickly go up from you;
 > for you have acquired it all in unrighteousness,
-> and you will be given over to a great curse.
+> and you will be given over to a great curse. [Proverbs 23:5]
 
 ## 98 | Every sin is written in heaven
 
@@ -369,7 +369,7 @@ is, and where all the luminaries rest?"
 {7} Do not think in your spirit or say in your heart that you do not know and
 do not see that every sin is recorded every day in heaven in the presence of
 the Most High. {8} From now on you know that all your oppression with which
-you oppress is written down every day until the day of your judgment.
+you oppress is written down every day until the day of your judgment. [Revelation 20:12]
 
 {9} Woe to you, you fools, for through your folly you will perish; and you
 transgress against the wise, and so good fortune will not be your portion.
@@ -419,7 +419,7 @@ sudden death.
 unceasing bloodshed. {7} And those who worship stones, and carved images of
 gold and silver and wood and stone and clay, and those who worship impure
 spirits and demons, and all kinds of idols not according to knowledge, will
-get no help of any kind from them.
+get no help of any kind from them. [Revelation 9:20]
 
 > {8} And they will become godless because of the folly of their hearts,
 > and their eyes will be blinded through the fear of their hearts
@@ -470,7 +470,7 @@ get no help of any kind from them.
 > from dawn until sunset they will slay one another.
 >
 > {3} And the horse will walk up to its breast in the blood of sinners,
-> and the chariot will be submerged to its height.
+> and the chariot will be submerged to its height. [Revelation 14:20]
 >
 > {4} In those days the angels will come down into the secret places,
 > and gather together into one place all those who brought down sin,
@@ -480,7 +480,7 @@ get no help of any kind from them.
 > {5} And over all the righteous and holy He will appoint guardians from among the holy angels,
 > to guard them as the apple of an eye,
 > until He makes an end of all wickedness and all sin;
-> and though the righteous sleep a long sleep, they have nothing to fear.
+> and though the righteous sleep a long sleep, they have nothing to fear. [Psalm 91:11]
 >
 > {6} And then the children of the earth will see the wise in security,
 > and will understand all the words of this book,
@@ -509,7 +509,7 @@ will be mindful of your sins. {12} And now give gifts to the rain, so that it
 is not withheld from coming down on you, nor the dew, when it has received
 gold and silver from you so that it may come down. {13} When the frost and
 snow with their chill, and all the snowstorms with all their plagues, fall on
-you, in those days you will not be able to stand before them.
+you, in those days you will not be able to stand before them. [Psalm 147:16–17]
 
 ## 101 | All nature fears God, but not sinners
 
@@ -522,16 +522,16 @@ and insolent words against His righteousness: therefore you will have no
 peace.
 
 {4} And do you not see the sailors of the ships, how their ships are tossed to
-and fro by the waves, and are shaken by the winds, and are in great trouble?
+and fro by the waves, and are shaken by the winds, and are in great trouble? [Psalm 107:23–27]
 {5} And so they are afraid, because all their fine possessions go out on the
 sea with them, and they have evil forebodings in their hearts that the sea
 will swallow them and they will perish in it.
 
 {6} Are not the entire sea and all its waters, and all its movements, the work
 of the Most High? And has He not set limits to its doings, and confined it
-all around by the sand? {7} And at His rebuke it is afraid and dries up, and
+all around by the sand? [Jeremiah 5:22] {7} And at His rebuke it is afraid and dries up, and
 all its fish die, and all that is in it; but you sinners who are on the earth
-do not fear Him. {8} Has He not made the heaven and the earth, and all that is
+do not fear Him. [Isaiah 50:2] {8} Has He not made the heaven and the earth, and all that is
 in them? Who has given understanding and wisdom to everything that moves on
 the earth and in the sea? {9} Do not the sailors of the ships fear the sea?
 Yet sinners do not fear the Most High.
@@ -544,7 +544,7 @@ Yet sinners do not fear the Most High.
 > will you not be terrified and afraid?
 >
 > {2} And all the luminaries will be terrified with great fear,
-> and all the earth will be terrified and tremble and be alarmed.
+> and all the earth will be terrified and tremble and be alarmed. [Joel 2:10]
 >
 > {3} And all the angels will carry out their commands,
 > and will seek to hide themselves from the presence of the Great Glory,
@@ -565,7 +565,7 @@ Yet sinners do not fear the Most High.
 > and what benefit do they reap for their deeds?
 > {7} Behold, even as we do, so they die in grief and darkness,
 > and what do they have more than we?
-> From now on we are equal.
+> From now on we are equal. [Ecclesiastes 9:2]
 > {8} And what will they receive, and what will they see forever?
 > Behold, they too have died,
 > and from now on forever they will see no light."
@@ -604,7 +604,7 @@ and Honored and Mighty One in dominion, and by His greatness I swear to you:
 > {6} And how they have died in prosperity and in wealth,
 > and have not seen tribulation or murder in their life;
 > and they have died in honor,
-> and judgment has not been carried out on them during their life."
+> and judgment has not been carried out on them during their life." [Job 21:13]
 >
 > {7} Know that their souls will be made to go down into Sheol,
 > and they will be wretched in their great tribulation.
@@ -623,7 +623,7 @@ and Honored and Mighty One in dominion, and by His greatness I swear to you:
 > {11} "We hoped to be the head and have become the tail;
 > we have toiled laboriously and had no satisfaction in our toil;
 > and we have become the food of the sinners and the unrighteous,
-> and they have laid their yoke heavily upon us.
+> and they have laid their yoke heavily upon us. [Deuteronomy 28:44, 48]
 > {12} Those who hated us and struck us have had dominion over us,
 > and to those who hated us we have bowed our necks,
 > but they did not pity us.
@@ -645,9 +645,9 @@ hands against us."
 
 {1} I swear to you that in heaven the angels remember you for good before the
 glory of the Great One, and your names are written before the glory of the
-Great One. {2} Be hopeful; for before now you were put to shame through ill and
+Great One. [Luke 10:20] {2} Be hopeful; for before now you were put to shame through ill and
 affliction, but now you will shine like the lights of heaven; you will shine
-and you will be seen, and the portals of heaven will be opened to you. {3} And
+and you will be seen, and the portals of heaven will be opened to you. [Daniel 12:3; Matthew 13:43] {3} And
 in your cry, cry for judgment, and it will appear to you; for all your
 tribulation will be visited on the rulers, and on all who helped those who
 plundered you. {4} Be hopeful, and do not cast away your hopes, for you will
@@ -672,7 +672,7 @@ words of righteousness in many ways, and will speak wicked words, and lie, and
 practice great deceits, and write books concerning their words. {11} But when
 they write down truthfully all my words in their languages, and do not change
 or diminish anything from my words, but write them all down truthfully—all
-that I first testified concerning them— {12} then I know another mystery: that
+that I first testified concerning them— [Deuteronomy 4:2] {12} then I know another mystery: that
 books will be given to the righteous and the wise, to become a cause of joy
 and uprightness and much wisdom. {13} And to them the books will be given, and
 they will believe in them and rejoice over them, and then all the righteous
@@ -727,12 +727,12 @@ the earth, and this I have already seen in a vision, and I make known to you
 that in the generation of my father Jared some of the angels of heaven
 transgressed the word of the Lord. {14} And behold, they commit sin and
 transgress the law, and have united themselves with women and commit sin with
-them, and have married some of them, and have fathered children by them.
+them, and have married some of them, and have fathered children by them. [Genesis 6:1–4]
 {15} Yes, there will come a great destruction over the whole earth, and there
-will be a flood and a great destruction for one year. {16} And this son who
+will be a flood and a great destruction for one year. [Genesis 6:17] {16} And this son who
 has been born to you will be left on the earth, and his three children will be
 saved with him: when all mankind on the earth dies, he and his sons will be
-saved. {17} And they will produce on the earth giants, not according to the
+saved. [Genesis 7:13, 23] {17} And they will produce on the earth giants, not according to the
 spirit but according to the flesh, and there will be a great punishment on the
 earth, and the earth will be cleansed from all impurity.
 
@@ -755,7 +755,7 @@ son who has been born is truly his son, and that this is no lie."
 
 {3} And when Methuselah had heard the words of his father Enoch—for he had
 shown him everything in secret—he returned and showed them to him, and named
-that son Noah; for he will comfort the earth after all the destruction.
+that son Noah; for he will comfort the earth after all the destruction. [Genesis 5:29]
 
 ## 108 | Another book for Methuselah
 
@@ -768,7 +768,7 @@ indeed until sin has passed away, for their names will be blotted out of the
 book of life and out of the holy books, and their seed will be destroyed
 forever, and their spirits will be slain, and they will cry and make
 lamentation in a place that is a chaotic wilderness, and in the fire they will
-burn; for there is no earth there.
+burn; for there is no earth there. [Psalm 69:28; Revelation 20:15]
 
 {4} And I saw there something like an invisible cloud; for because of its
 depth I could not look over it; and I saw a flame of fire blazing brightly,
