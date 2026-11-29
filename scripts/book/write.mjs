@@ -24,8 +24,9 @@ export function curl(s) {
     // quotation that begins its verse opens
     .replace(/(^|[\s([{—–-]|<[ib]>|<\/sup>)"/g, "$1“")
     .replace(/"/g, "”")
-    .replace(/(^|[\s([{—–-]|<[ib]>|<\/sup>)'(?=(tis|twas|em|cause)\b)/gi, "$1’")
-    .replace(/(^|[\s([{—–-]|<[ib]>|<\/sup>)'/g, "$1‘")
+    // a quotation within a quotation opens right after the outer one: “‘
+    .replace(/(^|[\s([{—–“-]|<[ib]>|<\/sup>)'(?=(tis|twas|em|cause)\b)/gi, "$1’")
+    .replace(/(^|[\s([{—–“-]|<[ib]>|<\/sup>)'/g, "$1‘")
     .replace(/'/g, "’");
 }
 

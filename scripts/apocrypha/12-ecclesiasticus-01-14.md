@@ -17,8 +17,8 @@ received it after him and left it to his own son Jesus. Having it in his hands,
 he arranged it all in order in one volume and called it Wisdom, naming it after
 himself, his father and his grandfather, so as to draw the hearer by the very
 name of Wisdom to a greater love for the study of this book. It contains, then,
-wise sayings, dark sayings and parables, and certain particular ancient stories
-of godly men who pleased God; also his prayer and song; and besides these, what
+wise sayings, dark sayings and parables, and certain particular ancient and
+godly stories of men who pleased God; also his prayer and song; and besides these, what
 benefits God had granted His people, and what plagues He had heaped on their
 enemies. This Jesus imitated Solomon, and was no less famous for wisdom and
 learning, being in truth a man of great learning, and known to be so.
@@ -118,7 +118,7 @@ law.
 > and take good care what you say.
 > {30} Do not exalt yourself, or you may fall
 > and bring dishonor on your soul,
-> and so God will lay bare your secrets
+> and so God may lay bare your secrets
 > and cast you down in the midst of the congregation,
 > because you did not come in truth to the fear of the Lord,
 > but your heart is full of deceit.
@@ -186,11 +186,11 @@ law.
 > {8} Honor your father and mother in word and in deed,
 > so that a blessing may come upon you from them.
 > {9} For the blessing of the father establishes the houses of children,
-> but the curse of the mother uproots their foundations.
+> but the curse of the mother uproots foundations.
 > {10} Do not glory in your father's dishonor,
 > for your father's dishonor is no glory to you.
 > {11} For a man's glory comes from his father's honor,
-> and a mother in dishonor is a reproach to her children.
+> and a mother in dishonor is a reproach to the children.
 > {12} My son, help your father in his old age,
 > and do not grieve him as long as he lives.
 > {13} And if his understanding fails, be patient with him,
@@ -225,7 +225,7 @@ law.
 > and he who loves danger will perish in it.
 > {27} An obstinate heart will be weighed down with sorrows,
 > and the wicked man will heap sin upon sin.
-> {28} For the punishment of the proud there is no remedy,
+> {28} When the proud are punished, there is no remedy,
 > for the plant of wickedness has taken root in him.
 > {29} The heart of the prudent will understand a parable,
 > and an attentive ear is the desire of a wise man.
@@ -301,7 +301,7 @@ law.
 > {28} Strive for the truth to the death,
 > and the Lord will fight for you.
 > {29} Do not be hasty with your tongue,
-> and slack and careless in your deeds.
+> yet slack and careless in your deeds.
 > {30} Do not be like a lion in your house,
 > nor raging among your servants.
 > {31} Do not let your hand be stretched out to receive
@@ -450,7 +450,7 @@ law.
 > if you are not able to take away iniquity,
 > or at some time you may stand in awe of a mighty man
 > and lay a stumbling block in the way of your uprightness.
-> {7} Do not offend against the people of a city,
+> {7} Do not offend against the whole city,
 > and then you will not cast yourself down among the people.
 > {8} Do not bind one sin upon another,
 > for even for one you will not go unpunished.
@@ -482,7 +482,7 @@ law.
 > {21} Let your soul love a good servant,
 > and do not cheat him of his freedom.
 > {22} Do you have cattle? Look after them;
-> and if they are profitable to you, keep them.
+> and if they are profitable to you, keep them with you.
 > {23} Do you have children? Instruct them,
 > and bend their necks from their youth.
 > {24} Do you have daughters? Take care of their bodies,
@@ -744,7 +744,7 @@ law.
 > and evil will grow old with those who glory in it.
 > {17} The gift of the Lord remains with the godly,
 > and His favor brings prosperity forever.
-> {18} There is one who grows rich by his watchfulness and pinching,
+> {18} There is one who grows rich by his caution and his stinginess,
 > and this is the portion of his reward:
 > {19} he says, "I have found rest,
 > and now I will eat of my goods continually";
@@ -852,7 +852,7 @@ law.
 > yes, he will strip you bare, and will not be sorry for it.
 > {6} If he has need of you, he will deceive you,
 > and smile on you, and give you hope;
-> he will speak you fair and say, "What do you need?"
+> he will speak kindly to you and say, "What do you need?"
 > {7} And he will put you to shame with his food
 > until he has drained you dry two or three times,
 > and at the last he will laugh you to scorn.
@@ -968,5 +968,5 @@ law.
 > and will lodge in a dwelling where good things are.
 > {26} He will set his children under her shelter,
 > and will lodge under her branches.
-> {27} By her he will be sheltered from the heat,
+> {27} By her he will be shaded from the heat,
 > and in her glory he will dwell.

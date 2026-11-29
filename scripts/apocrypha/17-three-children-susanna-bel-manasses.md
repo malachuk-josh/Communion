@@ -47,7 +47,7 @@ of the fire, he said:
 > {14} For we, O Lord, have become less than any nation,
 > and are brought low this day in all the world because of our sins.
 > {15} At this time there is no prince, or prophet, or leader,
-> no burnt offering, or sacrifice, or offering, or incense,
+> no burnt offering or sacrifice, no oblation or incense,
 > no place to sacrifice before You and to find mercy.
 > {16} Yet with a contrite heart and a humble spirit let us be accepted.
 > {17} As though it were with burnt offerings of rams and bulls,
@@ -197,14 +197,14 @@ so that their lust was inflamed toward her. {9} They perverted their own minds
 and turned away their eyes, so that they would not look to heaven or remember
 just judgments. {10} Though both were wounded with love for her, neither dared
 to show the other his distress, {11} for they were ashamed to confess their
-lust, that they wanted to have relations with her. {12} Yet they watched eagerly
-day after day to see her.
+lust, that they wanted to have relations with her. {12} Yet day after day they
+watched diligently to see her.
 
-{13} Then one said to the other, "Let us go home now, for it is mealtime." {14}
-So when they had gone out, they parted from each other; but turning back, they
-came to the same place. When they had asked each other the reason, they admitted
-their lust, and then together they agreed on a time when they could find her
-alone.
+{13} Then one said to the other, "Let us go home now, for it is mealtime."
+{14} So when they had gone out, they parted from each other; but turning back,
+they came to the same place. When they had asked each other the reason, they
+admitted their lust, and then together they agreed on a time when they could
+find her alone.
 
 {15} As they were watching for a suitable time, she went in as before with only
 two maids, and she wanted to bathe in the garden, for it was hot. {16} There was
@@ -226,9 +226,9 @@ this thing, it is death for me; and if I do not, I cannot escape your hands.
 the sight of the Lord." {24} With that Susanna cried out with a loud voice, and
 the two elders shouted against her. {25} Then one of them ran and opened the
 garden door. {26} When the servants of the house heard the shouting in the
-garden, they rushed in at the side door to see what had happened to her. {27}
-But when the elders had told their story, the servants were greatly ashamed, for
-nothing like this had ever been said of Susanna.
+garden, they rushed in at the side door to see what had happened to her.
+{27} But when the elders had told their story, the servants were greatly
+ashamed, for nothing like this had ever been said of Susanna.
 
 {28} The next day, when the people gathered to her husband Joacim, the two
 elders came also, full of their wicked scheme against Susanna to put her to
@@ -236,11 +236,11 @@ death. {29} They said before the people, "Send for Susanna, the daughter of
 Chelcias, Joacim's wife." So they sent for her. {30} She came with her father
 and mother, her children, and all her relatives.
 
-{31} Now Susanna was a woman of great refinement, and beautiful to look at. {32}
-These wicked men ordered her face to be uncovered (for she was veiled), so that
-they might have their fill of her beauty. {33} So her friends and all who saw
-her wept. {34} Then the two elders stood up in the midst of the people and laid
-their hands on her head. {35} Weeping, she looked up toward heaven, for her
+{31} Now Susanna was a woman of great refinement, and beautiful to look at.
+{32} These wicked men ordered her face to be uncovered (for she was veiled), so
+that they might have their fill of her beauty. {33} So her friends and all who
+saw her wept. {34} Then the two elders stood up in the midst of the people and
+laid their hands on her head. {35} Weeping, she looked up toward heaven, for her
 heart trusted in the Lord.
 
 {36} The elders said, "As we were walking in the garden alone, this woman came
@@ -256,8 +256,8 @@ judges of the people, and they condemned her to death.
 {42} Then Susanna cried out with a loud voice and said, "O everlasting God, You
 who know what is hidden, and know all things before they come to be, {43} You
 know that they have borne false witness against me. And now I must die, though I
-never did such things as these men have maliciously invented against me." {44}
-And the Lord heard her voice.
+never did such things as these men have maliciously invented against me."
+{44} And the Lord heard her voice.
 
 {45} As she was being led away to be put to death, the Lord stirred up the holy
 spirit of a young boy named Daniel, {46} who cried out with a loud voice, "I am
@@ -319,21 +319,21 @@ kingdom. {2} Daniel was a companion of the king, and was honored above all his
 friends.
 
 {3} Now the Babylonians had an idol called Bel, and every day they spent on him
-twelve great measures of fine flour, forty sheep, and six vessels of wine. {4}
-The king worshiped it and went daily to bow down before it, but Daniel worshiped
-his own God. And the king said to him, "Why do you not worship Bel?" {5} He
-answered, "Because I may not worship idols made with hands, but the living God,
-who created heaven and earth and has sovereignty over all flesh." {6} Then the
-king said to him, "Do you not think that Bel is a living god? Do you not see how
-much he eats and drinks every day?" {7} Then Daniel smiled and said, "O king, do
-not be deceived; for this is only clay inside and bronze outside, and it has
-never eaten or drunk anything."
+twelve great measures of fine flour, forty sheep, and six vessels of wine.
+{4} The king worshiped it and went daily to bow down before it, but Daniel
+worshiped his own God. And the king said to him, "Why do you not worship Bel?"
+{5} He answered, "Because I may not worship idols made with hands, but the
+living God, who created heaven and earth and has sovereignty over all flesh."
+{6} Then the king said to him, "Do you not think that Bel is a living god? Do
+you not see how much he eats and drinks every day?" {7} Then Daniel smiled and
+said, "O king, do not be deceived; for this is only clay inside and bronze
+outside, and it has never eaten or drunk anything."
 
 {8} So the king was angry, and he called for his priests and said to them, "If
-you do not tell me who it is that devours these provisions, you will die. {9}
-But if you can show me that Bel devours them, then Daniel will die, for he has
-spoken blasphemy against Bel." And Daniel said to the king, "Let it be according
-to your word."
+you do not tell me who it is that devours these provisions, you will die.
+{9} But if you can show me that Bel devours them, then Daniel will die, for he
+has spoken blasphemy against Bel." And Daniel said to the king, "Let it be
+according to your word."
 
 {10} Now the priests of Bel were seventy, besides their wives and children. And
 the king went with Daniel into the temple of Bel. {11} So Bel's priests said,
@@ -432,7 +432,7 @@ in an appendix.
 >
 > {8} You therefore, O Lord, who are the God of the just,
 > have not appointed repentance for the just,
-> for Abraham, and Isaac, and Jacob, who did not sin against You;
+> for Abraham, and Isaac, and Jacob, who have not sinned against You;
 > but You have appointed repentance for me, who am a sinner.
 > {9} For I have sinned more than the number of the sands of the sea.
 > My transgressions, O Lord, are multiplied; my transgressions are multiplied,
@@ -451,7 +451,7 @@ in an appendix.
 > {13} Therefore I humbly plead with You: forgive me, O Lord, forgive me,
 > and do not destroy me with my iniquities.
 > Do not be angry with me forever by storing up evil for me,
-> nor condemn me to the lowest parts of the earth.
+> nor condemn me to the lower parts of the earth.
 > For You are God, the God of those who repent,
 > {14} and in me You will show all Your goodness;
 > for You will save me, unworthy as I am, according to Your great mercy.
