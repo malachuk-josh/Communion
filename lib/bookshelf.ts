@@ -120,6 +120,17 @@ export const SHELF: ShelfBook[] = [
     },
   },
   {
+    slug: "book-of-jubilees",
+    title: "The Book of Jubilees",
+    subtitle: "The Little Genesis, in modern English",
+    author: "After R. H. Charles’s translation (1913)",
+    lang: "en",
+    blurb: {
+      en: "On Mount Sinai the angel of the presence tells Moses the whole story from the creation to the exodus, read from the heavenly tablets and dated by jubilees of forty-nine years: Genesis told again, with the patriarchs keeping the feasts, Mastema and his spirits, Abram burning the house of idols. Written in Hebrew in the second century before Christ and found among the Dead Sea Scrolls; Scripture for the Ethiopian Orthodox Church. R. H. Charles’s translation in modern English, verse for verse, with nothing added and nothing taken away, and the Bible’s own telling a tap away.",
+      es: "En el monte Sinaí el ángel de la presencia cuenta a Moisés toda la historia desde la creación hasta el éxodo, leída en las tablas celestiales y fechada por jubileos de cuarenta y nueve años: el Génesis contado de nuevo, con los patriarcas guardando las fiestas, Mastema y sus espíritus, Abram quemando la casa de los ídolos. Escrito en hebreo en el siglo II antes de Cristo y hallado entre los manuscritos del mar Muerto; Escritura para la Iglesia ortodoxa etíope. La traducción de R. H. Charles en inglés moderno, versículo por versículo, sin añadir ni quitar nada, y el relato de la propia Biblia a un toque.",
+    },
+  },
+  {
     slug: "sion",
     title: "Sion",
     author: "Jack Malachuk",
