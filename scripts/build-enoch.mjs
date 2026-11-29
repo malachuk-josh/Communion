@@ -8,6 +8,9 @@
 //                                          public/books/book-of-enoch
 //   node scripts/build-enoch.mjs --check   check only (all the files, or the
 //                                          ones named after it)
+//   node scripts/build-enoch.mjs --ref "Genesis 6:1–4; Jude 6"
+//                                          the King James text of references,
+//                                          to see that one says what it should
 //
 // The text is in scripts/enoch/, one file for the note and one for each of
 // Enoch's five books, in the order they are read:
@@ -28,6 +31,12 @@
 //
 // *Words in asterisks* are italic, and **in two** bold.
 //
+// Its cross references are this edition's, not Charles's: Bible references
+// in square brackets after the verse they go with, "[Genesis 6:1–4; Jude 6]",
+// each a full book name, a chapter and its verses, as the reader makes into
+// buttons (lib/bookshelf's readRefs). The build refuses one that names a
+// book, chapter or verse the King James Bible does not have.
+//
 // Its pictures, one engraving at the head of every chapter and a plate on
 // each of the five books' own pages, are made by the book's owner from the
 // prompts in scripts/enoch/pictures.md and put in scripts/enoch/pictures/,
@@ -41,6 +50,7 @@
 
 import { existsSync, readdirSync, readFileSync, rmSync } from "fs";
 import path from "path";
+import { BOOKS } from "../lib/bible.ts";
 import { writeBook } from "./book/write.mjs";
 
 const DIR = path.join(process.cwd(), "scripts", "enoch");
@@ -61,6 +71,65 @@ const LAST = [
 ];
 
 const MARKS = /[⌈⌉†‡]|\[\[|\]\]|\. \. \./;
+
+// ---- the cross references -----------------------------------------------------
+
+const kjv = new Map();
+/** A book of the King James Bible: its chapters, each a list of [verse, text]. */
+function bookText(nr) {
+  if (!kjv.has(nr)) {
+    kjv.set(nr, JSON.parse(readFileSync(path.join(process.cwd(), "public", "bible", "kjv", `${nr}.json`), "utf8")));
+  }
+  return kjv.get(nr);
+}
+
+/**
+ * One reference read, or why it cannot be: "Genesis 6:1–4", "Psalm 104:19",
+ * "Matthew 25:31, 46", "Jude 14–15" (a one-chapter book's numbers are its
+ * verses), "Ezekiel 1" (a whole chapter).
+ */
+function readRef(piece) {
+  const m = piece.match(/^((?:[1-3] )?[A-Z][A-Za-z]*(?: (?:of )?[A-Z][a-z]+)*) (\d+)(?:[–-](\d+))?(?::(\d+)(?:[–-](\d+))?((?:, \d+(?:[–-]\d+)?)*))?$/);
+  if (!m) return { error: "not read as a reference" };
+  const name = m[1] === "Psalm" ? "Psalms" : m[1];
+  const book = BOOKS.find((b) => b.en === name);
+  if (!book) return { error: `no book "${m[1]}"` };
+  let [c, cEnd, v, vEnd, more] = [Number(m[2]), m[3] && Number(m[3]), m[4] && Number(m[4]), m[5] && Number(m[5]), m[6]];
+  if (book.chapters === 1 && !v) {
+    // "Jude 14–15": verses 14 to 15 of its one chapter
+    [v, vEnd, c, cEnd] = [c, cEnd, 1, undefined];
+  }
+  const text = bookText(book.nr);
+  const last = cEnd ?? c;
+  if (c < 1 || last > book.chapters || (cEnd && cEnd <= c)) return { error: "no such chapter" };
+  const verses = (n) => text[String(n)] ?? [];
+  // "31, 46" and "31, 40–46": further verses of the same chapter
+  const extra = [...(more ?? "").matchAll(/(\d+)(?:[–-](\d+))?/g)].flatMap(([, a, b]) =>
+    Array.from({ length: (b ? Number(b) : Number(a)) - Number(a) + 1 }, (_, i) => Number(a) + i)
+  );
+  const all = [v, vEnd, ...extra].filter(Boolean);
+  if (all.some((n) => n > verses(c).length) || (vEnd && vEnd <= v)) return { error: "no such verse" };
+  const shown = v
+    ? verses(c).filter(([n]) => (n >= v && n <= (vEnd || v)) || extra.includes(n))
+    : verses(c).slice(0, 2);
+  return { book, c, v, text: shown.map(([n, t]) => `${n} ${t}`).join(" ") };
+}
+
+/** Every bracketed reference in a run of text, and what is wrong with any. */
+function refsIn(text) {
+  const found = [];
+  for (const [, inside] of text.matchAll(/\[([^\]]+)\]/g)) {
+    for (const piece of inside.split(/;\s*/)) found.push({ piece, ...readRef(piece.trim()) });
+  }
+  return found;
+}
+
+if (process.argv[2] === "--ref") {
+  for (const r of refsIn(`[${process.argv.slice(3).join(" ")}]`)) {
+    console.log(r.error ? `✗ ${r.piece}: ${r.error}` : `${r.piece}\n  ${r.text}\n`);
+  }
+  process.exit(0);
+}
 
 /** The Markdown's inline marks as the shelf's: verse numbers and italics. */
 const inline = (s) =>
@@ -152,6 +221,10 @@ function readFile(file, group = null) {
     if (/[{}]/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: a stray brace`);
     if (/\*/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: an unclosed italic`);
     if (!p.blocks.length) problems.push(`${name}: ${p.label ?? p.title}: nothing in it`);
+    for (const r of refsIn(text)) {
+      if (r.error) problems.push(`${name}: ${p.label ?? p.title}: [${r.piece}]: ${r.error}`);
+    }
+    p.refs = refsIn(text).length;
     if (p.n === undefined) continue;
     const verses = [...text.matchAll(/<sup>(\d+)<\/sup>/g)].map((m) => Number(m[1]));
     const want = LAST[p.n - 1];
@@ -228,7 +301,8 @@ const words = parts
   .split(/\s+/)
   .filter(Boolean).length;
 
-console.log(`${files.length} file(s), ${chapters.length} chapters, ${words} words`);
+const refs = parts.reduce((n, p) => n + (p.refs ?? 0), 0);
+console.log(`${files.length} file(s), ${chapters.length} chapters, ${words} words, ${refs} cross references`);
 if (problems.length) {
   for (const p of problems) console.log(`  ✗ ${p}`);
   console.log(`${problems.length} problem(s)`);
@@ -284,7 +358,7 @@ rmSync(OUT, { recursive: true, force: true });
 await writeBook({
   slug: SLUG,
   out: OUT,
-  parts: parts.map(({ n, ...p }) => p),
+  parts: parts.map(({ n, refs, ...p }) => p),
   title: "The Book of Enoch",
   author: "After R. H. Charles’s translation (1917)",
   coverFile: cover,
