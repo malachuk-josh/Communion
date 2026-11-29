@@ -420,3 +420,319 @@ yet been revealed to you, and you knew worthless ones, and these, in the
 hardness of your hearts, you have made known to the women, and through these
 mysteries women and men work much evil on earth.' {4} Say to them therefore:
 'You have no peace.'"
+
+## 17 | Enoch is taken to the ends of the earth
+
+{1} And they took me and brought me to a place in which those who were there
+were like flaming fire, and, when they wished, they appeared as men. {2} They
+brought me to the place of darkness, and to a mountain whose highest point
+reached to heaven. {3} And I saw the places of the luminaries and the
+treasuries of the stars and of the thunder, and in the uttermost depths, where
+there were a fiery bow and arrows and their quiver, and a fiery sword, and all
+the lightnings. {4} And they took me to the living waters, and to the fire of
+the west, which receives every setting of the sun. {5} And I came to a river of
+fire in which the fire flows like water and pours itself into the great sea
+toward the west. {6} I saw the great rivers, and came to the great river and to
+the great darkness, and went to the place where no flesh walks. {7} I saw the
+mountains of the darkness of winter, and the place from which all the waters of
+the deep flow. {8} I saw the mouths of all the rivers of the earth and the mouth
+of the deep.
+
+## 18 | The winds, seven mountains, and a prison for stars
+
+{1} I saw the treasuries of all the winds. I saw how He had furnished the whole
+creation and the firm foundations of the earth with them. {2} And I saw the
+cornerstone of the earth. I saw the four winds which bear the earth and the
+firmament of heaven. {3} And I saw how the winds stretch out the vaults of
+heaven, and have their station between heaven and earth: these are the pillars
+of heaven. {4} I saw the winds of heaven which turn and bring the circumference
+of the sun and all the stars to their setting. {5} I saw the winds on the earth
+carrying the clouds. I saw the paths of the angels. I saw at the end of the
+earth the firmament of heaven above.
+
+{6} And I went on and saw a place which burns day and night, where there are
+seven mountains of magnificent stones, three toward the east and three toward
+the south. {7} As for those toward the east, one was of colored stone, and one
+of pearl, and one of jacinth, and those toward the south were of red stone.
+{8} But the middle one reached to heaven like the throne of God, of alabaster,
+and the summit of the throne was of sapphire. {9} And I saw a flaming fire. And
+beyond these mountains {10} is a region, the end of the great earth: there the
+heavens were completed.
+
+{11} And I saw a deep abyss, with columns of heavenly fire, and among them I
+saw columns of fire fall, which were beyond measure alike toward the height and
+toward the depth. {12} And beyond that abyss I saw a place which had no
+firmament of heaven above, and no firmly founded earth beneath it. There was no
+water on it, and no birds, but it was a waste and horrible place. {13} I saw
+there seven stars like great burning mountains, and when I asked about them,
+{14} the angel said to me, "This place is the end of heaven and earth: this has
+become a prison for the stars and the host of heaven. {15} And the stars which
+roll over the fire are those which have transgressed the commandment of the
+Lord in the beginning of their rising, because they did not come out at their
+appointed times. {16} And He was angry with them, and bound them until the time
+when their guilt should be complete, even for ten thousand years."
+
+## 19 | Where the fallen angels will stand
+
+{1} And Uriel said to me, "Here will stand the angels who have joined
+themselves with women, and their spirits, taking on many different forms, are
+defiling humankind and will lead them astray into sacrificing to demons as
+gods. Here they will stand until the day of the great judgment, in which they
+will be judged until they are brought to an end. {2} And the women also of the
+angels who went astray will become sirens." {3} And I, Enoch, alone saw the
+vision, the ends of all things; and no man will see as I have seen.
+
+## 20 | The names of the holy angels who watch
+
+{1} These are the names of the holy angels who watch. {2} Uriel, one of the
+holy angels, who is over the world and over Tartarus. {3} Raphael, one of the
+holy angels, who is over the spirits of men. {4} Raguel, one of the holy angels,
+who takes vengeance on the world of the luminaries. {5} Michael, one of the holy
+angels, namely, he who is set over the best part of humankind and over chaos.
+{6} Saraqael, one of the holy angels, who is set over the spirits who sin in the
+spirit. {7} Gabriel, one of the holy angels, who is over Paradise and the
+serpents and the cherubim. {8} Remiel, one of the holy angels, whom God set over
+those who rise.
+
+## 21 | The prison of the stars and of the angels
+
+{1} And I went on to where things were chaotic. {2} And I saw there something
+horrible: I saw neither a heaven above nor a firmly founded earth, but a place
+chaotic and horrible. {3} And there I saw seven stars of heaven bound together
+in it, like great mountains and burning with fire. {4} Then I said, "For what
+sin are they bound, and why have they been cast in here?" {5} Then Uriel, one of
+the holy angels, who was with me and was chief over them, spoke and said,
+"Enoch, why do you ask, and why are you eager for the truth? {6} These are some
+of the stars of heaven which have transgressed the commandment of the Lord, and
+are bound here until ten thousand years, the time their sins have earned, are
+completed."
+
+{7} And from there I went to another place, which was still more horrible than
+the first, and I saw a horrible thing: a great fire there which burned and
+blazed, and the place was split open as far as the abyss, being full of great
+descending columns of fire. I could not see its extent or its size, nor could I
+guess it. {8} Then I said, "How fearful is the place, and how terrible to look
+at!" {9} Then Uriel, one of the holy angels who was with me, answered me and
+said to me, "Enoch, why do you have such fear and terror?" And I answered,
+"Because of this fearful place, and because of the sight of the pain." {10} And
+he said to me, "This place is the prison of the angels, and here they will be
+imprisoned forever."
+
+## 22 | The hollow places of the dead
+
+{1} And from there I went to another place, and he showed me in the west
+another great and high mountain of hard rock. {2} And there were in it four
+hollow places, deep and wide and very smooth. How smooth are the hollow places,
+and deep and dark to look at!
+
+{3} Then Raphael, one of the holy angels who was with me, answered and said to
+me, "These hollow places have been created for this very purpose, that the
+spirits of the souls of the dead should gather in them; yes, that all the souls
+of the children of men should gather here. {4} And these places have been made
+to receive them until the day of their judgment, and until their appointed
+time, until the time appointed, until the great judgment comes upon them."
+
+{5} I saw the spirits of the children of men who were dead, and their voice
+went out to heaven and pleaded. {6} Then I asked Raphael, the angel who was
+with me, and I said to him, "This spirit, whose is it, whose voice goes out and
+pleads?" {7} And he answered me, saying, "This is the spirit which went out from
+Abel, whom his brother Cain killed, and he pleads against him until his
+offspring is destroyed from the face of the earth, and his offspring is wiped
+out from among the offspring of men."
+
+{8} Then I asked about it, and about all the hollow places: "Why is one
+separated from the other?" {9} And he answered me, saying, "These three have
+been made so that the spirits of the dead might be separated. And such a
+division has been made for the spirits of the righteous, in which there is the
+bright spring of water. {10} And such a place has been made for sinners when
+they die and are buried in the earth and judgment has not been carried out on
+them in their lifetime. {11} Here their spirits will be set apart in this great
+pain, until the great day of judgment and punishment and torment of the accursed
+forever, and retribution for their spirits. There He will bind them forever.
+{12} And such a division has been made for the spirits of those who plead, who
+make disclosures concerning their destruction, when they were killed in the days
+of the sinners. {13} Such a place has been made for the spirits of men who were
+not righteous but sinners, who were complete in transgression, and they will be
+companions of the transgressors; but their spirits will not be slain in the day
+of judgment, nor will they be raised from there."
+
+{14} Then I blessed the Lord of Glory and said, "Blessed be my Lord, the Lord of
+righteousness, who rules forever."
+
+## 23 | The fire that pursues the luminaries
+
+{1} From there I went to another place, to the west of the ends of the earth.
+{2} And I saw a burning fire which ran without resting, and did not pause from
+its course day or night, but ran regularly. {3} And I asked, saying, "What is
+this which does not rest?" {4} Then Raguel, one of the holy angels who was with
+me, answered me and said to me, "This course of fire which you have seen is the
+fire in the west which pursues all the luminaries of heaven."
+
+## 24 | Seven mountains and a fragrant tree
+
+{1} And from there I went to another place of the earth, and he showed me a
+mountain range of fire which burned day and night. {2} And I went beyond it and
+saw seven magnificent mountains, all differing each from the other, and their
+stones were magnificent and beautiful, magnificent as a whole, of glorious
+appearance and fair exterior: three toward the east, one founded on the other,
+and three toward the south, one on the other, and deep rough ravines, none of
+which joined with any other. {3} And the seventh mountain was in the midst of
+these, and it excelled them in height, resembling the seat of a throne; and
+fragrant trees encircled the throne. {4} And among them was a tree such as I
+had never yet smelled, nor was any among them like it, nor were others like it.
+It had a fragrance beyond all fragrance, and its leaves and blossoms and wood
+never wither; and its fruit is beautiful, and its fruit resembles the dates of
+a palm. {5} Then I said, "How beautiful is this tree, and fragrant, and its
+leaves are fair, and its blossoms very delightful in appearance!" {6} Then
+Michael, one of the holy and honored angels, who was with me and was their
+leader, answered.
+
+## 25 | The throne of God and the tree of the righteous
+
+{1} And he said to me, "Enoch, why do you ask me about the fragrance of the
+tree, and why do you wish to learn the truth?" {2} Then I answered him, saying,
+"I wish to know about everything, but especially about this tree." {3} And he
+answered, saying, "This high mountain which you have seen, whose summit is like
+the throne of God, is His throne, where the Holy Great One, the Lord of Glory,
+the Eternal King, will sit when He comes down to visit the earth with goodness.
+{4} And as for this fragrant tree, no mortal is permitted to touch it until the
+great judgment, when He will take vengeance on all and bring everything to its
+completion forever. It will then be given to the righteous and holy. {5} Its
+fruit will be food for the chosen. It will be transplanted to the holy place,
+to the temple of the Lord, the Eternal King.
+
+> {6} "Then they will rejoice with joy and be glad,
+> and into the holy place they will enter;
+> and its fragrance will be in their bones,
+> and they will live a long life on earth,
+> such as your fathers lived;
+> and in their days no sorrow or plague
+> or torment or calamity will touch them."
+
+{7} Then I blessed the God of Glory, the Eternal King, who has prepared such
+things for the righteous, and has created them and promised to give them to
+them.
+
+## 26 | The holy mountain and its ravines
+
+{1} And I went from there to the middle of the earth, and I saw a blessed place
+in which there were trees with branches living and blooming, of a tree that had
+been cut down. {2} And there I saw a holy mountain, and underneath the mountain,
+to the east, there was a stream, and it flowed toward the south. {3} And I saw
+toward the east another mountain higher than this, and between them a deep and
+narrow ravine; in it also ran a stream underneath the mountain. {4} And to the
+west of it there was another mountain, lower than the former and of small
+height, and a ravine, deep and dry, between them; and another deep and dry
+ravine was at the far ends of the three mountains. {5} And all the ravines were
+deep and narrow, formed of hard rock, and trees were not planted on them.
+{6} And I marveled at the rocks, and I marveled at the ravine; yes, I marveled
+very much.
+
+## 27 | The accursed valley
+
+{1} Then I said, "What is the purpose of this blessed land, which is entirely
+filled with trees, and this accursed valley between?" {2} Then Uriel, one of
+the holy angels who was with me, answered and said, "This accursed valley is
+for those who are accursed forever. Here all the accursed will be gathered
+together who speak unseemly words against the Lord with their lips, and speak
+hard things of His glory. Here they will be gathered together, and here will be
+their place of judgment. {3} In the last days there will be upon them the
+spectacle of righteous judgment in the presence of the righteous forever; here
+the merciful will bless the Lord of Glory, the Eternal King. {4} In the days of
+judgment over the former, they will bless Him for the mercy in accordance with
+which He has assigned them their lot." {5} Then I blessed the Lord of Glory, and
+proclaimed His glory, and praised Him gloriously.
+
+## 28 | Eastward into the wilderness
+
+{1} And from there I went toward the east, into the midst of the mountain range
+of the desert, and I saw a wilderness, and it was solitary, full of trees and
+plants. {2} And water gushed out from above. {3} Rushing like an abundant
+watercourse which flowed toward the northwest, it caused clouds and dew to rise
+on every side.
+
+## 29 | Trees of frankincense and myrrh
+
+{1} And from there I went to another place in the desert, and came near to the
+east of this mountain range. {2} And there I saw aromatic trees giving off the
+fragrance of frankincense and myrrh, and the trees also were like the almond
+tree.
+
+## 30 | Mastic and cinnamon in the east
+
+{1} And beyond these I went far to the east, and I saw another place, a valley
+full of water. {2} And in it there was a tree, the color of fragrant trees such
+as the mastic. {3} And on the sides of those valleys I saw fragrant cinnamon.
+And beyond these I went on to the east.
+
+## 31 | Mountains of nectar and aloes
+
+{1} And I saw other mountains, and among them were groves of trees, and there
+flowed out from them nectar, which is called sarara and galbanum. {2} And beyond
+these mountains I saw another mountain, to the east of the ends of the earth,
+on which were aloe trees, and all the trees were full of stacte, being like
+almond trees. {3} And when one burned it, it smelled sweeter than any fragrant
+odor.
+
+## 32 | The Garden of Righteousness and the tree of wisdom
+
+{1} And after these fragrant odors, as I looked toward the north over the
+mountains, I saw seven mountains full of choice nard and fragrant trees and
+cinnamon and pepper. {2} And from there I went over the summits of all these
+mountains, far toward the east of the earth, and passed above the Erythraean
+Sea and went far from it, and passed over the angel Zotiel. {3} And I came to
+the Garden of Righteousness, and saw beyond those trees many large trees
+growing there, of good fragrance, large, very beautiful and glorious, and the
+tree of wisdom, of which they eat and know great wisdom. {4} That tree is like
+the fir in height, and its leaves are like those of the carob tree, and its
+fruit is like the clusters of the vine, very beautiful; and the fragrance of the
+tree reaches far. {5} Then I said, "How beautiful is the tree, and how
+attractive is its look!" {6} Then Raphael the holy angel, who was with me,
+answered me and said, "This is the tree of wisdom, of which your father, old in
+years, and your aged mother, who were before you, have eaten, and they learned
+wisdom and their eyes were opened, and they knew that they were naked, and they
+were driven out of the garden."
+
+## 33 | Enoch counts the portals of the stars
+
+{1} And from there I went to the ends of the earth and saw there great beasts,
+each different from the other; and I saw birds also, differing in appearance
+and beauty and voice, the one differing from the other. {2} And to the east of
+those beasts I saw the ends of the earth on which the heaven rests, and the
+portals of heaven open. {3} And I saw how the stars of heaven come out, and I
+counted the portals out of which they come, and wrote down all their outlets,
+of each individual star by itself, according to their number and their names,
+their courses and their positions, and their times and their months, as Uriel
+the holy angel who was with me showed me. {4} He showed all things to me and
+wrote them down for me; he also wrote their names for me, and their laws and
+their companies.
+
+## 34 | The three portals of the north
+
+{1} And from there I went toward the north to the ends of the earth, and there
+I saw a great and glorious device at the ends of the whole earth. {2} And here I
+saw three portals of heaven open in the heaven; through each of them north
+winds come out. When they blow, there is cold, hail, frost, snow, dew, and rain.
+{3} And out of one portal they blow for good; but when they blow through the
+other two portals, it is with violence and affliction on the earth, and they
+blow with violence.
+
+## 35 | The three portals of the west
+
+{1} And from there I went toward the west to the ends of the earth, and saw
+there three portals of heaven open, such as I had seen in the east: the same
+number of portals, and the same number of outlets.
+
+## 36 | The portals of the south and the east
+
+{1} And from there I went to the south to the ends of the earth, and saw there
+three open portals of heaven; and from there come dew, rain, and wind. {2} And
+from there I went to the east to the ends of heaven, and saw here the three
+eastern portals of heaven open, and small portals above them. {3} Through each
+of these small portals the stars of heaven pass and run their course to the
+west on the path which is shown to them. {4} And as often as I saw, I always
+blessed the Lord of Glory, and I continued to bless the Lord of Glory, who has
+done great and glorious wonders, to show the greatness of His work to the
+angels and to spirits and to men, so that they might praise His work and all
+His creation; so that they might see the work of His might, and praise the
+great work of His hands, and bless Him forever.
