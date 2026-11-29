@@ -10,7 +10,7 @@ and chosen dwell in light. At the end Enoch himself is taken up.
 
 {1} The second vision that Enoch saw, the vision of wisdom: Enoch the son of
 Jared, the son of Mahalalel, the son of Cainan, the son of Enos, the son of
-Seth, the son of Adam. {2} This is the beginning of the words of wisdom which I
+Seth, the son of Adam. [Genesis 5:3–18; Luke 3:37–38] {2} This is the beginning of the words of wisdom which I
 lifted up my voice to speak, saying to those who dwell on the earth: "Hear, you
 men of old, and see, you who come after, the words of the Holy One which I will
 speak before the Lord of Spirits." {3} It would be better to declare them only
@@ -34,7 +34,7 @@ told them to those who dwell on the earth.
 > and light appears to the righteous and the chosen who dwell on the earth,
 > where then will the dwelling of the sinners be,
 > and where the resting place of those who have denied the Lord of Spirits?
-> It would have been good for them if they had not been born.
+> It would have been good for them if they had not been born. [Matthew 26:24]
 >
 > {3} When the secrets of the righteous are revealed and the sinners judged,
 > and the godless driven from the presence of the righteous and chosen,
@@ -52,12 +52,12 @@ told them to those who dwell on the earth.
 
 {1} And in those days it will come to pass that chosen and holy children will
 come down from the high heaven, and their offspring will become one with the
-children of men. {2} And in those days Enoch received books of zeal and wrath,
+children of men. [Genesis 6:1–4] {2} And in those days Enoch received books of zeal and wrath,
 and books of disquiet and expulsion. "And mercy will not be granted to them,"
 says the Lord of Spirits.
 
 > {3} And in those days a whirlwind carried me off from the earth
-> and set me down at the end of the heavens.
+> and set me down at the end of the heavens. [2 Kings 2:11]
 > {4} And there I saw another vision, the dwelling places of the holy
 > and the resting places of the righteous.
 >
@@ -92,7 +92,7 @@ is He, and may He be blessed from the beginning and forevermore. {11} And before
 Him there is no ceasing. He knows before the world was created what is forever
 and what will be from generation to generation. {12} Those who do not sleep
 bless You: they stand before Your glory and bless, praise, and extol, saying,
-'Holy, holy, holy is the Lord of Spirits: He fills the earth with spirits.'"
+'Holy, holy, holy is the Lord of Spirits: He fills the earth with spirits.'" [Isaiah 6:3; Revelation 4:8]
 {13} And here my eyes saw all those who do not sleep: they stand before Him and
 bless and say, "Blessed be You, and blessed be the name of the Lord forever and
 ever." {14} And my face was changed, for I could no longer look.
@@ -101,7 +101,7 @@ ever." {14} And my face was changed, for I could no longer look.
 
 {1} And after that I saw thousands of thousands and ten thousand times ten
 thousand; I saw a multitude beyond number and reckoning, who stood before the
-Lord of Spirits. {2} And on the four sides of the Lord of Spirits I saw four
+Lord of Spirits. [Daniel 7:10] {2} And on the four sides of the Lord of Spirits I saw four
 presences, different from those who do not sleep, and I learned their names,
 for the angel who went with me made their names known to me and showed me all
 the hidden things.
@@ -113,7 +113,7 @@ the chosen ones who depend on the Lord of Spirits. {6} And the third voice I
 heard praying and interceding for those who dwell on the earth, and pleading in
 the name of the Lord of Spirits. {7} And I heard the fourth voice fending off
 the Satans and forbidding them to come before the Lord of Spirits to accuse
-those who dwell on the earth.
+those who dwell on the earth. [Revelation 12:10]
 
 {8} After that I asked the angel of peace who went with me, who showed me
 everything that is hidden, "Who are these four presences whom I have seen and
@@ -122,13 +122,13 @@ Michael, the merciful and long-suffering; and the second, who is set over all
 the diseases and all the wounds of the children of men, is Raphael; and the
 third, who is set over all the powers, is Gabriel; and the fourth, who is set
 over the repentance that leads to hope of those who inherit eternal life, is
-named Phanuel." {10} And these are the four angels of the Lord of Spirits and
+named Phanuel." [Daniel 10:13; Luke 1:19] {10} And these are the four angels of the Lord of Spirits and
 the four voices I heard in those days.
 
 ## 41 | The secrets of the heavens, sun and moon
 
 {1} And after that I saw all the secrets of the heavens, and how the kingdom is
-divided, and how the deeds of humankind are weighed in the balance. {2} And
+divided, and how the deeds of humankind are weighed in the balance. [1 Samuel 2:3] {2} And
 there I saw the dwellings of the chosen and the dwellings of the holy, and my
 eyes saw there all the sinners who deny the name of the Lord of Spirits being
 driven from there and being dragged off; and they could not remain because of
@@ -140,7 +140,7 @@ secrets of the clouds and dew; and there I saw from where they go out in that
 place and from where they soak the dusty earth. {4} And there I saw closed
 chambers out of which the winds are divided: the chamber of the hail and winds,
 the chamber of the mist and of the clouds, and its cloud has hovered over the
-earth since the beginning of the world. {5} And I saw the chambers of the sun
+earth since the beginning of the world. [Job 38:22] {5} And I saw the chambers of the sun
 and moon, from where they go out and to where they come back again, and their
 glorious return, and how one is superior to the other, and their stately orbit,
 and how they do not leave their orbit, and they add nothing to their orbit and
@@ -161,7 +161,7 @@ Lord of Spirits.
 > who made a separation between the light and the darkness,
 > and divided the spirits of humankind,
 > and strengthened the spirits of the righteous,
-> in the name of His righteousness.
+> in the name of His righteousness. [Genesis 1:4]
 
 {9} For no angel hinders and no power is able to hinder, for He appoints a judge
 for them all, and He judges them all before Him.
@@ -169,7 +169,7 @@ for them all, and He judges them all before Him.
 ## 42 | Wisdom and unrighteousness seek a dwelling
 
 > {1} Wisdom found no place where she might dwell;
-> then a dwelling place was assigned her in the heavens.
+> then a dwelling place was assigned her in the heavens. [Job 28:12–13, 23]
 >
 > {2} Wisdom went out to make her dwelling among the children of men,
 > and found no dwelling place:
@@ -185,7 +185,7 @@ for them all, and He judges them all before Him.
 ## 43 | The stars are the names of the holy
 
 {1} And I saw other lightnings and the stars of heaven, and I saw how He called
-them all by their names and they listened to Him. {2} And I saw how they are
+them all by their names and they listened to Him. [Psalm 147:4] {2} And I saw how they are
 weighed in a righteous balance according to their proportions of light: I saw
 the width of their spaces and the day of their appearing, and how their
 revolution produces lightning; and I saw their revolution according to the
@@ -215,13 +215,13 @@ dwelling of the holy ones and the Lord of Spirits.
 > and will test their works,
 > and their places of rest will be beyond number.
 > And their souls will grow strong within them when they see My chosen ones,
-> and those who have called on My glorious name.
+> and those who have called on My glorious name. [Matthew 25:31]
 >
 > {4} Then I will cause My Elect One to dwell among them,
 > and I will transform the heaven and make it an eternal blessing and light,
 > {5} and I will transform the earth and make it a blessing,
 > and I will cause My chosen ones to dwell on it;
-> but the sinners and evildoers will not set foot on it.
+> but the sinners and evildoers will not set foot on it. [Isaiah 65:17; Revelation 21:1]
 >
 > {6} For I have provided My righteous ones with peace and satisfied them,
 > and have caused them to dwell before Me;
@@ -233,7 +233,7 @@ dwelling of the holy ones and the Lord of Spirits.
 > {1} And there I saw One who had a head of days,
 > and His head was white like wool,
 > and with Him was another being whose countenance had the appearance of a man,
-> and his face was full of graciousness, like one of the holy angels.
+> and his face was full of graciousness, like one of the holy angels. [Daniel 7:9, 13]
 
 {2} And I asked the angel who went with me and showed me all the hidden things
 about that Son of Man: who he was, and where he was from, and why he went with
@@ -252,14 +252,14 @@ the Head of Days. {3} And he answered and said to me:
 > and break the teeth of the sinners.
 > {5} And he will put down the kings from their thrones and kingdoms,
 > because they do not extol and praise Him,
-> nor humbly acknowledge from where the kingdom was given to them.
+> nor humbly acknowledge from where the kingdom was given to them. [Luke 1:52]
 >
 > {6} "And he will put down the countenance of the strong,
 > and will fill them with shame.
 > And darkness will be their dwelling,
 > and worms will be their bed,
 > and they will have no hope of rising from their beds,
-> because they do not extol the name of the Lord of Spirits.
+> because they do not extol the name of the Lord of Spirits. [Isaiah 14:11]
 >
 > {7} "And these are they who judge the stars of heaven,
 > and raise their hands against the Most High,
@@ -283,11 +283,11 @@ the Head of Days. {3} And he answered and said to me:
 > on behalf of the blood of the righteous which has been shed,
 > and that the prayer of the righteous may not be in vain before the Lord of Spirits,
 > that judgment may be done for them,
-> and that they may not have to suffer forever.
+> and that they may not have to suffer forever. [Revelation 6:9–10]
 >
 > {3} In those days I saw the Head of Days when He seated Himself on the throne of His glory,
 > and the books of the living were opened before Him,
-> and all His host which is in heaven above and His counselors stood before Him.
+> and all His host which is in heaven above and His counselors stood before Him. [Daniel 7:9–10; Revelation 20:12]
 > {4} And the hearts of the holy were filled with joy,
 > because the number of the righteous had been offered,
 > and the prayer of the righteous had been heard,
@@ -300,7 +300,7 @@ the Head of Days. {3} And he answered and said to me:
 > and around it were many fountains of wisdom;
 > and all the thirsty drank from them
 > and were filled with wisdom,
-> and their dwellings were with the righteous and holy and chosen.
+> and their dwellings were with the righteous and holy and chosen. [Revelation 21:6]
 >
 > {2} And at that hour that Son of Man was named
 > in the presence of the Lord of Spirits,
@@ -311,11 +311,11 @@ the Head of Days. {3} And he answered and said to me:
 >
 > {4} He will be a staff to the righteous on which to lean and not fall,
 > and he will be the light of the Gentiles,
-> and the hope of those who are troubled in heart.
+> and the hope of those who are troubled in heart. [Isaiah 42:6]
 > {5} All who dwell on earth will fall down and worship before him,
 > and will praise and bless and celebrate the Lord of Spirits with song.
 > {6} And for this reason he has been chosen and hidden before Him,
-> before the creation of the world and forevermore.
+> before the creation of the world and forevermore. [1 Peter 1:20]
 >
 > {7} And the wisdom of the Lord of Spirits has revealed him to the holy and righteous,
 > for he has preserved the lot of the righteous,
@@ -330,13 +330,13 @@ the Head of Days. {3} And he answered and said to me:
 > {9} And I will give them over into the hands of My chosen:
 > like straw in the fire they will burn before the face of the holy;
 > like lead in the water they will sink before the face of the righteous,
-> and no trace of them will be found any more.
+> and no trace of them will be found any more. [Exodus 15:10]
 >
 > {10} And on the day of their affliction there will be rest on the earth,
 > and before them they will fall and not rise again,
 > and there will be no one to take them with his hands and raise them,
 > for they have denied the Lord of Spirits and His Anointed.
-> Blessed be the name of the Lord of Spirits!
+> Blessed be the name of the Lord of Spirits! [Psalm 2:2]
 
 ## 49 | The wisdom and might of the Elect One
 
@@ -352,7 +352,7 @@ the Head of Days. {3} And he answered and said to me:
 > {3} And in him dwells the spirit of wisdom,
 > and the spirit which gives insight,
 > and the spirit of understanding and of might,
-> and the spirit of those who have fallen asleep in righteousness.
+> and the spirit of those who have fallen asleep in righteousness. [Isaiah 11:2]
 > {4} And he will judge the secret things,
 > and none will be able to utter a lying word before him,
 > for he is the Elect One before the Lord of Spirits according to His good pleasure.
@@ -382,7 +382,7 @@ the Head of Days. {3} And he answered and said to me:
 
 > {1} And in those days the earth also will give back what has been entrusted to it,
 > and Sheol also will give back what it has received,
-> and hell will give back what it owes.
+> and hell will give back what it owes. [Revelation 20:13]
 > {2} And he will choose the righteous and holy from among them,
 > for the day has drawn near for them to be saved.
 >
@@ -391,7 +391,7 @@ the Head of Days. {3} And he answered and said to me:
 > for the Lord of Spirits has given them to him and has glorified him.
 > {4} And in those days the mountains will leap like rams,
 > and the hills also will skip like lambs satisfied with milk,
-> and the faces of all the angels in heaven will be lit up with joy.
+> and the faces of all the angels in heaven will be lit up with joy. [Psalm 114:4]
 >
 > {5} For in those days the Elect One will arise,
 > and the earth will rejoice,
@@ -420,11 +420,11 @@ secret things which surround the Lord of Spirits will be revealed to you.
 > all these will be in the presence of the Elect One
 > like wax before the fire,
 > and like the water which streams down from above on those mountains,
-> and they will become powerless before his feet.
+> and they will become powerless before his feet. [Micah 1:4; Psalm 97:5]
 >
 > {7} "And it will come to pass in those days that none will be saved,
 > either by gold or by silver,
-> and none will be able to escape.
+> and none will be able to escape. [Zephaniah 1:18]
 > {8} And there will be no iron for war,
 > nor will anyone clothe himself with a breastplate.
 > Bronze will be of no use,
@@ -437,7 +437,7 @@ secret things which surround the Lord of Spirits will be revealed to you.
 
 {1} There my eyes saw a deep valley with open mouths, and all who dwell on the
 earth and sea and islands will bring him gifts and presents and tokens of
-homage, but that deep valley will not become full.
+homage, but that deep valley will not become full. [Psalm 72:10]
 
 > {2} And their hands commit lawless deeds,
 > and the sinners devour all whom they lawlessly oppress;
@@ -469,17 +469,17 @@ asked the angel of peace who went with me, saying, "For whom are these chains
 being prepared?" {5} And he said to me, "These are being prepared for the hosts
 of Azazel, so that they may take them and throw them into the abyss of complete
 condemnation, and they will cover their jaws with rough stones, as the Lord of
-Spirits commanded.
+Spirits commanded. [2 Peter 2:4; Jude 6]
 
 {6} "And Michael, and Gabriel, and Raphael, and Phanuel will
 take hold of them on that great day and throw them on that day into the burning
 furnace, so that the Lord of Spirits may take vengeance on them for their
 unrighteousness in becoming subject to Satan and leading astray those who dwell
-on the earth."
+on the earth." [Matthew 13:41–42]
 
 {7} "And in those days punishment will come from the Lord of Spirits, and He will
 open all the chambers of waters which are above the heavens, and of the
-fountains which are beneath the earth. {8} And all the waters will be joined
+fountains which are beneath the earth. [Genesis 7:11] {8} And all the waters will be joined
 with the waters: that which is above the heavens is the masculine, and the water
 which is beneath the earth is the feminine. {9} And they will destroy all who
 dwell on the earth and those who dwell under the ends of the heaven. {10} And
@@ -489,10 +489,10 @@ earth, then by these they will perish."
 ## 55 | The Head of Days swears by His name
 
 {1} And after that the Head of Days repented and said, "In vain have I destroyed
-all who dwell on the earth." {2} And He swore by His great name, "From now on I
+all who dwell on the earth." [Genesis 8:21] {2} And He swore by His great name, "From now on I
 will not do so to all who dwell on the earth, and I will set a sign in the
 heaven; and this will be a pledge of good faith between Me and them forever, as
-long as heaven is above the earth. And this is in accordance with My command."
+long as heaven is above the earth. And this is in accordance with My command." [Genesis 9:13]
 
 {3} "When I have desired to take hold of them by the hand of the angels on the
 day of tribulation and pain because of this, I will cause My chastisement and My
@@ -518,7 +518,7 @@ thrown into the chasm of the abyss of the valley.
 > they will stir up the kings, so that a spirit of unrest will come on them,
 > and they will rouse them from their thrones,
 > so that they may break out like lions from their lairs,
-> and like hungry wolves among their flocks.
+> and like hungry wolves among their flocks. [Jeremiah 51:11]
 >
 > {6} "And they will go up and trample the land of His chosen ones,
 > and the land of His chosen ones will be before them a threshing floor and a highway;
@@ -533,4 +533,4 @@ thrown into the chasm of the abyss of the valley.
 > {8} "In those days Sheol will open its jaws,
 > and they will be swallowed up in it,
 > and their destruction will be at an end;
-> Sheol will devour the sinners in the presence of the chosen."
+> Sheol will devour the sinners in the presence of the chosen." [Numbers 16:32]
