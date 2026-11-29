@@ -1,0 +1,13 @@
+{
+  "slug": "book-of-jubilees",
+  "title": "The Book of Jubilees",
+  "author": "After R. H. Charles’s translation (1913)",
+  "source": "Charles's",
+  "pictures": "jubilees",
+  "about": "Last verse of each chapter as R. H. Charles numbers it, read from the printed numbers of the 1917 edition (SPCK, with G. H. Box's introduction) and checked against a typed transcription of the 1913 text, which agrees chapter for chapter except where it runs two verses together (1:8–9, 11:3–4).",
+  "last": [
+    29, 33, 35, 33, 32, 38, 39, 30, 15, 36, 24, 31, 29, 24, 34, 31, 18, 19, 31, 13,
+    26, 30, 32, 33, 23, 35, 27, 30, 20, 26, 32, 34, 23, 21, 27, 24, 25, 24, 18, 13,
+    28, 25, 24, 34, 16, 16, 12, 19, 23, 13
+  ]
+}

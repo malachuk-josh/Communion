@@ -25,6 +25,8 @@
 //
 //   ## 6 | The Watchers swear an oath    a chapter, its number and its title
 //
+//   ## Prologue                          a part before the chapters, unnumbered
+//
 //   {1} A verse of prose. {2} Another.   a paragraph; {n} is verse n
 //
 //   > {4} A line of verse,               verse, a line to a line; a ">" alone
@@ -186,7 +188,13 @@ function readFile(file, group = null) {
     const book = l.match(/^# (.+)$/);
     const chapter = l.match(/^## (\d+) \| (.+)$/);
     const section = l.match(/^### (.+)$/);
-    if (book) {
+    // an unnumbered part before the chapters, such as Jubilees' prologue
+    const opening = l.match(/^## ([A-Za-z][^|]*)$/);
+    if (opening) {
+      flush();
+      part = { id: slugOf(opening[1].trim()), title: opening[1].trim(), blocks: [] };
+      parts.push(part);
+    } else if (book) {
       flush();
       group = book[1].trim();
       // the note stands alone; a book within the book is a group, and its own page
@@ -225,6 +233,7 @@ function readFile(file, group = null) {
     const text = p.blocks.map((b) => (b.kind === "v" ? b.stanzas.flat().join(" ") : b.text)).join(" ");
     if (MARKS.test(text)) problems.push(`${name}: ${p.label ?? p.title}: a translator's critical marks left in: "${text.match(MARKS)[0]}"`);
     if (/[{}]/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: a stray brace`);
+    if (/<(?!\/?(sup|i|b)>)|(?<!<\/?(sup|i|b)|\d)>/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: a stray angle bracket`);
     if (/\*/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: an unclosed italic`);
     if (!p.blocks.length) problems.push(`${name}: ${p.label ?? p.title}: nothing in it`);
     for (const r of refsIn(text)) {
