@@ -1,0 +1,16 @@
+{
+  "slug": "book-of-enoch",
+  "title": "The Book of Enoch",
+  "author": "After R. H. Charles’s translation (1917)",
+  "source": "Charles's",
+  "pictures": "enoch",
+  "about": "Last verse of each chapter in Charles's numbering, read from his 1917 text (the Global Grey printing) and checked by hand where it drops a verse number: 10:22, 74:17, 89:77.",
+  "last": [
+    9, 3, 1, 1, 9, 8, 6, 4, 11, 22, 2, 6, 10, 25, 12, 4, 8, 16, 3, 8,
+    10, 14, 4, 6, 7, 6, 5, 3, 2, 3, 3, 6, 4, 3, 1, 4, 5, 6, 14, 10,
+    9, 3, 4, 1, 6, 8, 4, 10, 4, 5, 5, 9, 7, 10, 4, 8, 3, 6, 3, 25,
+    13, 16, 12, 2, 12, 3, 13, 5, 29, 4, 17, 37, 8, 17, 9, 14, 8, 17, 6, 8,
+    10, 20, 11, 6, 10, 6, 4, 3, 77, 42, 19, 5, 14, 11, 7, 8, 10, 16, 16, 13,
+    9, 11, 15, 13, 2, 19, 3, 15
+  ]
+}

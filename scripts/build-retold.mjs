@@ -1,22 +1,27 @@
-// The Book of Enoch for the Bookshelf: a retelling in modern English, verse
-// for verse, of R. H. Charles's translation (1917), written out here as
-// Markdown rather than read from a typeset edition as the other books are.
-// Its cover is William Blake's lithograph "Enoch" (1806–7; The Metropolitan
-// Museum of Art, public domain), cropped, toned and framed: scripts/enoch/cover.jpg.
+// The Bookshelf's retold books, written out here as Markdown rather than read
+// from a typeset edition as the other books are, each a modern-English
+// retelling, verse for verse, of a public-domain translation:
 //
-//   node scripts/build-enoch.mjs           check every chapter, then write
-//                                          public/books/book-of-enoch
-//   node scripts/build-enoch.mjs --check   check only (all the files, or the
-//                                          ones named after it)
-//   node scripts/build-enoch.mjs --ref "Genesis 6:1–4; Jude 6"
-//                                          the King James text of references,
-//                                          to see that one says what it should
+//   scripts/enoch/    The Book of Enoch, after R. H. Charles (1917)
+//   scripts/jasher/   The Book of Jasher, after the English of 1840
 //
-// The text is in scripts/enoch/, one file for the note and one for each of
-// Enoch's five books, in the order they are read:
+//   node scripts/build-retold.mjs enoch           check every chapter, then
+//                                                 write public/books/<slug>
+//   node scripts/build-retold.mjs enoch --check   check only (all the files,
+//                                                 or the ones named after it)
+//   node scripts/build-retold.mjs --ref "Genesis 6:1–4; Jude 6"
+//                                                 the King James text of
+//                                                 references, to see that one
+//                                                 says what it should
 //
-//   # The Book of the Watchers           a book: its own page in the contents,
-//   Paragraphs about it.                 with the paragraphs under its title
+// Each book's folder holds book.json (its slug, title and author, whose
+// numbering it follows, the prefix of its pictures' names, and the last
+// verse of every chapter), its cover, and its text: a file for the note and
+// files of chapters, in the order they are read:
+//
+//   # The Book of the Watchers           a book within the book (Enoch's
+//   Paragraphs about it.                 five): its own page in the contents,
+//                                        with the paragraphs under its title
 //
 //   ## 6 | The Watchers swear an oath    a chapter, its number and its title
 //
@@ -29,46 +34,47 @@
 //
 //   ### The Deluge                       a heading inside a long chapter
 //
-// *Words in asterisks* are italic, and **in two** bold.
+// *Words in asterisks* are italic, and **in two** bold. Every chapter must
+// number its verses from {1} without a gap and end on the verse its source's
+// chapter ends on; nothing of a translator's critical marks may be left in.
 //
-// Its cross references are this edition's, not Charles's: Bible references
-// in square brackets after the verse they go with, "[Genesis 6:1–4; Jude 6]",
-// each a full book name, a chapter and its verses, as the reader makes into
-// buttons (lib/bookshelf's readRefs). The build refuses one that names a
-// book, chapter or verse the King James Bible does not have.
+// The cross references are each edition's own: Bible references in square
+// brackets after the verse they go with, "[Genesis 6:1–4; Jude 6]", each a
+// full book name, a chapter and its verses, as the reader makes into buttons
+// (lib/bookshelf's readRefs). The build refuses one that names a book,
+// chapter or verse the King James Bible does not have.
 //
-// Its pictures, one engraving at the head of every chapter and a plate on
-// each of the five books' own pages, are made by the book's owner from the
-// prompts in scripts/enoch/pictures.md and put in scripts/enoch/pictures/,
-// named as that list names them (enoch-006.jpg, enoch-book-2.png). They are
-// not committed — they are the originals, at full size — only what the
-// build makes of them under public/books is. A picture not there yet is
-// simply not in the book; the list's "Shows:" line is each one's
-// description for screen readers. Every chapter must number its verses from
-// {1} without a gap, and end on the verse Charles's chapter ends on (LAST,
-// below); nothing of Charles's critical marks may be left in it.
+// The pictures, one engraving at the head of every chapter and a plate on
+// each book-within-the-book's page, are made by the owner from the prompts
+// in <folder>/pictures.md and put in <folder>/pictures/, named as that list
+// names them (enoch-006.jpg, enoch-book-2.png). They are not committed —
+// they are the originals, at full size — only what the build makes of them
+// under public/books is. A picture not there yet is simply not in the book;
+// the list's "Shows:" line is each one's description for screen readers.
+//
+// Enoch's cover is William Blake's lithograph "Enoch" (1806–7; The
+// Metropolitan Museum of Art, public domain), cropped, toned and framed.
 
 import { existsSync, readdirSync, readFileSync, rmSync } from "fs";
 import path from "path";
 import { BOOKS } from "../lib/bible.ts";
 import { writeBook } from "./book/write.mjs";
 
-const DIR = path.join(process.cwd(), "scripts", "enoch");
-const SLUG = "book-of-enoch";
+// ---- which book ------------------------------------------------------------
 
-/**
- * The last verse of each chapter in Charles's numbering, chapters 1 to 108,
- * read from his 1917 text (the Global Grey printing of it) and checked by
- * hand where that printing drops a verse number: 10:22, 74:17, 89:77.
- */
-const LAST = [
-  9, 3, 1, 1, 9, 8, 6, 4, 11, 22, 2, 6, 10, 25, 12, 4, 8, 16, 3, 8,
-  10, 14, 4, 6, 7, 6, 5, 3, 2, 3, 3, 6, 4, 3, 1, 4, 5, 6, 14, 10,
-  9, 3, 4, 1, 6, 8, 4, 10, 4, 5, 5, 9, 7, 10, 4, 8, 3, 6, 3, 25,
-  13, 16, 12, 2, 12, 3, 13, 5, 29, 4, 17, 37, 8, 17, 9, 14, 8, 17, 6, 8,
-  10, 20, 11, 6, 10, 6, 4, 3, 77, 42, 19, 5, 14, 11, 7, 8, 10, 16, 16, 13,
-  9, 11, 15, 13, 2, 19, 3, 15,
-];
+const args = process.argv.slice(2);
+const REF = args[0] === "--ref";
+const BOOK = REF ? null : args[0];
+const DIR = BOOK ? path.join(process.cwd(), "scripts", BOOK) : null;
+if (!REF && (!BOOK || !existsSync(path.join(DIR, "book.json")))) {
+  console.error('usage: node scripts/build-retold.mjs <enoch | jasher> [--check [files]]\n       node scripts/build-retold.mjs --ref "Genesis 6:1–4"');
+  process.exit(1);
+}
+/** slug, title, author, source (whose numbering), pictures (their names' prefix), last */
+const CONFIG = BOOK ? JSON.parse(readFileSync(path.join(DIR, "book.json"), "utf8")) : null;
+const SLUG = CONFIG?.slug;
+/** The last verse of each chapter in its source's numbering, chapter 1 first. */
+const LAST = CONFIG?.last ?? [];
 
 const MARKS = /[⌈⌉†‡]|\[\[|\]\]|\. \. \./;
 
@@ -124,8 +130,8 @@ function refsIn(text) {
   return found;
 }
 
-if (process.argv[2] === "--ref") {
-  for (const r of refsIn(`[${process.argv.slice(3).join(" ")}]`)) {
+if (REF) {
+  for (const r of refsIn(`[${args.slice(1).join(" ")}]`)) {
     console.log(r.error ? `✗ ${r.piece}: ${r.error}` : `${r.piece}\n  ${r.text}\n`);
   }
   process.exit(0);
@@ -141,9 +147,9 @@ const inline = (s) =>
     .trim();
 
 /**
- * One file read into its parts, with what is wrong with it. A book of Enoch
- * may run on into the next file (the Parables are two): `group` is the book
- * the file before it ended in.
+ * One file read into its parts, with what is wrong with it. A book within the
+ * book may run on into the next file (Enoch's Parables are two): `group` is
+ * the book the file before it ended in.
  */
 function readFile(file, group = null) {
   const name = path.basename(file);
@@ -183,7 +189,7 @@ function readFile(file, group = null) {
     if (book) {
       flush();
       group = book[1].trim();
-      // the note stands alone; a book of Enoch is a group, and its own page
+      // the note stands alone; a book within the book is a group, and its own page
       const note = name.startsWith("00");
       part = note
         ? { id: "note", title: group, blocks: [] }
@@ -217,7 +223,7 @@ function readFile(file, group = null) {
 
   for (const p of parts) {
     const text = p.blocks.map((b) => (b.kind === "v" ? b.stanzas.flat().join(" ") : b.text)).join(" ");
-    if (MARKS.test(text)) problems.push(`${name}: ${p.label ?? p.title}: Charles's critical marks left in: "${text.match(MARKS)[0]}"`);
+    if (MARKS.test(text)) problems.push(`${name}: ${p.label ?? p.title}: a translator's critical marks left in: "${text.match(MARKS)[0]}"`);
     if (/[{}]/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: a stray brace`);
     if (/\*/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: an unclosed italic`);
     if (!p.blocks.length) problems.push(`${name}: ${p.label ?? p.title}: nothing in it`);
@@ -232,7 +238,7 @@ function readFile(file, group = null) {
     if (gap !== -1) {
       problems.push(`${name}: chapter ${p.n}: verse ${verses[gap]} where ${gap + 1} should be (verses ${verses.join(",")})`);
     } else if (verses.length !== want) {
-      problems.push(`${name}: chapter ${p.n}: ends at verse ${verses.length}; Charles's ends at ${want}`);
+      problems.push(`${name}: chapter ${p.n}: ends at verse ${verses.length}; ${CONFIG.source} ends at ${want}`);
     }
     if (!text.startsWith("<sup>1</sup>")) problems.push(`${name}: chapter ${p.n}: does not begin with verse 1`);
   }
@@ -250,9 +256,8 @@ function slugOf(title) {
 
 // ---------------------------------------------------------------------------
 
-const args = process.argv.slice(2);
-const checkOnly = args[0] === "--check";
-const named = checkOnly ? args.slice(1) : [];
+const checkOnly = args[1] === "--check";
+const named = checkOnly ? args.slice(2) : [];
 const files = named.length
   ? named.map((f) => path.resolve(f))
   : readdirSync(DIR)
@@ -319,7 +324,7 @@ const shows = new Map();
 if (existsSync(path.join(DIR, "pictures.md"))) {
   let name = null;
   for (const line of readFileSync(path.join(DIR, "pictures.md"), "utf8").split("\n")) {
-    const head = line.match(/^### (enoch-[a-z0-9-]+) \|/);
+    const head = line.match(/^### ([a-z]+-[a-z0-9-]+) \|/);
     if (head) name = head[1];
     const said = line.match(/^Shows: (.+)$/);
     if (said && name) shows.set(name, said[1].trim());
@@ -336,9 +341,9 @@ let placed = 0;
 for (const p of parts) {
   const name =
     p.n !== undefined
-      ? `enoch-${String(p.n).padStart(3, "0")}`
+      ? `${CONFIG.pictures}-${String(p.n).padStart(3, "0")}`
       : p.group && p.group === p.title
-        ? `enoch-book-${++books}`
+        ? `${CONFIG.pictures}-book-${++books}`
         : null;
   if (!name || !pictureOf(name)) continue;
   p.picture = name;
@@ -359,8 +364,8 @@ await writeBook({
   slug: SLUG,
   out: OUT,
   parts: parts.map(({ n, refs, ...p }) => p),
-  title: "The Book of Enoch",
-  author: "After R. H. Charles’s translation (1917)",
+  title: CONFIG.title,
+  author: CONFIG.author,
   coverFile: cover,
   pictureFile: async (name) => pictureOf(name),
 });

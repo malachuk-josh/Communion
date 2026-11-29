@@ -26,7 +26,7 @@
 
 ### 📚 Bookshelf
 - Books to read beside Scripture, each with its contents, its pictures and a download for offline reading: Bunyan's Pilgrim's Progress (both parts) and Holy War retold in modern English, Milton's Paradise Lost in modern verse, Dante in Longfellow's translation, Sion, a novel, and the Book of Enoch
-- The Book of Enoch (1 Enoch) in modern English, verse for verse after R. H. Charles's translation of 1917, under its five books, with Charles's chapter and verse numbers; written in `scripts/enoch/` and built by `node scripts/build-enoch.mjs`, which checks every chapter's verses against Charles's
+- The Book of Enoch (1 Enoch) in modern English, verse for verse after R. H. Charles's translation of 1917, under its five books, with Charles's chapter and verse numbers; written in `scripts/enoch/` and built by `node scripts/build-retold.mjs enoch`, which checks every chapter's verses against Charles's and every Bible reference against the King James text
 
 ### ✨ AI (Claude, by Anthropic), turned on per reader
 - Ask about a verse, from Compare

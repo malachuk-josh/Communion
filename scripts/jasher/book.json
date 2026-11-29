@@ -1,0 +1,15 @@
+{
+  "slug": "book-of-jasher",
+  "title": "The Book of Jasher",
+  "author": "After the English translation of 1840",
+  "source": "the 1840 edition's",
+  "pictures": "jasher",
+  "about": "Last verse of each chapter as the 1840 translation (Noah and Gould, New York) numbers it, read from a typed transcription and checked against the 1887 reprint, which agrees chapter for chapter where its scan can be read.",
+  "last": [
+    36, 37, 38, 21, 36, 42, 51, 36, 39, 39, 61, 70, 28, 33, 47, 36, 20, 43, 60, 30,
+    48, 55, 90, 45, 28, 39, 17, 29, 43, 29, 77, 73, 52, 70, 25, 38, 50, 52, 65, 52,
+    34, 53, 48, 80, 32, 20, 33, 66, 44, 39, 54, 42, 32, 110, 36, 68, 45, 30, 28, 31,
+    25, 27, 35, 50, 38, 31, 61, 32, 9, 51, 16, 42, 48, 23, 22, 62, 51, 16, 57, 63,
+    62, 37, 43, 32, 63, 12, 11, 65, 54, 50, 17
+  ]
+}
