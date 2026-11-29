@@ -24,7 +24,7 @@
 
 {46} Jonathan believed him and did as he said, and sent away his army, and they went off into the land of Judea. {47} He kept with him only three thousand men, of whom he sent two thousand into Galilee, and a thousand went with him. {48} But as soon as Jonathan entered Ptolemais, the people of Ptolemais shut the gates and seized him, and all who had come with him they killed with the sword.
 
-{49} Then Tryphon sent an army of foot soldiers and horsemen into Galilee and into the great plain, to destroy all Jonathan's men. {50} But when they learned that Jonathan and those with him had been taken and killed, they encouraged one another, and went on in close order, ready to fight. {51} Those who were pursuing them saw that they were ready to fight for their lives, and turned back. {52} So they all came into the land of Judea in peace, and there they mourned for Jonathan and those who had been with him, and they were greatly afraid; and all Israel made great lamentation. {53} Then all the nations around them sought to destroy them; for they said, "They have no leader, and no one to help them. So now let us make war on them, and wipe out the memory of them from among men."
+{49} Then Tryphon sent an army of foot soldiers and horsemen into Galilee and into the great plain, to destroy all Jonathan's men. {50} But when they learned that Jonathan and those with him had been taken and killed, they encouraged one another, and went on in close order, ready to fight. {51} Those who were pursuing them saw that they were ready to fight for their lives, and turned back. {52} So they all came into the land of Judea in peace, and there they mourned for Jonathan and those who had been with him, and they were greatly afraid; and all Israel made great lamentation. {53} Then all the nations around them sought to destroy them; for they said, "They have no leader, and no one to help them. So now let us make war on them, and wipe out the memory of them from among men." [Psalm 83:4]
 
 ## 13 | Tryphon kills Jonathan, and Simon frees Israel
 
@@ -71,10 +71,10 @@
 >
 > {8} Then they tilled their ground in peace,
 > and the earth gave its increase,
-> and the trees of the field their fruit.
+> and the trees of the field their fruit. [Leviticus 26:4]
 > {9} The old men all sat in the streets,
 > talking together of good things,
-> and the young men put on glorious garments of war.
+> and the young men put on glorious garments of war. [Zechariah 8:4]
 > {10} He provided food for the cities,
 > and furnished them with every means of defense,
 > so that his honorable name was renowned to the end of the world.
@@ -82,7 +82,7 @@
 > {11} He made peace in the land,
 > and Israel rejoiced with great joy.
 > {12} For every man sat under his vine and his fig tree,
-> and there was no one to make them afraid.
+> and there was no one to make them afraid. [Micah 4:4; 1 Kings 4:25]
 > {13} Nor was anyone left in the land to fight against them;
 > indeed, the kings themselves were overthrown in those days.
 > {14} He strengthened all the lowly among his people;
@@ -131,7 +131,7 @@
 
 {1} Then John came up from Gezer and told Simon his father what Cendebeus had done. {2} So Simon called his two eldest sons, Judas and John, and said to them, "I and my brothers and my father's house have fought against the enemies of Israel from my youth to this day, and things have prospered so well in our hands that we have delivered Israel many times. {3} But now I am old, and you, by God's mercy, are of age. Take my place and my brother's, and go and fight for our nation; and may the help from heaven be with you."
 
-{4} So he chose out of the country twenty thousand fighting men with horsemen, and they went out against Cendebeus and spent the night at Modin. {5} When they rose in the morning and went into the plain, a very great army of foot soldiers and horsemen came against them; but there was a stream between them. {6} So he and his people camped opposite them; and when he saw that the people were afraid to cross the stream, he crossed first himself, and then the men, seeing him, crossed after him. {7} That done, he divided his men and set the horsemen in the midst of the foot soldiers, for the enemy's horsemen were very many. {8} Then they sounded the holy trumpets, and Cendebeus and his army were put to flight, so that many of them were killed, and the rest escaped to the stronghold. {9} At that time Judas, John's brother, was wounded; but John kept pursuing them until he came to Cedron, which Cendebeus had built. {10} So they fled to the towers in the fields of Azotus; and he burned it with fire, so that about two thousand of them were killed. Then he returned to the land of Judea in peace.
+{4} So he chose out of the country twenty thousand fighting men with horsemen, and they went out against Cendebeus and spent the night at Modin. {5} When they rose in the morning and went into the plain, a very great army of foot soldiers and horsemen came against them; but there was a stream between them. {6} So he and his people camped opposite them; and when he saw that the people were afraid to cross the stream, he crossed first himself, and then the men, seeing him, crossed after him. {7} That done, he divided his men and set the horsemen in the midst of the foot soldiers, for the enemy's horsemen were very many. {8} Then they sounded the holy trumpets, and Cendebeus and his army were put to flight, so that many of them were killed, and the rest escaped to the stronghold. [Numbers 10:8–9] {9} At that time Judas, John's brother, was wounded; but John kept pursuing them until he came to Cedron, which Cendebeus had built. {10} So they fled to the towers in the fields of Azotus; and he burned it with fire, so that about two thousand of them were killed. Then he returned to the land of Judea in peace.
 
 {11} Now Ptolemy the son of Abubus had been made governor of the plain of Jericho, and he had an abundance of silver and gold, {12} for he was the high priest's son-in-law. {13} So his heart was lifted up, and he planned to take the country for himself, and plotted treacherously against Simon and his sons to destroy them. {14} Now Simon was visiting the cities in the country and seeing to their good order; and at that time he went down to Jericho himself with his sons Mattathias and Judas, in the hundred and seventy-seventh year, in the eleventh month, which is called Sebat. {15} There the son of Abubus received them treacherously in a little stronghold called Docus, which he had built, and gave them a great banquet; but he had hidden men there. {16} So when Simon and his sons had drunk freely, Ptolemy and his men rose up and took their weapons, and rushed in on Simon in the banqueting hall, and killed him and his two sons and some of his servants. {17} In doing this he committed a great treachery, and repaid evil for good.
 
