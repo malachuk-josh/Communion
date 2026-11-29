@@ -645,7 +645,7 @@ hands against us."
 
 {1} I swear to you that in heaven the angels remember you for good before the
 glory of the Great One, and your names are written before the glory of the
-Great One. {2} Be hopeful; for before, you were put to shame through ill and
+Great One. {2} Be hopeful; for before now you were put to shame through ill and
 affliction, but now you will shine like the lights of heaven; you will shine
 and you will be seen, and the portals of heaven will be opened to you. {3} And
 in your cry, cry for judgment, and it will appear to you; for all your

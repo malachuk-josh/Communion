@@ -105,7 +105,7 @@ of the night, arise through the course of the sun: by it these distinctions are
 made. {34} So it comes about that its course becomes longer day by day, and its
 course shorter night by night. {35} This is the law and the course of the sun,
 and his return as often as he returns sixty times and rises, that is, the great
-light which is named the sun, for ever and ever. {36} That which rises in this
+light which is named the sun, forever and ever. {36} That which rises in this
 way is the great light, and it is so named according to its appearance, as the
 Lord commanded. {37} As he rises, so he sets; he does not decrease and does not
 rest, but runs day and night. His light is seven times brighter than that of the
@@ -191,7 +191,7 @@ portal. And the exactness of the year is accomplished through its three hundred
 and sixty-four separate stations.
 
 {3} The angel Uriel showed me the signs and the times and the years and the
-days: Uriel, whom the Lord of glory has set for ever over all the lights of
+days: Uriel, whom the Lord of glory has set forever over all the lights of
 heaven, in heaven and in the world, so that they should rule on the face of
 heaven and be seen on the earth, and be leaders for the day and the night,
 that is, the sun, moon and stars, and all the ministering creatures that make
@@ -257,7 +257,7 @@ you, my son Methuselah.
 
 {1} The first quarter is called the east, because it is the first; and the
 second, the south, because the Most High will come down there, yes, there in a
-quite special sense will He who is blessed for ever come down. {2} The west
+quite special sense will He who is blessed forever come down. {2} The west
 quarter is named the diminished, because there all the lights of heaven wane
 and go down. {3} The fourth quarter, named the north, is divided into three
 parts: the first of them is for people to live in; the second contains seas of
@@ -388,7 +388,7 @@ them, and understood everything. I read the book of all the deeds of mankind,
 and of all the children of flesh who will be on the earth to the remotest
 generations.
 
-> {3} At once I blessed the great Lord, the King of glory for ever,
+> {3} At once I blessed the great Lord, the King of glory forever,
 > because He has made all the works of the world,
 > and I praised the Lord because of His patience,
 > and blessed Him because of the children of men.
@@ -445,7 +445,7 @@ together with the four that are intercalated, which divide the four portions of
 the year, which lead them and enter with them four days. {5} Because of them
 people will be at fault and not count them in the whole reckoning of the year;
 yes, people will be at fault and not recognize them accurately. {6} For they
-belong to the reckoning of the year and are truly recorded in it for ever, one
+belong to the reckoning of the year and are truly recorded in it forever, one
 in the first portal and one in the third, and one in the fourth and one in the
 sixth, and the year is completed in three hundred and sixty-four days.
 
