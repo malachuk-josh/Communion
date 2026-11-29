@@ -9,12 +9,16 @@
 
 import { useEffect, useState } from "react";
 
-const KEY = "communion.bookPictures";
+// A fresh key: every reader was set back to pictures on (December 2026), and
+// the earlier choice is cleared; a reader may still turn them off again.
+const KEY = "communion.bookPictures.v2";
+const OLD_KEY = "communion.bookPictures";
 const EVENT = "communion:bookPictures";
 
 /** Whether the Bookshelf shows the books' pictures. On until turned off. */
 export function readBookPictures(): boolean {
   try {
+    localStorage.removeItem(OLD_KEY);
     return localStorage.getItem(KEY) !== "0";
   } catch {
     return true;
