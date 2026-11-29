@@ -54,13 +54,13 @@ law.
 ## 1 | Wisdom and the fear of the Lord
 
 > {1} All wisdom comes from the Lord
-> and is with Him forever.
+> and is with Him forever. [Proverbs 2:6]
 > {2} Who can count the sand of the sea,
 > the drops of rain, and the days of eternity?
 > {3} Who can find out the height of heaven,
 > the breadth of the earth, the deep, and wisdom?
 > {4} Wisdom was created before all things,
-> and the understanding of prudence from everlasting.
+> and the understanding of prudence from everlasting. [Proverbs 8:22–23]
 > {5} The word of God Most High is the fountain of wisdom,
 > and her ways are everlasting commandments.
 > {6} To whom has the root of wisdom been revealed?
@@ -81,7 +81,7 @@ law.
 > {13} Whoever fears the Lord, it will go well with him at the last,
 > and he will find favor on the day of his death.
 > {14} To fear the Lord is the beginning of wisdom,
-> and it was created with the faithful in the womb.
+> and it was created with the faithful in the womb. [Psalm 111:10; Proverbs 9:10]
 > {15} She has built an everlasting foundation among men,
 > and she will remain with their descendants.
 > {16} To fear the Lord is the fullness of wisdom,
@@ -111,7 +111,7 @@ law.
 > {26} If you desire wisdom, keep the commandments,
 > and the Lord will give her to you.
 > {27} For the fear of the Lord is wisdom and instruction,
-> and faith and meekness are His delight.
+> and faith and meekness are His delight. [Job 28:28; Proverbs 15:33]
 > {28} Do not distrust the fear of the Lord when you are poor,
 > and do not come to Him with a divided heart.
 > {29} Do not be a hypocrite in the sight of men,
@@ -134,7 +134,7 @@ law.
 > {4} Whatever is brought upon you, accept it cheerfully,
 > and be patient when you are brought low.
 > {5} For gold is tested in the fire,
-> and acceptable men in the furnace of adversity.
+> and acceptable men in the furnace of adversity. [Proverbs 17:3; Isaiah 48:10]
 > {6} Believe in Him, and He will help you;
 > make your way straight, and trust in Him.
 >
@@ -147,10 +147,10 @@ law.
 > {10} Look at the generations of old and see:
 > did anyone ever trust in the Lord and was put to shame?
 > Or did anyone abide in His fear and was forsaken?
-> Or whom did He ever despise who called upon Him?
+> Or whom did He ever despise who called upon Him? [Psalm 22:4–5; Psalm 37:25]
 > {11} For the Lord is full of compassion and mercy,
 > slow to anger and very tenderhearted;
-> He forgives sins and saves in the time of affliction.
+> He forgives sins and saves in the time of affliction. [Psalm 86:15; James 5:11]
 >
 > {12} Woe to fearful hearts and faint hands,
 > and to the sinner who walks two ways!
@@ -167,7 +167,7 @@ law.
 > and humble their souls in His sight,
 > {18} saying, "We will fall into the hands of the Lord,
 > and not into the hands of men;
-> for as His majesty is, so is His mercy."
+> for as His majesty is, so is His mercy." [2 Samuel 24:14]
 
 ## 3 | On honoring parents, and on humility
 
@@ -184,7 +184,7 @@ law.
 > {7} He who fears the Lord will honor his father,
 > and will serve his parents as his masters.
 > {8} Honor your father and mother in word and in deed,
-> so that a blessing may come upon you from them.
+> so that a blessing may come upon you from them. [Exodus 20:12; Deuteronomy 5:16]
 > {9} For the blessing of the father establishes the houses of children,
 > but the curse of the mother uproots foundations.
 > {10} Do not glory in your father's dishonor,
@@ -211,9 +211,9 @@ law.
 > {20} For the power of the Lord is great,
 > and He is honored by the lowly.
 > {21} Do not seek out things that are too hard for you,
-> nor search into things beyond your strength.
+> nor search into things beyond your strength. [Psalm 131:1]
 > {22} But think with reverence on what you are commanded,
-> for you have no need to see with your eyes the things that are hidden.
+> for you have no need to see with your eyes the things that are hidden. [Deuteronomy 29:29]
 > {23} Do not be curious about needless matters,
 > for more is shown to you than men understand.
 > {24} For many are led astray by their own vain opinion,
@@ -248,7 +248,7 @@ law.
 > {5} Do not turn your eye away from the needy,
 > and give him no cause to curse you;
 > {6} for if he curses you in the bitterness of his soul,
-> his prayer will be heard by Him who made him.
+> his prayer will be heard by Him who made him. [Deuteronomy 24:15]
 > {7} Win for yourself the love of the congregation,
 > and bow your head to a great man.
 > {8} Do not let it trouble you to bend your ear to the poor,
@@ -258,12 +258,12 @@ law.
 > {10} Be a father to the fatherless,
 > and like a husband to their mother;
 > so you will be like a son of the Most High,
-> and He will love you more than your mother does.
+> and He will love you more than your mother does. [Psalm 68:5]
 >
 > {11} Wisdom exalts her children
 > and lays hold of those who seek her.
 > {12} He who loves her loves life,
-> and those who seek her early will be filled with joy.
+> and those who seek her early will be filled with joy. [Proverbs 8:17, 35]
 > {13} He who holds her fast will inherit glory,
 > and wherever she enters, the Lord will bless.
 > {14} Those who serve her will minister to the Holy One,
@@ -310,7 +310,7 @@ law.
 ## 5 | On presuming on mercy, and on speech
 
 > {1} Do not set your heart on your goods,
-> and do not say, "I have enough for my life."
+> and do not say, "I have enough for my life." [Psalm 62:10]
 > {2} Do not follow your own mind and your strength,
 > to walk in the ways of your heart;
 > {3} and do not say, "Who can hold me to account for my deeds?"
@@ -329,7 +329,7 @@ law.
 > and in your security you will be destroyed
 > and perish in the day of vengeance.
 > {8} Do not set your heart on goods unjustly gotten,
-> for they will not profit you in the day of calamity.
+> for they will not profit you in the day of calamity. [Proverbs 10:2; Proverbs 11:4]
 >
 > {9} Do not winnow with every wind,
 > nor go along every path;
@@ -338,9 +338,9 @@ law.
 > and let your word be the same.
 > {11} Be quick to hear,
 > let your life be sincere,
-> and give your answer with patience.
+> and give your answer with patience. [James 1:19]
 > {12} If you have understanding, answer your neighbor;
-> if not, put your hand over your mouth.
+> if not, put your hand over your mouth. [Proverbs 30:32]
 > {13} Honor and shame are in talk,
 > and a man's tongue is his downfall.
 > {14} Do not be called a gossip,
@@ -432,7 +432,7 @@ law.
 > {37} Let your mind dwell on the ordinances of the Lord,
 > and meditate continually on His commandments;
 > He will establish your heart,
-> and give you wisdom as you desire.
+> and give you wisdom as you desire. [Psalm 1:2]
 
 ## 7 | On duties to God, household and neighbor
 
@@ -440,10 +440,10 @@ law.
 > {2} Depart from the unjust,
 > and iniquity will turn away from you.
 > {3} My son, do not sow in the furrows of unrighteousness,
-> and you will not reap them sevenfold.
+> and you will not reap them sevenfold. [Job 4:8; Proverbs 22:8]
 >
 > {4} Do not seek preeminence from the Lord,
-> nor the seat of honor from the king.
+> nor the seat of honor from the king. [Proverbs 25:6–7]
 > {5} Do not justify yourself before the Lord,
 > nor boast of your wisdom before the king.
 > {6} Do not seek to be a judge
@@ -465,20 +465,20 @@ law.
 > {13} Do not make a habit of telling any kind of lie,
 > for the habit of it is not good.
 > {14} Do not use many words in a gathering of elders,
-> and do not babble on when you pray.
+> and do not babble on when you pray. [Ecclesiastes 5:2; Matthew 6:7]
 > {15} Do not hate hard labor, nor farm work,
 > which the Most High has ordained.
 > {16} Do not number yourself among the crowd of sinners,
 > but remember that wrath will not be long delayed.
 > {17} Humble yourself greatly,
-> for the vengeance on the ungodly is fire and worms.
+> for the vengeance on the ungodly is fire and worms. [Isaiah 66:24; Mark 9:48]
 >
 > {18} Do not exchange a friend for any good thing at all,
 > nor a faithful brother for the gold of Ophir.
 > {19} Do not part from a wise and good woman,
-> for her grace is above gold.
+> for her grace is above gold. [Proverbs 31:10]
 > {20} When your servant works faithfully, do not mistreat him,
-> nor the hired man who gives himself wholly to you.
+> nor the hired man who gives himself wholly to you. [Deuteronomy 24:14]
 > {21} Let your soul love a good servant,
 > and do not cheat him of his freedom.
 > {22} Do you have cattle? Look after them;
@@ -500,21 +500,21 @@ law.
 > {29} Fear the Lord with all your soul,
 > and revere His priests.
 > {30} Love Him who made you with all your strength,
-> and do not forsake His ministers.
+> and do not forsake His ministers. [Deuteronomy 6:5]
 > {31} Fear the Lord and honor the priest,
 > and give him his portion, as you are commanded:
 > the firstfruits, and the trespass offering,
 > and the gift of the shoulders, and the sacrifice of sanctification,
-> and the firstfruits of the holy things.
+> and the firstfruits of the holy things. [Numbers 18:8–19; Deuteronomy 18:3–4]
 >
 > {32} And stretch out your hand to the poor,
 > so that your blessing may be made complete.
 > {33} A gift has grace in the sight of every man living,
 > and do not withhold it from the dead.
 > {34} Do not fail to be with those who weep,
-> and mourn with those who mourn.
+> and mourn with those who mourn. [Romans 12:15]
 > {35} Do not be slow to visit the sick,
-> for that will make you loved.
+> for that will make you loved. [Matthew 25:36]
 > {36} Whatever you take in hand, remember the end,
 > and you will never go wrong.
 
@@ -553,7 +553,7 @@ law.
 > {12} Do not lend to one who is mightier than you;
 > and if you lend to him, count it as lost.
 > {13} Do not stand surety beyond your means;
-> and if you do stand surety, be ready to pay.
+> and if you do stand surety, be ready to pay. [Proverbs 22:26–27]
 > {14} Do not go to law against a judge,
 > for they will judge in his favor according to his honor.
 > {15} Do not travel on the road with a reckless man,
@@ -563,7 +563,7 @@ law.
 > {16} Do not quarrel with an angry man,
 > and do not go with him into a lonely place;
 > for blood is as nothing in his sight,
-> and where there is no help, he will strike you down.
+> and where there is no help, he will strike you down. [Proverbs 22:24]
 > {17} Do not take counsel with a fool,
 > for he cannot keep a secret.
 > {18} Do nothing secret before a stranger,
@@ -576,15 +576,15 @@ law.
 > {1} Do not be jealous over the wife of your bosom,
 > and do not teach her an evil lesson against yourself.
 > {2} Do not give your soul to a woman,
-> so that she sets her foot on all you have.
+> so that she sets her foot on all you have. [Proverbs 31:3]
 > {3} Do not meet with a prostitute,
 > or you may fall into her snares.
 > {4} Do not keep much company with a woman who is a singer,
 > or you may be caught by her wiles.
 > {5} Do not gaze at a young woman,
-> or you may fall by the very things that are precious in her.
+> or you may fall by the very things that are precious in her. [Job 31:1]
 > {6} Do not give your soul to prostitutes,
-> or you may lose your inheritance.
+> or you may lose your inheritance. [Proverbs 29:3]
 > {7} Do not look all around you in the streets of the city,
 > nor wander in its lonely places.
 > {8} Turn your eye away from a beautiful woman,
@@ -600,10 +600,10 @@ law.
 > {10} Do not forsake an old friend,
 > for a new one is not his equal.
 > A new friend is like new wine;
-> when it has grown old, you will drink it with pleasure.
+> when it has grown old, you will drink it with pleasure. [Luke 5:39]
 >
 > {11} Do not envy the glory of a sinner,
-> for you do not know what his end will be.
+> for you do not know what his end will be. [Proverbs 23:17; Psalm 73:3, 17]
 > {12} Do not delight in what the ungodly take pleasure in,
 > but remember that they will not go unpunished to their grave.
 > {13} Keep far from the man who has power to kill,
@@ -633,7 +633,7 @@ law.
 > {3} An unwise king destroys his people,
 > but through the prudence of those in authority the city will be inhabited.
 > {4} The power of the earth is in the hand of the Lord,
-> and in due time He will set over it one who will serve it well.
+> and in due time He will set over it one who will serve it well. [Daniel 4:17]
 > {5} In the hand of God is the prosperity of man,
 > and on the person of the scribe He will lay His honor.
 >
@@ -659,7 +659,7 @@ law.
 > and therefore the Lord brought strange calamities upon them
 > and overthrew them utterly.
 > {14} The Lord has cast down the thrones of proud princes,
-> and set up the meek in their place.
+> and set up the meek in their place. [Luke 1:52]
 > {15} The Lord has plucked up the roots of the proud nations,
 > and planted the lowly in their place.
 > {16} The Lord overthrew the lands of the nations,
@@ -689,7 +689,7 @@ law.
 > {26} Do not be overwise in doing your work,
 > and do not boast of yourself in the time of your distress.
 > {27} Better is he who labors and has plenty of everything
-> than he who boasts of himself and lacks bread.
+> than he who boasts of himself and lacks bread. [Proverbs 12:9]
 > {28} My son, glorify your soul in meekness,
 > and give it the honor it deserves.
 > {29} Who will justify one who sins against his own soul?
@@ -704,7 +704,7 @@ law.
 > {1} Wisdom lifts up the head of one of low degree,
 > and makes him sit among great men.
 > {2} Do not praise a man for his good looks,
-> nor loathe a man for his outward appearance.
+> nor loathe a man for his outward appearance. [1 Samuel 16:7]
 > {3} The bee is small among the things that fly,
 > but her fruit is the chief of sweet things.
 >
@@ -720,7 +720,7 @@ law.
 > {7} Do not find fault before you have examined the truth;
 > understand first, and then rebuke.
 > {8} Do not answer before you have heard the case,
-> nor interrupt men in the middle of their talk.
+> nor interrupt men in the middle of their talk. [Proverbs 18:13]
 > {9} Do not quarrel over a matter that does not concern you,
 > and do not sit in judgment with sinners.
 >
@@ -737,7 +737,7 @@ law.
 > {13} and lifted up his head from misery,
 > so that many who saw it marveled at him.
 > {14} Prosperity and adversity, life and death,
-> poverty and riches, come from the Lord.
+> poverty and riches, come from the Lord. [1 Samuel 2:6–7]
 > {15} Wisdom, knowledge, and understanding of the law are from the Lord;
 > love, and the way of good works, are from Him.
 > {16} Error and darkness began together with sinners,
@@ -749,7 +749,7 @@ law.
 > {19} he says, "I have found rest,
 > and now I will eat of my goods continually";
 > and yet he does not know what time will come upon him,
-> and that he must leave those things to others and die.
+> and that he must leave those things to others and die. [Luke 12:19–20]
 >
 > {20} Be steadfast in your covenant, and give yourself to it,
 > and grow old in your work.
@@ -830,7 +830,7 @@ law.
 > {16} An enemy speaks sweetly with his lips,
 > but in his heart he plots how to throw you into a pit;
 > he will weep with his eyes,
-> but if he finds an opportunity, he will not have his fill of blood.
+> but if he finds an opportunity, he will not have his fill of blood. [Proverbs 26:24–25]
 > {17} If adversity comes upon you, you will find him there first;
 > and though he pretends to help you, he will undermine you.
 > {18} He will shake his head and clap his hands,
@@ -862,7 +862,7 @@ law.
 > and brought low in your merriment.
 >
 > {9} If you are invited by a mighty man, hold back,
-> and he will invite you all the more.
+> and he will invite you all the more. [Luke 14:8–10]
 > {10} Do not press yourself on him, or you may be pushed back;
 > do not stand far off, or you may be forgotten.
 > {11} Do not presume to talk with him as an equal,
@@ -882,7 +882,7 @@ law.
 > {16} All flesh keeps company according to kind,
 > and a man will cling to his like.
 > {17} What fellowship has the wolf with the lamb?
-> So it is with the sinner and the godly.
+> So it is with the sinner and the godly. [2 Corinthians 6:14]
 > {18} What agreement is there between the hyena and a dog?
 > And what peace between the rich and the poor?
 > {19} As the wild donkey is the lion's prey in the wilderness,
@@ -891,11 +891,11 @@ law.
 > so the rich loathe the poor.
 >
 > {21} A rich man beginning to fall is held up by his friends,
-> but a poor man who is down is thrust away by his friends.
+> but a poor man who is down is thrust away by his friends. [Proverbs 14:20; Proverbs 19:4]
 > {22} When a rich man has fallen, he has many helpers;
 > he speaks things not fit to be spoken, and yet men justify him.
 > The poor man slipped, and yet they rebuked him too;
-> he spoke wisely, and could find no place.
+> he spoke wisely, and could find no place. [Ecclesiastes 9:16]
 > {23} When a rich man speaks, everyone holds his tongue,
 > and see, what he says they praise to the clouds;
 > but if the poor man speaks, they say, "Who is this fellow?"
@@ -905,21 +905,21 @@ law.
 > and poverty is evil in the mouth of the ungodly.
 > {25} A man's heart changes his face,
 > whether for good or for evil,
-> and a merry heart makes a cheerful face.
+> and a merry heart makes a cheerful face. [Proverbs 15:13]
 > {26} A cheerful face is a sign of a heart that prospers,
 > and the finding out of parables is a wearisome labor of the mind.
 
 ## 14 | On the miser, death, and seeking wisdom
 
 > {1} Blessed is the man who has not slipped with his mouth
-> and is not stung by the multitude of sins.
+> and is not stung by the multitude of sins. [James 3:2]
 > {2} Blessed is he whose conscience has not condemned him,
 > and who has not fallen from his hope in the Lord.
 >
 > {3} Riches are not fitting for a miser;
 > and what should an envious man do with money?
 > {4} He who gathers by depriving his own soul gathers for others,
-> who will spend his goods in wild living.
+> who will spend his goods in wild living. [Ecclesiastes 4:8]
 > {5} He who is evil to himself, to whom will he be good?
 > He will take no pleasure in his goods.
 > {6} There is none worse than he who begrudges himself,
@@ -931,7 +931,7 @@ law.
 > {9} A covetous man's eye is not satisfied with his portion,
 > and the iniquity of the wicked dries up his soul.
 > {10} An evil eye begrudges his bread,
-> and he is a miser at his own table.
+> and he is a miser at his own table. [Proverbs 23:6]
 >
 > {11} My son, as far as you are able, do good to yourself,
 > and give the Lord His due offering.
@@ -942,15 +942,15 @@ law.
 > {14} Do not deprive yourself of the good day,
 > and do not let your share of a good desire pass you by.
 > {15} Will you not leave your labors to another,
-> and your toil to be divided by lot?
+> and your toil to be divided by lot? [Ecclesiastes 2:18]
 > {16} Give, and take, and sanctify your soul,
 > for there is no seeking of delicacies in the grave.
 > {17} All flesh grows old like a garment,
-> for the covenant from the beginning is, "You will surely die."
+> for the covenant from the beginning is, "You will surely die." [Genesis 2:17; Isaiah 51:6]
 > {18} As with the green leaves on a thick tree,
 > some fall and some grow,
 > so it is with the generation of flesh and blood:
-> one comes to an end, and another is born.
+> one comes to an end, and another is born. [Ecclesiastes 1:4]
 > {19} Every work rots and wastes away,
 > and the one who made it will go with it.
 >
@@ -961,7 +961,7 @@ law.
 > {22} Go after her like one who follows a trail,
 > and lie in wait in her ways.
 > {23} He who peers in at her windows
-> will also listen at her doors.
+> will also listen at her doors. [Proverbs 8:34]
 > {24} He who stays near her house
 > will also fasten a peg in her walls.
 > {25} He will pitch his tent near her,
