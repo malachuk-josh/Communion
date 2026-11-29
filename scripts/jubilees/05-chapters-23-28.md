@@ -66,7 +66,7 @@
 
 {3} Jacob was cooking a lentil stew, and Esau came in from the field hungry. He said to Jacob his brother, "Give me some of this red stew." And Jacob said to him, "Sell me your birthright, and I will give you bread, and also some of this lentil stew." [Genesis 25:29–34; Hebrews 12:16] {4} Esau said in his heart, "I am going to die; what use is this birthright to me?" And he said to Jacob, "I give it to you." {5} Jacob said, "Swear to me this day," and he swore to him. {6} So Jacob gave his brother Esau bread and stew, and he ate until he was satisfied, and Esau despised his birthright. For this reason Esau was named Edom, because of the red stew that Jacob gave him for his birthright. {7} So Jacob became the elder, and Esau was brought down from his dignity.
 
-{8} The famine was over the land, and Isaac set out to go down into Egypt in the second year of this week, and went to the king of the Philistines at Gerar, to Abimelech. {9} The Lord appeared to him and said to him, "Do not go down into Egypt. Live in the land that I will tell you of, and stay as a sojourner in this land, and I will be with you and bless you. [Genesis 26:2–5] {10} For to you and to your offspring I will give all this land, and I will establish My oath that I swore to Abraham your father, and I will multiply your offspring as the stars of heaven, and will give to your offspring all this land. {11} And in your offspring all the nations of the earth will be blessed, because your father obeyed My voice and kept My charge and My commandments, and My laws, and My ordinances, and My covenant. And now obey My voice and live in this land."
+{8} The famine was over the land, and Isaac set out to go down into Egypt in the second year of this week, and went to the king of the Philistines at Gerar, to Abimelech. {9} The Lord appeared to him and said to him, "Do not go down into Egypt. Live in the land that I will tell you of, and stay as a sojourner in this land, and I will be with you and bless you. [Genesis 26:2–5] {10} For to you and to your seed I will give all this land, and I will establish My oath that I swore to Abraham your father, and I will multiply your seed as the stars of heaven, and will give to your seed all this land. {11} And in your seed all the nations of the earth will be blessed, because your father obeyed My voice and kept My charge and My commandments, and My laws, and My ordinances, and My covenant. And now obey My voice and live in this land."
 
 {12} He lived in Gerar three weeks of years. {13} Abimelech gave orders concerning him and concerning all that was his, saying, "Any man who touches him or anything that is his will surely die." [Genesis 26:11] {14} Isaac grew strong among the Philistines, and he acquired many possessions: oxen and sheep and camels and donkeys and a great household. [Genesis 26:12–14] {15} He sowed in the land of the Philistines and reaped a hundredfold, and Isaac became exceedingly great, and the Philistines envied him.
 
@@ -74,7 +74,7 @@
 
 {19} The servants of Isaac dug a well in the valley and found living water, and the shepherds of Gerar quarreled with the shepherds of Isaac, saying, "The water is ours." So Isaac called the well "Perversity," because they had been perverse with us. [Genesis 26:19–22] {20} They dug a second well, and they quarreled over that one too, and he called it "Enmity." He moved on from there, and they dug another well, and over that one they did not quarrel, and he called it "Room." And Isaac said, "Now the Lord has made room for us, and we have increased in the land."
 
-{21} He went up from there to the Well of the Oath in the first year of the first week in the forty-fourth jubilee. [Genesis 26:23–25] {22} The Lord appeared to him that night, on the new moon of the first month, and said to him, "I am the God of Abraham your father. Do not fear, for I am with you, and I will bless you and will surely multiply your offspring as the sand of the earth, for the sake of Abraham My servant." {23} He built an altar there, the one that Abraham his father had first built, and he called on the name of the Lord, and he offered sacrifice to the God of Abraham his father. {24} They dug a well, and they found living water.
+{21} He went up from there to the Well of the Oath in the first year of the first week in the forty-fourth jubilee. [Genesis 26:23–25] {22} The Lord appeared to him that night, on the new moon of the first month, and said to him, "I am the God of Abraham your father. Do not fear, for I am with you, and I will bless you and will surely multiply your seed as the sand of the earth, for the sake of Abraham My servant." {23} He built an altar there, the one that Abraham his father had first built, and he called on the name of the Lord, and he offered sacrifice to the God of Abraham his father. {24} They dug a well, and they found living water.
 
 {25} The servants of Isaac dug another well and did not find water, and they went and told Isaac that they had not found water. And Isaac said, "I have sworn this day to the Philistines, and this thing has been announced to us." {26} He called the name of that place the Well of the Oath, for there he had sworn to Abimelech and Ahuzzath his friend and Phichol the commander of his army. [Genesis 26:26–33] {27} That day Isaac knew that he had sworn to them under constraint, to make peace with them.
 
@@ -117,7 +117,7 @@
 > {15} "Blessed are You, Lord of righteousness and God of the ages;
 > and may He bless you beyond all the generations of men.
 > May He give you, my son, the path of righteousness,
-> and reveal righteousness to your offspring.
+> and reveal righteousness to your seed.
 >
 > {16} And may He make your sons many during your life,
 > and may they arise according to the number of the months of the year.
@@ -125,11 +125,11 @@
 > and their numbers be more than the sand of the sea.
 >
 > {17} And may He give them this good land—
-> as He said He would give it to Abraham and to his offspring after him always—
+> as He said He would give it to Abraham and to his seed after him always—
 > and may they hold it as a possession forever.
 >
 > {18} And may I see blessed children born to you, my son, during my life,
-> and may all your offspring be a blessed and holy seed.
+> and may all your seed be a blessed and holy seed.
 >
 > {19} And as you have refreshed your mother's spirit during her life,
 > the womb of her who bore you blesses you thus;
@@ -137,11 +137,11 @@
 > and my mouth and my tongue praise you greatly.
 >
 > {20} Increase and spread over the earth,
-> and may your offspring be perfect in the joy of heaven and earth forever;
-> and may your offspring rejoice,
+> and may your seed be perfect in the joy of heaven and earth forever;
+> and may your seed rejoice,
 > and on the great day of peace may it have peace.
 >
-> {21} And may your name and your offspring endure to all the ages,
+> {21} And may your name and your seed endure to all the ages,
 > and may the Most High God be their God,
 > and may the God of righteousness dwell with them,
 > and by them may His sanctuary be built for all the ages.
@@ -173,11 +173,11 @@
 > {24} Be lord over your brothers,
 > and let your mother's sons bow down to you;
 > and may all the blessings with which the Lord has blessed me and blessed Abraham my father
-> be given to you and to your offspring forever.
+> be given to you and to your seed forever.
 > Cursed be he who curses you,
 > and blessed be he who blesses you." [Genesis 27:28–29]
 
-{25} As soon as Isaac had finished blessing his son Jacob, and Jacob had gone out from Isaac his father, he hid himself; and Esau his brother came in from his hunting. [Genesis 27:30–38; Hebrews 12:17] {26} He too made savory food and brought it to his father, and said to his father, "Let my father get up and eat of my game, so that your soul may bless me." {27} Isaac his father said to him, "Who are you?" And he said to him, "I am your firstborn, your son Esau. I have done as you commanded me." {28} Isaac was very greatly astonished, and said, "Who is he that has hunted and caught game and brought it to me? I have eaten of it all before you came, and have blessed him, and he will be blessed, and all his offspring forever."
+{25} As soon as Isaac had finished blessing his son Jacob, and Jacob had gone out from Isaac his father, he hid himself; and Esau his brother came in from his hunting. [Genesis 27:30–38; Hebrews 12:17] {26} He too made savory food and brought it to his father, and said to his father, "Let my father get up and eat of my game, so that your soul may bless me." {27} Isaac his father said to him, "Who are you?" And he said to him, "I am your firstborn, your son Esau. I have done as you commanded me." {28} Isaac was very greatly astonished, and said, "Who is he that has hunted and caught game and brought it to me? I have eaten of it all before you came, and have blessed him, and he will be blessed, and all his seed forever."
 
 {29} When Esau heard the words of his father Isaac, he cried out with an exceedingly great and bitter cry, and said to his father, "Bless me, even me also, father." {30} He said to him, "Your brother came with deceit and has taken away your blessing." And he said, "Now I know why he is named Jacob. See, he has supplanted me these two times: he took away my birthright, and now he has taken away my blessing." {31} And he said, "Have you not kept back a blessing for me, father?" And Isaac answered and said to Esau:
 
@@ -195,8 +195,8 @@
 > and you will serve your brother.
 > And it will come to pass, when you become great
 > and shake his yoke from off your neck,
-> you will sin a complete sin unto death,
-> and your offspring will be rooted out from under heaven." [Genesis 27:39–40; Hebrews 11:20]
+> you will sin a complete sin that leads to death,
+> and your seed will be rooted out from under heaven." [Genesis 27:39–40; Hebrews 11:20]
 
 {35} Esau kept threatening Jacob because of the blessing with which his father had blessed him, and he said in his heart, "May the days of mourning for my father come now, so that I may kill my brother Jacob." [Genesis 27:41]
 
@@ -206,13 +206,13 @@
 
 {4} Jacob said, "I am not afraid; if he wants to kill me, I will kill him." {5} But she said to him, "Do not let me be bereaved of both my sons in one day." {6} Jacob said to Rebekah his mother, "Look, you know that my father has grown old and does not see, because his eyes are dull; and if I leave him, it will be evil in his eyes, because I am leaving him and going away from you, and my father will be angry and will curse me. I will not go; only when he sends me will I go." {7} Rebekah said to Jacob, "I will go in and speak to him, and he will send you away."
 
-{8} Rebekah went in and said to Isaac, "I loathe my life because of the two daughters of Heth whom Esau has taken as wives; and if Jacob takes a wife from among the daughters of the land, such as these, what is left for me to live for? For the daughters of Canaan are evil." [Genesis 27:46] {9} So Isaac called Jacob and blessed him, and charged him, and said to him, {10} "Do not take a wife from any of the daughters of Canaan. Get up and go to Mesopotamia, to the house of Bethuel your mother's father, and take a wife from there, from the daughters of Laban your mother's brother. [Genesis 28:1–5] {11} And may God Almighty bless you and increase you and multiply you, so that you may become a company of nations; and may He give you the blessings of my father Abraham, to you and to your offspring after you, so that you may inherit the land of your sojournings and all the land that God gave to Abraham. Go, my son, in peace." {12} So Isaac sent Jacob away, and he went to Mesopotamia, to Laban the son of Bethuel the Syrian, the brother of Rebekah, Jacob's mother.
+{8} Rebekah went in and said to Isaac, "I loathe my life because of the two daughters of Heth whom Esau has taken as wives; and if Jacob takes a wife from among the daughters of the land, such as these, what is left for me to live for? For the daughters of Canaan are evil." [Genesis 27:46] {9} So Isaac called Jacob and blessed him, and charged him, and said to him, {10} "Do not take a wife from any of the daughters of Canaan. Get up and go to Mesopotamia, to the house of Bethuel your mother's father, and take a wife from there, from the daughters of Laban your mother's brother. [Genesis 28:1–5] {11} And may God Almighty bless you and increase you and multiply you, so that you may become a company of nations; and may He give you the blessings of my father Abraham, to you and to your seed after you, so that you may inherit the land of your sojournings and all the land that God gave to Abraham. Go, my son, in peace." {12} So Isaac sent Jacob away, and he went to Mesopotamia, to Laban the son of Bethuel the Syrian, the brother of Rebekah, Jacob's mother.
 
 {13} After Jacob had set out to go to Mesopotamia, the spirit of Rebekah grieved for her son, and she wept. {14} And Isaac said to Rebekah, "My sister, do not weep on account of Jacob my son; for he goes in peace, and in peace he will return. {15} The Most High God will keep him from all evil and will be with him, for He will not forsake him all his days. {16} For I know that his ways will be prospered in all things wherever he goes, until he returns to us in peace and we see him in peace. {17} Do not fear for him, my sister, for he is on the upright path, and he is a perfect man; and he is faithful and will not perish. Do not weep." {18} So Isaac comforted Rebekah on account of her son Jacob, and he blessed him.
 
 {19} Jacob went from the Well of the Oath to go to Haran in the first year of the second week in the forty-fourth jubilee, and he came to Luz in the mountains, that is, Bethel, on the new moon of the first month of this week. He came to the place at evening and turned off the way, to the west of the road, that night, and he slept there, for the sun had set. [Genesis 28:10–11] {20} He took one of the stones of that place and laid it at his head under the tree; he was traveling alone, and he slept.
 
-{21} He dreamed that night, and there was a ladder set up on the earth, and its top reached to heaven; and the angels of the Lord were going up and coming down on it; and the Lord stood upon it. [Genesis 28:12–15] {22} He spoke to Jacob and said, "I am the Lord God of Abraham your father and the God of Isaac. The land on which you are sleeping I will give to you and to your offspring after you. {23} Your offspring will be like the dust of the earth, and you will spread out to the west and to the east, to the north and to the south, and in you and in your offspring all the families of the nations will be blessed. {24} See, I will be with you and will keep you wherever you go, and I will bring you back into this land in peace; for I will not leave you until I have done everything that I have told you of."
+{21} He dreamed that night, and there was a ladder set up on the earth, and its top reached to heaven; and the angels of the Lord were going up and coming down on it; and the Lord stood upon it. [Genesis 28:12–15] {22} He spoke to Jacob and said, "I am the Lord God of Abraham your father and the God of Isaac. The land on which you are sleeping I will give to you and to your seed after you. {23} Your seed will be like the dust of the earth, and you will spread out to the west and to the east, to the north and to the south, and in you and in your seed all the families of the nations will be blessed. {24} See, I will be with you and will keep you wherever you go, and I will bring you back into this land in peace; for I will not leave you until I have done everything that I have told you of."
 
 {25} Jacob woke from his sleep and said, "Truly this place is the house of the Lord, and I did not know it." And he was afraid, and said, "How awesome is this place! It is none other than the house of God, and this is the gate of heaven." [Genesis 28:16–17] {26} Jacob got up early in the morning and took the stone that he had put under his head and set it up as a pillar for a sign, and he poured oil on top of it. He called the name of that place Bethel; but the name of the place was Luz at first. [Genesis 28:18–19] {27} And Jacob vowed a vow to the Lord, saying, "If the Lord will be with me, and will keep me on this way that I am going, and give me bread to eat and clothing to wear, so that I come again to my father's house in peace, then the Lord will be my God; and this stone, which I have set up as a pillar for a sign in this place, will be the Lord's house; and of all that You give me, I will give the tenth to You, my God." [Genesis 28:20–22]
 
