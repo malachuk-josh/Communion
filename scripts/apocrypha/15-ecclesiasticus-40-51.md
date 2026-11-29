@@ -361,7 +361,7 @@
 > that He would multiply him like the dust of the earth
 > and exalt his descendants like the stars,
 > and give them an inheritance from sea to sea,
-> and from the river to the farthest part of the land. [Genesis 13:16; Genesis 22:16–18; Psalm 72:8]
+> and from the river to the farthest part of the land. [Genesis 13:16; Genesis 22:16–18]
 > {22} With Isaac too He established, for the sake of Abraham his father,
 > the blessing of all men, and the covenant, [Genesis 26:3–4]
 > {23} and made it rest on the head of Jacob.
