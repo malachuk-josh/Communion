@@ -114,7 +114,7 @@ The sons of Jacob answered their father, "O our father, all that you have comman
 
 {8} All Egypt was under the care of Joseph, and Joseph made war with all his enemies round about and subdued them. Joseph also subdued all the land and all the Philistines, as far as the borders of Canaan, and they were all under his power, and they paid a yearly tax to Joseph.
 
-{9} Pharaoh king of Egypt sat on his throne in his father's place, but he was under the control and counsel of Joseph, as at first he had been under the control of his father. {10} He reigned only in the land of Egypt, under the counsel of Joseph; but Joseph reigned over the whole country at that time, from Egypt to the great river Perath.
+{9} Pharaoh king of Egypt sat on his throne in his father's place, but he was under the control and counsel of Joseph, as at first he had been under the control of his father. {10} He reigned only in the land of Egypt, under the counsel of Joseph; but Joseph reigned over the whole country at that time, from Egypt to the great river Euphrates.
 
 {11} Joseph was successful in all his ways, and the Lord was with him, and the Lord gave Joseph more wisdom and honor and glory, and love toward him in the hearts of the Egyptians and throughout the land; and Joseph reigned over the whole country forty years. {12} All the countries of the Philistines and Canaan and Zidon, and beyond the Jordan, brought presents to Joseph all his days, and the whole country was in the hand of Joseph, and they brought him a yearly tribute as it was fixed; for Joseph had fought against all his enemies round about and subdued them. The whole country was in the hand of Joseph, and Joseph sat securely on his throne in Egypt.
 

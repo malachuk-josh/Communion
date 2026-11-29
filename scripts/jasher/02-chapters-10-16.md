@@ -34,7 +34,7 @@ and the names of their cities are also after their own names.
 {13} The children of Javan are the Javanim, who live in the land of
 Makdonia. The children of Madai are the Orelum, who live in the land of
 Curson. The children of Tubal are those who live in the land of Tuskanah
-by the river Pashiah. {14} The children of Meshech are the Shibashni, and
+by the river Pashiah. {14} The children of Meshech are the Shebashni, and
 the children of Tiras are Rushash, Cushni and Ongolis. All these went and
 built themselves cities; those are the cities that lie by the sea Jabus,
 by the river Cura, which empties into the river Tragan.
