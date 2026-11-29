@@ -533,7 +533,7 @@ the Lord, so that the king should not cause Abram's death.
 
 {1} Terah took his son Abram, and his grandson Lot the son of Haran, and
 Sarai his daughter-in-law, the wife of his son Abram, and all the souls
-of his household, and went with them from Ur Casdim to go to the land
+of his household, and went with them from Ur of the Chaldees to go to the land
 of Canaan. When they came as far as the land of Haran they stayed there,
 for it was exceedingly good land for pasture, and large enough for those
 who went with them. {2} The people of the land of Haran saw that Abram was
@@ -544,7 +544,7 @@ Abram in his house, and they held fast to him.
 
 {3} Abram stayed in the land three years, and at the end of three years the
 Lord appeared to Abram and said to him, "I am the Lord who brought you out
-of Ur Casdim, and delivered you from the hands of all your enemies. {4}
+of Ur of the Chaldees, and delivered you from the hands of all your enemies. {4}
 Now therefore, if you will listen to My voice and keep My commandments,
 My statutes and My laws, then I will make your enemies fall before you,
 and I will multiply your seed like the stars of heaven, and I will send
@@ -601,7 +601,7 @@ made a covenant with them, and they were all obedient to his commands.
 
 {17} It was in the fifteenth year of Abram's living in the land of Canaan,
 which is the seventieth year of the life of Abram, that the Lord appeared to
-Abram, and He said to him, "I am the Lord who brought you out of Ur Casdim
+Abram, and He said to him, "I am the Lord who brought you out of Ur of the Chaldees
 to give you this land for an inheritance. {18} Now therefore walk before
 Me and be perfect, and keep My commands; for to you and to your seed I will
 give this land for an inheritance, from the river Mizraim to the great river
