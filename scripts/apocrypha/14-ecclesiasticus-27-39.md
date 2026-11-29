@@ -12,7 +12,7 @@
 > {5} The furnace tests the potter's vessels,
 > so the test of a man is in his reasoning.
 > {6} The fruit shows whether the tree has been tended;
-> so a man's speech shows the thought in his heart.
+> so a man's speech shows the thought in his heart. [Matthew 12:33–34]
 > {7} Praise no one before you hear him speak,
 > for this is the test of men.
 >
@@ -49,7 +49,7 @@
 > but whoever betrays secrets is without hope.
 >
 > {22} He who winks with the eye is working evil,
-> and anyone who knows him will keep away from him.
+> and anyone who knows him will keep away from him. [Proverbs 10:10]
 > {23} When you are present, he will speak sweetly and admire your words;
 > but in the end he will twist his mouth and slander what you said.
 > {24} I have hated many things, but nothing like him,
@@ -58,7 +58,7 @@
 > {25} Whoever throws a stone up high throws it on his own head,
 > and a treacherous blow will open wounds.
 > {26} Whoever digs a pit will fall into it,
-> and he who sets a trap will be caught in it.
+> and he who sets a trap will be caught in it. [Proverbs 26:27; Psalm 7:15–16]
 > {27} Whoever works mischief, it will fall back on him,
 > and he will not know where it comes from.
 > {28} Mockery and reproach come from the proud,
@@ -73,7 +73,7 @@
 > {1} He who takes revenge will meet vengeance from the Lord,
 > and He will surely keep his sins in remembrance.
 > {2} Forgive your neighbor the wrong he has done you,
-> and then your sins too will be forgiven when you pray.
+> and then your sins too will be forgiven when you pray. [Matthew 6:14; Mark 11:25]
 > {3} Does a man harbor hatred against another,
 > and yet seek pardon from the Lord?
 > {4} He shows no mercy to a man like himself,
@@ -84,10 +84,10 @@
 > {6} Remember your end, and let enmity cease;
 > remember decay and death, and keep the commandments.
 > {7} Remember the commandments, and bear no malice toward your neighbor;
-> remember the covenant of the Most High, and overlook ignorance.
+> remember the covenant of the Most High, and overlook ignorance. [Leviticus 19:18]
 >
 > {8} Keep away from strife, and you will lessen your sins,
-> for a furious man will kindle strife.
+> for a furious man will kindle strife. [Proverbs 26:21; Proverbs 29:22]
 > {9} A sinful man unsettles friends
 > and sows discord among those who are at peace.
 > {10} As the fuel of the fire is, so it burns;
@@ -130,14 +130,14 @@
 > {24} See that you hedge your property about with thorns,
 > and lock up your silver and gold;
 > {25} and weigh your words in a balance,
-> and make a door and a bolt for your mouth.
+> and make a door and a bolt for your mouth. [Psalm 141:3]
 > {26} Take care that you do not slip by it,
 > and fall before him who lies in wait.
 
 ## 29 | On lending, surety, and contentment at home
 
 > {1} He who is merciful will lend to his neighbor,
-> and he who strengthens his hand keeps the commandments.
+> and he who strengthens his hand keeps the commandments. [Psalm 37:26; Deuteronomy 15:7–8]
 > {2} Lend to your neighbor in his time of need,
 > and repay your neighbor in good time.
 > {3} Keep your word and deal faithfully with him,
@@ -165,7 +165,7 @@
 > {10} Lose your money for your brother and your friend,
 > and do not let it rust under a stone and be lost.
 > {11} Lay up your treasure according to the commandments of the Most High,
-> and it will bring you more profit than gold.
+> and it will bring you more profit than gold. [Matthew 6:19–20]
 > {12} Store up almsgiving in your storehouses,
 > and it will deliver you from all affliction.
 > {13} It will fight for you against your enemies
@@ -180,7 +180,7 @@
 > {18} Suretyship has ruined many who were well off,
 > and tossed them like a wave of the sea;
 > it has driven mighty men from their homes,
-> so that they wandered among foreign nations.
+> so that they wandered among foreign nations. [Proverbs 11:15]
 > {19} A wicked man who breaks the commandments of the Lord will fall into suretyship,
 > and he who takes on and pursues other men's business for gain will fall into lawsuits.
 > {20} Help your neighbor as far as you are able,
@@ -206,7 +206,7 @@
 ## 30 | On raising children, health, and a glad heart
 
 > {1} He who loves his son will often make him feel the rod,
-> so that he may have joy in him in the end.
+> so that he may have joy in him in the end. [Proverbs 13:24; Proverbs 29:17]
 > {2} He who disciplines his son will have joy in him,
 > and will rejoice in him among his acquaintances.
 > {3} He who teaches his son grieves the enemy,
@@ -221,7 +221,7 @@
 > {7} He who spoils his son will bind up his wounds,
 > and his heart will be troubled at every cry.
 > {8} An unbroken horse becomes headstrong,
-> and a child left to himself becomes willful.
+> and a child left to himself becomes willful. [Proverbs 29:15]
 > {9} Pamper your child, and he will make you afraid;
 > play with him, and he will bring you grief.
 > {10} Do not laugh with him, or you will have sorrow with him,
@@ -247,7 +247,7 @@
 > are like dishes of food set upon a grave.
 > {19} What good does an offering do an idol?
 > For it can neither eat nor smell;
-> so is he who is afflicted by the Lord.
+> so is he who is afflicted by the Lord. [Deuteronomy 4:28]
 > {20} He sees with his eyes and groans,
 > like a eunuch who embraces a virgin and sighs.
 >
@@ -267,7 +267,7 @@
 ## 31 | On riches, table manners, and wine
 
 > {1} Lying awake over riches wastes away the flesh,
-> and the worry of it drives away sleep.
+> and the worry of it drives away sleep. [Ecclesiastes 5:12]
 > {2} Wakeful worry will not let a man slumber,
 > as a severe illness breaks sleep.
 > {3} The rich man toils hard in gathering riches together,
@@ -276,7 +276,7 @@
 > and when he stops, he is still in need.
 >
 > {5} He who loves gold will not be justified,
-> and he who pursues corruption will have his fill of it.
+> and he who pursues corruption will have his fill of it. [Ecclesiastes 5:10]
 > {6} Gold has been the ruin of many,
 > and their destruction was close at hand.
 > {7} It is a stumbling block to those who sacrifice to it,
@@ -291,7 +291,7 @@
 > and the congregation will tell of his almsgiving.
 >
 > {12} If you sit at a lavish table, do not be greedy at it,
-> and do not say, "There is plenty of food on it."
+> and do not say, "There is plenty of food on it." [Proverbs 23:1–3]
 > {13} Remember that a wicked eye is an evil thing;
 > and what has been created more wicked than an eye?
 > That is why it weeps at every occasion.
@@ -329,7 +329,7 @@
 > so wine tests the hearts of the proud by drunkenness.
 > {27} Wine is as good as life to a man if it is drunk in moderation;
 > what then is life to a man who is without wine?
-> For it was made to make men glad.
+> For it was made to make men glad. [Psalm 104:15]
 > {28} Wine drunk in measure and in season
 > brings gladness of heart and cheerfulness of mind;
 > {29} but wine drunk to excess brings bitterness of mind,
@@ -362,9 +362,9 @@
 > {7} Speak, young man, if there is need of you,
 > and even then scarcely, when you have been asked twice.
 > {8} Let your speech be short, saying much in few words;
-> be like one who knows and yet holds his tongue.
+> be like one who knows and yet holds his tongue. [Proverbs 17:27–28]
 > {9} If you are among great men, do not make yourself their equal,
-> and when elders are present, do not use many words.
+> and when elders are present, do not use many words. [Proverbs 25:6–7]
 > {10} Lightning goes before the thunder,
 > and favor goes before a modest man.
 > {11} Rise in good time, and do not be the last;
@@ -386,7 +386,7 @@
 > but a strange and proud man is not checked by fear,
 > even when he has acted on his own without counsel.
 > {19} Do nothing without advice,
-> and when you have once acted, do not regret it.
+> and when you have once acted, do not regret it. [Proverbs 15:22]
 > {20} Do not go on a road where you may fall,
 > and do not stumble among the stones.
 > {21} Do not be too sure of yourself on a level road.
@@ -399,7 +399,7 @@
 ## 33 | On God's order, your estate, and your servants
 
 > {1} No evil will befall him who fears the Lord,
-> but in trial He will deliver him again.
+> but in trial He will deliver him again. [Proverbs 12:21; Psalm 91:10]
 > {2} A wise man does not hate the law,
 > but he who is a hypocrite in it is like a ship in a storm.
 > {3} A man of understanding trusts in the law,
@@ -418,7 +418,7 @@
 > {9} Some of them He made high days and hallowed them,
 > and some of them He made ordinary days.
 > {10} And all men come from the ground,
-> and Adam was created from earth.
+> and Adam was created from earth. [Genesis 2:7]
 > {11} In His great knowledge the Lord has divided them
 > and made their ways different.
 > {12} Some of them He has blessed and exalted,
@@ -426,7 +426,7 @@
 > but some of them He has cursed and brought low,
 > and turned out of their places.
 > {13} As the clay is in the potter's hand, to shape as he pleases,
-> so man is in the hand of Him who made him, to repay them as He sees fit.
+> so man is in the hand of Him who made him, to repay them as He sees fit. [Jeremiah 18:6; Romans 9:21]
 > {14} Good is set against evil, and life against death;
 > so is the godly man against the sinner, and the sinner against the godly.
 > {15} So look upon all the works of the Most High:
@@ -483,9 +483,9 @@
 > {3} What is seen in dreams is the likeness of one thing to another,
 > as the likeness of a face answers to a face.
 > {4} From an unclean thing what can be made clean?
-> And from what is false, what truth can come?
+> And from what is false, what truth can come? [Job 14:4]
 > {5} Divinations and fortune-telling and dreams are vain,
-> and the heart has its fancies, like the heart of a woman in labor.
+> and the heart has its fancies, like the heart of a woman in labor. [Zechariah 10:2; Jeremiah 29:8]
 > {6} If they are not sent from the Most High when He visits you,
 > do not set your heart on them.
 > {7} For dreams have deceived many,
@@ -511,26 +511,26 @@
 > {16} For the eyes of the Lord are on those who love Him;
 > He is their mighty protection and strong support,
 > a shelter from the heat and a shade from the noonday sun,
-> a guard against stumbling and a help against falling.
+> a guard against stumbling and a help against falling. [Psalm 34:15; Psalm 121:5–6]
 > {17} He lifts up the soul and gives light to the eyes;
 > He gives health, life, and blessing.
 >
 > {18} If a man sacrifices from what was wrongfully gained, his offering is a mockery,
 > and the gifts of unjust men are not accepted.
 > {19} The Most High is not pleased with the offerings of the wicked,
-> nor is He appeased for sin by a multitude of sacrifices.
+> nor is He appeased for sin by a multitude of sacrifices. [Proverbs 15:8; Isaiah 1:11]
 > {20} Whoever brings an offering from the goods of the poor
 > is like one who kills a son before his father's eyes.
 > {21} The bread of the needy is their life;
 > whoever cheats them of it is a man of blood.
 > {22} He who takes away his neighbor's living kills him,
-> and he who cheats the laborer of his wages sheds blood.
+> and he who cheats the laborer of his wages sheds blood. [James 5:4; Deuteronomy 24:14–15]
 > {23} When one builds and another tears down,
 > what do they gain but toil?
 > {24} When one prays and another curses,
 > whose voice will the Lord hear?
 > {25} If a man washes himself after touching a dead body and then touches it again,
-> what good is his washing?
+> what good is his washing? [Numbers 19:11–12]
 > {26} So it is with a man who fasts for his sins,
 > and goes again and does the same things:
 > who will hear his prayer?
@@ -541,11 +541,11 @@
 > {1} He who keeps the law brings offerings enough;
 > he who heeds the commandment offers a peace offering.
 > {2} He who returns a kindness offers fine flour,
-> and he who gives alms offers a sacrifice of praise.
+> and he who gives alms offers a sacrifice of praise. [Hebrews 13:15–16]
 > {3} To turn away from wickedness is pleasing to the Lord,
 > and to forsake unrighteousness is an atonement.
 >
-> {4} Do not appear before the Lord empty-handed,
+> {4} Do not appear before the Lord empty-handed, [Exodus 23:15; Deuteronomy 16:16]
 > {5} for all these things are to be done because of the commandment.
 > {6} The offering of the righteous enriches the altar,
 > and its sweet aroma is before the Most High.
@@ -554,7 +554,7 @@
 > {8} Give the Lord His honor with a generous eye,
 > and do not hold back the firstfruits of your hands.
 > {9} In all your gifts show a cheerful face,
-> and dedicate your tithes with gladness.
+> and dedicate your tithes with gladness. [2 Corinthians 9:7]
 > {10} Give to the Most High as He has enriched you,
 > and as you have gained, give with a cheerful eye.
 > {11} For the Lord repays,
@@ -562,11 +562,11 @@
 >
 > {12} Do not think to bribe with gifts, for He will not accept such;
 > and do not trust in unrighteous sacrifices,
-> for the Lord is judge, and with Him there is no partiality.
+> for the Lord is judge, and with Him there is no partiality. [Deuteronomy 10:17; 2 Chronicles 19:7]
 > {13} He will not be partial to anyone against a poor man,
 > but He will hear the prayer of the oppressed.
 > {14} He will not despise the plea of the fatherless,
-> nor the widow when she pours out her complaint.
+> nor the widow when she pours out her complaint. [Exodus 22:22–23]
 > {15} Do the tears not run down the widow's cheeks,
 > and is her cry not against him who causes them to fall?
 > {16} He who serves the Lord will be accepted with favor,
@@ -580,11 +580,11 @@
 > until He has crushed the loins of the unmerciful
 > and repaid vengeance to the nations;
 > until He has taken away the multitude of the proud
-> and broken the scepter of the unrighteous;
+> and broken the scepter of the unrighteous; [Luke 18:7–8]
 > {19} until He has repaid every man according to his deeds,
 > and the works of men according to their designs;
 > until He has judged the cause of His people
-> and made them rejoice in His mercy.
+> and made them rejoice in His mercy. [Romans 2:6; Psalm 62:12]
 > {20} Mercy is timely in the time of affliction,
 > like clouds of rain in the time of drought.
 
@@ -597,7 +597,7 @@
 > {4} As You were sanctified in us before them,
 > so be magnified among them before us.
 > {5} And let them know You, as we have known You,
-> that there is no God but You alone, O God.
+> that there is no God but You alone, O God. [2 Kings 19:19]
 > {6} Show new signs, and work other marvels;
 > glorify Your hand and Your right arm,
 > that they may tell of Your wondrous works.
@@ -608,12 +608,12 @@
 > {9} Let him who escapes be consumed by the raging fire,
 > and let those who oppress the people perish.
 > {10} Crush the heads of the rulers of the nations,
-> who say, "There is no one but us."
+> who say, "There is no one but us." [Isaiah 47:8; Zephaniah 2:15]
 >
 > {11} Gather all the tribes of Jacob together,
 > and take them as Your inheritance, as from the beginning.
 > {12} O Lord, have mercy on the people called by Your name,
-> and on Israel, whom You have named Your firstborn.
+> and on Israel, whom You have named Your firstborn. [Exodus 4:22]
 > {13} O be merciful to Jerusalem, Your holy city,
 > the place of Your rest.
 > {14} Fill Zion with Your inexpressible oracles,
@@ -625,7 +625,7 @@
 > {17} O Lord, hear the prayer of Your servants,
 > according to the blessing of Aaron over Your people,
 > that all who live on the earth may know
-> that You are the Lord, the eternal God.
+> that You are the Lord, the eternal God. [Numbers 6:23–27; 1 Kings 8:60]
 >
 > {18} The belly devours all foods,
 > yet one food is better than another.
@@ -639,9 +639,9 @@
 > {22} The beauty of a woman gladdens the face,
 > and a man loves nothing better.
 > {23} If there is kindness, meekness, and comfort in her tongue,
-> then her husband is not like other men.
+> then her husband is not like other men. [Proverbs 31:26]
 > {24} He who gets a wife makes a beginning of his possessions,
-> a helper like himself and a pillar of rest.
+> a helper like himself and a pillar of rest. [Genesis 2:18; Proverbs 18:22]
 > {25} Where there is no hedge, the property is plundered,
 > and he who has no wife will wander about, mourning.
 > {26} Who will trust a well-armed thief who skips from city to city?
@@ -653,7 +653,7 @@
 > {1} Every friend says, "I am his friend too";
 > but there is a friend who is a friend only in name.
 > {2} Is it not a grief to the death
-> when a companion and friend is turned into an enemy?
+> when a companion and friend is turned into an enemy? [Psalm 55:12–13]
 > {3} O wicked imagination, where did you come from,
 > to cover the earth with deceit?
 > {4} There is a companion who rejoices in a friend's prosperity,
@@ -694,7 +694,7 @@
 > and counsel before every action.
 > {17} The face is a sign of the changing of the heart.
 > {18} Four kinds of things appear: good and evil, life and death;
-> but the tongue rules over them continually.
+> but the tongue rules over them continually. [Proverbs 18:21; Deuteronomy 30:15]
 > {19} There is one who is wise and teaches many,
 > and yet is of no use to himself.
 > {20} There is one who shows wisdom in words and is hated;
@@ -734,7 +734,7 @@
 > {4} The Lord has created medicines out of the earth,
 > and he who is wise will not despise them.
 > {5} Was not the water made sweet with wood,
-> so that its power might be known?
+> so that its power might be known? [Exodus 15:23–25]
 > {6} And He has given men skill,
 > that He might be honored in His marvelous works.
 > {7} With such things He heals men
@@ -744,7 +744,7 @@
 > and from Him is peace over all the earth.
 >
 > {9} My son, in your sickness do not be negligent,
-> but pray to the Lord, and He will make you well.
+> but pray to the Lord, and He will make you well. [James 5:14–15]
 > {10} Turn from sin, and direct your hands rightly,
 > and cleanse your heart from all wickedness.
 > {11} Offer a sweet fragrance and a memorial of fine flour,
@@ -772,7 +772,7 @@
 > {20} Do not take grief to heart;
 > drive it away, and remember your end.
 > {21} Do not forget it, for there is no coming back;
-> you will do him no good, and you will hurt yourself.
+> you will do him no good, and you will hurt yourself. [2 Samuel 12:23]
 > {22} Remember the sentence on me, for yours also will be so:
 > yesterday for me, and today for you.
 > {23} When the dead is at rest, let his memory rest,
@@ -815,11 +815,11 @@
 > {1} But he who gives his mind to the law of the Most High,
 > and is occupied in meditating on it,
 > will seek out the wisdom of all the ancients,
-> and be occupied with prophecies.
+> and be occupied with prophecies. [Psalm 1:2]
 > {2} He will keep the sayings of renowned men,
 > and where there are subtle parables, he will be there too.
 > {3} He will seek out the secrets of grave sayings,
-> and be at home among dark parables.
+> and be at home among dark parables. [Proverbs 1:6]
 > {4} He will serve among great men and appear before princes;
 > he will travel through foreign lands,
 > for he has tested the good and the evil among men.
@@ -858,19 +858,19 @@
 > and in praising Him you will say this:
 >
 > {16} "All the works of the Lord are exceedingly good,
-> and whatever He commands will be accomplished in its season.
+> and whatever He commands will be accomplished in its season. [Genesis 1:31; Ecclesiastes 3:11]
 > {17} And no one may say, 'What is this? Why is that?'
 > for at the proper time they will all be sought out.
 > At His command the waters stood in a heap,
-> and at the words of His mouth the reservoirs of waters.
+> and at the words of His mouth the reservoirs of waters. [Psalm 33:7; Exodus 15:8]
 > {18} At His command whatever pleases Him is done,
 > and no one can hinder when He will save.
 > {19} The works of all flesh are before Him,
-> and nothing can be hidden from His eyes.
+> and nothing can be hidden from His eyes. [Jeremiah 16:17; Hebrews 4:13]
 > {20} He sees from everlasting to everlasting,
 > and nothing is a marvel to Him.
 > {21} No one need say, 'What is this? Why is that?'
-> for He has made all things for their uses.
+> for He has made all things for their uses. [Proverbs 16:4]
 >
 > {22} "His blessing covered the dry land like a river,
 > and watered it like a flood.
@@ -891,9 +891,9 @@
 > in the time of destruction they pour out their force
 > and appease the wrath of Him who made them.
 > {29} Fire and hail, and famine and death,
-> all these were created for vengeance;
+> all these were created for vengeance; [Psalm 148:8]
 > {30} the teeth of wild beasts, and scorpions, serpents,
-> and the sword that punishes the wicked to destruction.
+> and the sword that punishes the wicked to destruction. [Deuteronomy 32:24; Ezekiel 14:21]
 > {31} They will rejoice in His command,
 > and be ready on earth when there is need;
 > and when their time comes,

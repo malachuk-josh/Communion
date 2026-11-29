@@ -23,7 +23,7 @@
 > and the Lord will prosper it.
 >
 > {11} Do not say, "It was because of the Lord that I fell away,"
-> for you ought not to do the things He hates.
+> for you ought not to do the things He hates. [James 1:13]
 > {12} Do not say, "He led me astray,"
 > for He has no need of a sinful man.
 > {13} The Lord hates every abomination,
@@ -35,7 +35,7 @@
 > {16} He has set fire and water before you;
 > stretch out your hand to whichever you will.
 > {17} Before man are life and death,
-> and whichever he chooses will be given him.
+> and whichever he chooses will be given him. [Deuteronomy 30:15, 19]
 > {18} For the wisdom of the Lord is great;
 > He is mighty in power and sees all things.
 > {19} His eyes are on those who fear Him,
@@ -60,25 +60,25 @@
 > {6} In the assembly of the ungodly a fire will be kindled,
 > and in a rebellious nation wrath is set ablaze.
 > {7} He was not appeased toward the giants of old,
-> who fell away in the strength of their folly.
+> who fell away in the strength of their folly. [Genesis 6:4]
 > {8} He did not spare the place where Lot lived as a stranger,
-> but loathed its people for their pride.
+> but loathed its people for their pride. [Genesis 19:24–25; Ezekiel 16:49–50]
 > {9} He had no pity on the people marked for destruction,
 > who were taken away in their sins,
 > {10} nor on the six hundred thousand men on foot
-> who gathered together in the hardness of their hearts.
+> who gathered together in the hardness of their hearts. [Numbers 11:21; Numbers 14:22–23]
 > {11} Even if there is only one stiff-necked man among the people,
 > it will be a wonder if he goes unpunished.
 > For mercy and wrath are with Him;
 > He is mighty to forgive, and to pour out His displeasure.
 > {12} As great as His mercy is, so great is His correction;
-> He judges a man according to his works.
+> He judges a man according to his works. [Psalm 62:12; 1 Peter 1:17]
 > {13} The sinner will not escape with his plunder,
 > and the patience of the godly will not be in vain.
 > {14} Make room for every work of mercy,
 > for everyone will receive according to his works.
 > {15} The Lord hardened Pharaoh, so that he would not know Him,
-> so that His mighty works might be known to the world.
+> so that His mighty works might be known to the world. [Exodus 7:3; Exodus 9:16; Romans 9:17–18]
 > {16} His mercy is plain to every creature,
 > and He has divided His light from the darkness with adamant.
 >
@@ -120,13 +120,13 @@
 ## 17 | On man's creation and the call to return
 
 > {1} The Lord created man from the earth
-> and turned him back into it again.
+> and turned him back into it again. [Genesis 2:7; Genesis 3:19]
 > {2} He gave them few days and a short time,
 > and also power over the things on it.
 > {3} He endowed them with strength of their own,
 > and made them in His image,
 > {4} and put the fear of man on all flesh,
-> and gave him dominion over beasts and birds.
+> and gave him dominion over beasts and birds. [Genesis 1:26–27; Genesis 9:2]
 > {5} They received the use of the five powers of the Lord;
 > in the sixth place He gave them understanding,
 > and in the seventh, speech, the interpreter of its thoughts.
@@ -145,18 +145,18 @@
 > {12} He made an everlasting covenant with them,
 > and showed them His judgments.
 > {13} Their eyes saw the majesty of His glory,
-> and their ears heard His glorious voice.
+> and their ears heard His glorious voice. [Deuteronomy 5:24]
 > {14} He said to them, "Beware of all unrighteousness,"
 > and He gave each of them commandment concerning his neighbor.
 > {15} Their ways are always before Him;
-> they will not be hidden from His eyes.
+> they will not be hidden from His eyes. [Proverbs 5:21]
 > {16} Everyone from his youth is given to evil,
-> and they could not make themselves hearts of flesh in place of hearts of stone.
+> and they could not make themselves hearts of flesh in place of hearts of stone. [Genesis 8:21; Ezekiel 36:26]
 > {17} For in dividing the nations of the whole earth
 > He set a ruler over every people,
-> but Israel is the Lord's portion,
+> but Israel is the Lord's portion, [Deuteronomy 32:8–9]
 > {18} whom, as His firstborn, He brings up with discipline,
-> and to whom He gives the light of His love, and does not forsake him.
+> and to whom He gives the light of His love, and does not forsake him. [Exodus 4:22]
 > {19} So all their works are like the sun before Him,
 > and His eyes are continually on their ways.
 > {20} None of their unrighteous deeds are hidden from Him,
@@ -173,12 +173,12 @@
 > and He comforted those whose endurance was failing.
 >
 > {25} Return to the Lord and forsake your sins;
-> make your prayer before His face, and lessen your offenses.
+> make your prayer before His face, and lessen your offenses. [Isaiah 55:7]
 > {26} Turn again to the Most High and turn away from iniquity,
 > for He will lead you out of darkness into the light of health;
 > and hate abomination fiercely.
 > {27} Who will praise the Most High in the grave,
-> in place of those who live and give thanks?
+> in place of those who live and give thanks? [Psalm 6:5; Isaiah 38:18–19]
 > {28} Thanksgiving perishes from the dead, as from one who does not exist;
 > the living and sound in heart will praise the Lord.
 > {29} How great is the loving-kindness of the Lord our God,
@@ -202,12 +202,12 @@
 > by His power separating among them the holy from the common.
 >
 > {4} To whom has He given power to declare His works?
-> And who can search out His mighty acts?
+> And who can search out His mighty acts? [Psalm 106:2]
 > {5} Who can measure the strength of His majesty?
 > And who can recount His mercies?
 > {6} As for the wonderful works of the Lord,
 > nothing can be taken from them and nothing added to them,
-> nor can their depths be fathomed.
+> nor can their depths be fathomed. [Ecclesiastes 3:14]
 > {7} When a man has finished, then he is only beginning;
 > and when he leaves off, he will be at a loss.
 >
@@ -215,7 +215,7 @@
 > What is his good, and what is his evil?
 > {9} The number of a man's days at the most is a hundred years.
 > {10} Like a drop of water to the sea, or a pebble compared with the sand,
-> so are a thousand years to the days of eternity.
+> so are a thousand years to the days of eternity. [Psalm 90:4]
 > {11} That is why God is patient with them,
 > and pours out His mercy on them.
 > {12} He saw and perceived that their end is evil;
@@ -223,7 +223,7 @@
 > {13} A man's mercy is for his neighbor,
 > but the mercy of the Lord is on all flesh.
 > He rebukes and trains and teaches them,
-> and brings them back, as a shepherd does his flock.
+> and brings them back, as a shepherd does his flock. [Isaiah 40:11]
 > {14} He has mercy on those who accept discipline,
 > and who earnestly seek His judgments.
 >
@@ -243,9 +243,9 @@
 > {21} Humble yourself before you fall sick,
 > and when you have sinned, show repentance.
 > {22} Let nothing keep you from paying your vow in due time,
-> and do not wait until death to be justified.
+> and do not wait until death to be justified. [Ecclesiastes 5:4; Deuteronomy 23:21]
 > {23} Before you pray, prepare yourself,
-> and do not be like one who tests the Lord.
+> and do not be like one who tests the Lord. [Deuteronomy 6:16]
 > {24} Think of the wrath that will come at the end,
 > and the time of vengeance, when He will turn away His face.
 > {25} When you have plenty, remember the time of hunger,
@@ -275,9 +275,9 @@
 ## 19 | On secrets, rebuke, and wisdom true and false
 
 > {1} A worker who is given to drunkenness will not become rich,
-> and whoever despises small things will fall little by little.
+> and whoever despises small things will fall little by little. [Proverbs 23:21]
 > {2} Wine and women will make men of understanding fall away,
-> and the man who clings to prostitutes will become shameless.
+> and the man who clings to prostitutes will become shameless. [Hosea 4:11]
 > {3} Moths and worms will have him as their inheritance,
 > and a reckless man will be taken away.
 > {4} Whoever is quick to believe is shallow,
@@ -285,10 +285,10 @@
 > {5} Whoever takes pleasure in wickedness will be condemned,
 > but whoever resists pleasures crowns his life.
 > {6} Whoever can rule his tongue will live without strife,
-> and whoever hates chatter will have less trouble.
+> and whoever hates chatter will have less trouble. [Proverbs 21:23]
 >
 > {7} Do not repeat to another what is told to you,
-> and you will fare none the worse.
+> and you will fare none the worse. [Proverbs 25:9–10]
 > {8} Whether to friend or foe, do not talk about other people's lives,
 > and if you can do so without sin, do not reveal them.
 > {9} For he has heard you and watched you,
@@ -307,9 +307,9 @@
 > {15} Admonish a friend, for often it is slander,
 > and do not believe every story.
 > {16} There is one who slips in his speech, but not from his heart;
-> and who is there who has never sinned with his tongue?
+> and who is there who has never sinned with his tongue? [James 3:2]
 > {17} Admonish your neighbor before you threaten him,
-> and, without anger, give way to the law of the Most High.
+> and, without anger, give way to the law of the Most High. [Leviticus 19:17–18]
 >
 > {18} The fear of the Lord is the first step to being accepted by Him,
 > and wisdom wins His love.
@@ -317,7 +317,7 @@
 > and those who do what pleases Him will receive the fruit of the tree of immortality.
 > {20} The fear of the Lord is all wisdom,
 > and in all wisdom is the doing of the law
-> and the knowledge of His almighty power.
+> and the knowledge of His almighty power. [Job 28:28]
 > {21} If a servant says to his master, "I will not do as you please,"
 > even though he does it afterward, he angers the one who feeds him.
 >
@@ -354,7 +354,7 @@
 > is the one who carries out judgment by violence.
 >
 > {5} There is one who keeps silent and is found wise,
-> and another becomes hateful by much chatter.
+> and another becomes hateful by much chatter. [Proverbs 17:28]
 > {6} One man holds his tongue because he has no answer,
 > and another keeps silent, knowing his time.
 > {7} A wise man will hold his tongue until he sees his opportunity,
@@ -390,7 +390,7 @@
 > so the fall of the wicked will come quickly.
 > {19} A tale told out of season will always be in the mouth of the unwise.
 > {20} A wise saying will be rejected when it comes out of a fool's mouth,
-> for he will not speak it at the right time.
+> for he will not speak it at the right time. [Proverbs 26:7]
 > {21} There is one who is kept from sinning by need,
 > and when he takes his rest, he will not be troubled.
 > {22} There is one who destroys his own soul through bashfulness,
@@ -408,9 +408,9 @@
 > {27} A wise man will advance himself to honor by his words,
 > and one who has understanding will please great men.
 > {28} Whoever tills his land will increase his heap,
-> and whoever pleases great men will gain pardon for wrongdoing.
+> and whoever pleases great men will gain pardon for wrongdoing. [Proverbs 12:11]
 > {29} Presents and gifts blind the eyes of the wise,
-> and stop up his mouth so that he cannot rebuke.
+> and stop up his mouth so that he cannot rebuke. [Exodus 23:8; Deuteronomy 16:19]
 > {30} Wisdom that is hidden, and treasure that is hoarded,
 > what profit is there in either of them?
 > {31} Better is the man who hides his folly
@@ -433,7 +433,7 @@
 > {5} A prayer from a poor man's mouth reaches the ears of God,
 > and his judgment comes quickly.
 > {6} Whoever hates to be rebuked is on the path of sinners,
-> but whoever fears the Lord will repent from his heart.
+> but whoever fears the Lord will repent from his heart. [Proverbs 15:10]
 > {7} An eloquent man is known far and near,
 > but a man of understanding knows when he slips.
 > {8} Whoever builds his house with other men's money
@@ -441,7 +441,7 @@
 > {9} The assembly of the wicked is like tow wrapped together,
 > and their end is a flame of fire to destroy them.
 > {10} The way of sinners is made smooth with stones,
-> but at its end is the pit of hell.
+> but at its end is the pit of hell. [Proverbs 14:12; Matthew 7:13]
 >
 > {11} Whoever keeps the law of the Lord gains understanding of it,
 > and the fulfillment of the fear of the Lord is wisdom.
@@ -468,7 +468,7 @@
 > like a bracelet on his right arm.
 >
 > {22} A fool's foot is quick to enter his neighbor's house,
-> but a man of experience is ashamed of him.
+> but a man of experience is ashamed of him. [Proverbs 25:17]
 > {23} A fool will peer in at the door of the house,
 > but one who is well brought up will stand outside.
 > {24} It is rude for a man to listen at the door,
@@ -491,7 +491,7 @@
 > everyone who picks it up will shake it off his hand.
 >
 > {3} An ill-bred man is a disgrace to the father who fathered him,
-> and a foolish daughter is born to his loss.
+> and a foolish daughter is born to his loss. [Proverbs 17:21, 25]
 > {4} A wise daughter will bring an inheritance to her husband,
 > but she who lives shamefully is her father's grief.
 > {5} She who is brazen disgraces both her father and her husband,
@@ -524,7 +524,7 @@
 > {14} What is heavier than lead?
 > And what is its name, but "fool"?
 > {15} Sand and salt and a lump of iron are easier to bear
-> than a man without understanding.
+> than a man without understanding. [Proverbs 27:3]
 >
 > {16} As timbers tied and bound together in a building
 > cannot be loosened by shaking,
@@ -561,7 +561,7 @@
 > {27} Who will set a guard over my mouth,
 > and a seal of wisdom on my lips,
 > so that I do not fall suddenly because of them,
-> and my tongue does not destroy me?
+> and my tongue does not destroy me? [Psalm 141:3]
 
 ## 23 | A prayer for restraint; on oaths and adultery
 
@@ -588,7 +588,7 @@
 > {8} The sinner will be left in his foolishness;
 > both the evil speaker and the proud will fall by it.
 > {9} Do not accustom your mouth to swearing,
-> and do not make a habit of naming the Holy One.
+> and do not make a habit of naming the Holy One. [Matthew 5:34; James 5:12]
 > {10} For as a servant who is continually beaten will not be without a bruise,
 > so whoever swears and names God continually will not be free of fault.
 > {11} A man who swears many oaths will be filled with iniquity,
@@ -596,7 +596,7 @@
 > If he does wrong, his sin will be on him;
 > and if he does not acknowledge his sin, he commits a double offense;
 > and if he swears in vain, he will not be held innocent,
-> but his house will be full of calamities.
+> but his house will be full of calamities. [Exodus 20:7]
 > {12} There is a word that is clothed with death;
 > God grant that it may not be found in the inheritance of Jacob.
 > For all such things will be far from the godly,
@@ -625,12 +625,12 @@
 > and says in his heart, "Who sees me?
 > Darkness is all around me, the walls hide me,
 > and no one sees me. What need do I have to fear?
-> The Most High will not remember my sins,"
+> The Most High will not remember my sins," [Job 24:15; Isaiah 29:15]
 > {19} such a man fears only the eyes of men,
 > and does not know that the eyes of the Lord
 > are ten thousand times brighter than the sun,
 > seeing all the ways of men
-> and looking into the most secret places.
+> and looking into the most secret places. [Proverbs 15:3]
 > {20} He knew all things before ever they were created,
 > and so also after they were finished He looked on them all.
 > {21} This man will be punished in the streets of the city,
@@ -641,7 +641,7 @@
 > {23} For first, she has disobeyed the law of the Most High;
 > second, she has wronged her own husband;
 > and third, she has played the whore in adultery,
-> and borne children by another man.
+> and borne children by another man. [Exodus 20:14]
 > {24} She will be brought out into the assembly,
 > and an inquiry will be made concerning her children.
 > {25} Her children will not take root,
@@ -663,7 +663,7 @@
 > and triumph before His power:
 >
 > {3} "I came out of the mouth of the Most High,
-> and covered the earth like a cloud.
+> and covered the earth like a cloud. [Proverbs 2:6]
 > {4} I made my dwelling in high places,
 > and my throne is in a pillar of cloud.
 > {5} I alone went around the circuit of heaven,
@@ -677,7 +677,7 @@
 > and said, 'Let your dwelling be in Jacob,
 > and your inheritance in Israel.'
 > {9} He created me from the beginning, before the world,
-> and I will never fail.
+> and I will never fail. [Proverbs 8:22–23]
 > {10} In the holy tabernacle I served before Him,
 > and so I was established in Zion.
 > {11} In the same way He gave me rest in the beloved city,
@@ -694,33 +694,33 @@
 > {15} I gave off a sweet smell like cinnamon and aspalathus,
 > and I yielded a pleasant fragrance like the choicest myrrh,
 > like galbanum and onycha and sweet storax,
-> and like the smoke of frankincense in the tabernacle.
+> and like the smoke of frankincense in the tabernacle. [Exodus 30:23, 34]
 > {16} Like the terebinth I spread out my branches,
 > and my branches are branches of honor and grace.
 > {17} Like the vine I put forth a pleasing scent,
-> and my blossoms are the fruit of honor and riches.
+> and my blossoms are the fruit of honor and riches. [Proverbs 8:18–19]
 > {18} I am the mother of fair love, and fear, and knowledge, and holy hope;
 > therefore I, being eternal, am given to all my children who are named by Him.
 >
 > {19} "Come to me, all you who desire me,
-> and eat your fill of my fruits.
+> and eat your fill of my fruits. [Proverbs 9:4–5]
 > {20} For the memory of me is sweeter than honey,
-> and my inheritance sweeter than the honeycomb.
+> and my inheritance sweeter than the honeycomb. [Psalm 19:10]
 > {21} Those who eat me will still be hungry,
 > and those who drink me will still be thirsty.
 > {22} Whoever obeys me will never be put to shame,
 > and those who work by me will not do wrong."
 >
 > {23} All these things are the book of the covenant of the Most High God,
-> the very law that Moses commanded as an inheritance for the congregations of Jacob.
+> the very law that Moses commanded as an inheritance for the congregations of Jacob. [Deuteronomy 33:4]
 > {24} Do not grow faint in being strong in the Lord;
 > cling to Him, so that He may strengthen you;
 > for the Lord Almighty is God alone,
-> and besides Him there is no other Savior.
+> and besides Him there is no other Savior. [Isaiah 43:11]
 > {25} He fills all things with His wisdom,
-> as the Pison does, and as the Tigris in the time of new fruits.
+> as the Pison does, and as the Tigris in the time of new fruits. [Genesis 2:10–14]
 > {26} He makes understanding overflow like the Euphrates,
-> and like the Jordan in the time of harvest.
+> and like the Jordan in the time of harvest. [Joshua 3:15]
 > {27} He makes the teaching of knowledge shine out like the light,
 > and like the Gihon in the time of vintage.
 > {28} The first man did not know her perfectly,
@@ -746,7 +746,7 @@
 > {1} In three things I was made beautiful,
 > and I stood up beautiful before both God and men:
 > the unity of brothers, the love of neighbors,
-> and a husband and wife who agree together.
+> and a husband and wife who agree together. [Psalm 133:1]
 > {2} Three kinds of men my soul hates,
 > and I am greatly offended at their lives:
 > a poor man who is proud, a rich man who is a liar,
@@ -785,7 +785,7 @@
 > and there is no wrath above the wrath of an enemy.
 >
 > {16} I would rather live with a lion and a dragon
-> than keep house with a wicked woman.
+> than keep house with a wicked woman. [Proverbs 21:9, 19]
 > {17} The wickedness of a woman changes her face,
 > and darkens her looks like sackcloth.
 > {18} Her husband sits among his neighbors,
@@ -803,17 +803,17 @@
 > a woman who will not comfort her husband in distress
 > makes weak hands and feeble knees.
 > {24} From a woman came the beginning of sin,
-> and through her we all die.
+> and through her we all die. [Genesis 3:6; 1 Timothy 2:14]
 > {25} Give water no outlet,
 > and give a wicked woman no freedom to roam about.
 > {26} If she does not go as you would have her,
 > cut her off from your flesh;
-> give her a certificate of divorce, and let her go.
+> give her a certificate of divorce, and let her go. [Deuteronomy 24:1]
 
 ## 26 | On the good wife and the evil wife
 
 > {1} Blessed is the man who has a virtuous wife,
-> for the number of his days will be doubled.
+> for the number of his days will be doubled. [Proverbs 12:4; Proverbs 31:10–12]
 > {2} A virtuous woman brings joy to her husband,
 > and he will live out the years of his life in peace.
 > {3} A good wife is a good portion,
@@ -847,7 +847,7 @@
 > {13} The grace of a wife delights her husband,
 > and her good sense will fatten his bones.
 > {14} A silent and loving wife is a gift of the Lord,
-> and nothing is worth as much as a well-instructed mind.
+> and nothing is worth as much as a well-instructed mind. [Proverbs 19:14]
 > {15} A modest and faithful wife is a double grace,
 > and her self-controlled mind is beyond all price.
 > {16} As the sun when it rises in the high heavens,
@@ -882,6 +882,6 @@
 > a man of war who suffers poverty,
 > and men of understanding who are not valued,
 > and one who turns back from righteousness to sin;
-> the Lord prepares such a one for the sword.
+> the Lord prepares such a one for the sword. [Ezekiel 18:24]
 > {29} A merchant can hardly keep himself from doing wrong,
 > and a peddler will not be acquitted of sin.
