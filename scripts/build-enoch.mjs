@@ -1,0 +1,245 @@
+// The Book of Enoch for the Bookshelf: a retelling in modern English, verse
+// for verse, of R. H. Charles's translation (1917), written out here as
+// Markdown rather than read from a typeset edition as the other books are.
+// Its cover is William Blake's lithograph "Enoch" (1806–7; The Metropolitan
+// Museum of Art, public domain), cropped, toned and framed: scripts/enoch/cover.jpg.
+//
+//   node scripts/build-enoch.mjs           check every chapter, then write
+//                                          public/books/book-of-enoch
+//   node scripts/build-enoch.mjs --check   check only (all the files, or the
+//                                          ones named after it)
+//
+// The text is in scripts/enoch/, one file for the note and one for each of
+// Enoch's five books, in the order they are read:
+//
+//   # The Book of the Watchers           a book: its own page in the contents,
+//   Paragraphs about it.                 with the paragraphs under its title
+//
+//   ## 6 | The Watchers swear an oath    a chapter, its number and its title
+//
+//   {1} A verse of prose. {2} Another.   a paragraph; {n} is verse n
+//
+//   > {4} A line of verse,               verse, a line to a line; a ">" alone
+//   > and the line after it.             between two lines starts a new stanza
+//   >
+//   > {5} The next stanza.
+//
+//   ### The Deluge                       a heading inside a long chapter
+//
+// *Words in asterisks* are italic, and **in two** bold. Every chapter must number its verses from
+// {1} without a gap, and end on the verse Charles's chapter ends on (LAST,
+// below); nothing of Charles's critical marks may be left in it.
+
+import { existsSync, readdirSync, readFileSync } from "fs";
+import path from "path";
+import { writeBook } from "./book/write.mjs";
+
+const DIR = path.join(process.cwd(), "scripts", "enoch");
+const SLUG = "book-of-enoch";
+
+/**
+ * The last verse of each chapter in Charles's numbering, chapters 1 to 108,
+ * read from his 1917 text (the Global Grey printing of it) and checked by
+ * hand where that printing drops a verse number: 10:22, 74:17, 89:77.
+ */
+const LAST = [
+  9, 3, 1, 1, 9, 8, 6, 4, 11, 22, 2, 6, 10, 25, 12, 4, 8, 16, 3, 8,
+  10, 14, 4, 6, 7, 6, 5, 3, 2, 3, 3, 6, 4, 3, 1, 4, 5, 6, 14, 10,
+  9, 3, 4, 1, 6, 8, 4, 10, 4, 5, 5, 9, 7, 10, 4, 8, 3, 6, 3, 25,
+  13, 16, 12, 2, 12, 3, 13, 5, 29, 4, 17, 37, 8, 17, 9, 14, 8, 17, 6, 8,
+  10, 20, 11, 6, 10, 6, 4, 3, 77, 42, 19, 5, 14, 11, 7, 8, 10, 16, 16, 13,
+  9, 11, 15, 13, 2, 19, 3, 15,
+];
+
+const MARKS = /[⌈⌉†‡]|\[\[|\]\]|\. \. \./;
+
+/** The Markdown's inline marks as the shelf's: verse numbers and italics. */
+const inline = (s) =>
+  s
+    .replace(/\{(\d+)\}\s*/g, "<sup>$1</sup>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\*([^*]+)\*/g, "<i>$1</i>")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/**
+ * One file read into its parts, with what is wrong with it. A book of Enoch
+ * may run on into the next file (the Parables are two): `group` is the book
+ * the file before it ended in.
+ */
+function readFile(file, group = null) {
+  const name = path.basename(file);
+  const lines = readFileSync(file, "utf8").replace(/\r/g, "").split("\n");
+  const parts = [];
+  const problems = [];
+  let part = null;
+  let block = [];
+
+  const flush = () => {
+    if (!block.length || !part) {
+      block = [];
+      return;
+    }
+    if (block.every((l) => l.startsWith(">"))) {
+      const stanzas = [[]];
+      for (const l of block) {
+        const line = l.replace(/^>\s?/, "");
+        if (!line.trim()) {
+          if (stanzas[stanzas.length - 1].length) stanzas.push([]);
+        } else stanzas[stanzas.length - 1].push(inline(line));
+      }
+      part.blocks.push({ kind: "v", stanzas: stanzas.filter((s) => s.length) });
+    } else if (block.some((l) => l.startsWith(">"))) {
+      problems.push(`${name}: ${part.title}: a paragraph mixes verse (">") and prose: "${block[0].slice(0, 60)}"`);
+    } else {
+      part.blocks.push({ kind: "p", text: inline(block.join(" ")) });
+    }
+    block = [];
+  };
+
+  for (const raw of lines) {
+    const l = raw.trimEnd();
+    const book = l.match(/^# (.+)$/);
+    const chapter = l.match(/^## (\d+) \| (.+)$/);
+    const section = l.match(/^### (.+)$/);
+    if (book) {
+      flush();
+      group = book[1].trim();
+      // the note stands alone; a book of Enoch is a group, and its own page
+      const note = name.startsWith("00");
+      part = note
+        ? { id: "note", title: group, blocks: [] }
+        : { id: slugOf(group), group, title: group, blocks: [] };
+      if (note) group = null;
+      parts.push(part);
+    } else if (chapter) {
+      flush();
+      const n = Number(chapter[1]);
+      part = {
+        id: String(n).padStart(3, "0"),
+        n,
+        label: `Chapter ${n}`,
+        ...(group ? { group } : {}),
+        title: chapter[2].trim(),
+        blocks: [],
+      };
+      parts.push(part);
+    } else if (/^#{1,3} /.test(l) && !section) {
+      problems.push(`${name}: a heading not understood: "${l}"`);
+    } else if (section) {
+      flush();
+      part?.blocks.push({ kind: "section", text: section[1].trim() });
+    } else if (!l.trim()) {
+      flush();
+    } else {
+      block.push(l.trim());
+    }
+  }
+  flush();
+
+  for (const p of parts) {
+    const text = p.blocks.map((b) => (b.kind === "v" ? b.stanzas.flat().join(" ") : b.text)).join(" ");
+    if (MARKS.test(text)) problems.push(`${name}: ${p.label ?? p.title}: Charles's critical marks left in: "${text.match(MARKS)[0]}"`);
+    if (/[{}]/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: a stray brace`);
+    if (/\*/.test(text)) problems.push(`${name}: ${p.label ?? p.title}: an unclosed italic`);
+    if (!p.blocks.length) problems.push(`${name}: ${p.label ?? p.title}: nothing in it`);
+    if (p.n === undefined) continue;
+    const verses = [...text.matchAll(/<sup>(\d+)<\/sup>/g)].map((m) => Number(m[1]));
+    const want = LAST[p.n - 1];
+    const gap = verses.findIndex((v, i) => v !== i + 1);
+    if (gap !== -1) {
+      problems.push(`${name}: chapter ${p.n}: verse ${verses[gap]} where ${gap + 1} should be (verses ${verses.join(",")})`);
+    } else if (verses.length !== want) {
+      problems.push(`${name}: chapter ${p.n}: ends at verse ${verses.length}; Charles's ends at ${want}`);
+    }
+    if (!text.startsWith("<sup>1</sup>")) problems.push(`${name}: chapter ${p.n}: does not begin with verse 1`);
+  }
+  return { parts, problems, group };
+}
+
+function slugOf(title) {
+  return title
+    .toLowerCase()
+    .replace(/^the (book|letter) of the /, "")
+    .replace(/^the /, "")
+    .replace(/[^a-z]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+// ---------------------------------------------------------------------------
+
+const args = process.argv.slice(2);
+const checkOnly = args[0] === "--check";
+const named = checkOnly ? args.slice(1) : [];
+const files = named.length
+  ? named.map((f) => path.resolve(f))
+  : readdirSync(DIR)
+      .filter((f) => /^\d\d-.+\.md$/.test(f))
+      .sort()
+      .map((f) => path.join(DIR, f));
+
+const parts = [];
+const problems = [];
+let carried = null;
+for (const f of files) {
+  // a file checked alone that carries on a book from the file before it
+  const r = readFile(f, carried ?? (named.length ? groupBefore(f) : null));
+  parts.push(...r.parts);
+  problems.push(...r.problems);
+  carried = r.group;
+}
+
+/** The book the file before this one ends in, for a file checked by itself. */
+function groupBefore(file) {
+  const all = readdirSync(DIR).filter((f) => /^\d\d-.+\.md$/.test(f)).sort();
+  const i = all.indexOf(path.basename(file));
+  for (let j = i - 1; j >= 0; j--) {
+    const heads = readFileSync(path.join(DIR, all[j]), "utf8").match(/^# .+$/gm);
+    if (heads && !all[j].startsWith("00")) return heads[heads.length - 1].slice(2).trim();
+  }
+  return null;
+}
+
+const chapters = parts.filter((p) => p.n !== undefined).map((p) => p.n);
+if (!named.length) {
+  // the whole book: every chapter once, in order
+  const missing = LAST.map((_, i) => i + 1).filter((n) => !chapters.includes(n));
+  if (missing.length) problems.push(`chapters missing: ${missing.join(", ")}`);
+}
+chapters.forEach((n, i) => {
+  if (i && n !== chapters[i - 1] + 1) problems.push(`chapter ${n} follows chapter ${chapters[i - 1]}`);
+});
+
+const words = parts
+  .flatMap((p) => p.blocks)
+  .map((b) => (b.kind === "v" ? b.stanzas.flat().join(" ") : b.text ?? ""))
+  .join(" ")
+  .replace(/<sup>\d+<\/sup>/g, "")
+  .replace(/<[^>]+>/g, "")
+  .split(/\s+/)
+  .filter(Boolean).length;
+
+console.log(`${files.length} file(s), ${chapters.length} chapters, ${words} words`);
+if (problems.length) {
+  for (const p of problems) console.log(`  ✗ ${p}`);
+  console.log(`${problems.length} problem(s)`);
+  process.exit(1);
+}
+console.log("  every chapter checks");
+if (checkOnly) process.exit(0);
+
+const cover = path.join(DIR, "cover.jpg");
+if (!existsSync(cover)) {
+  console.error(`no cover: ${cover}`);
+  process.exit(1);
+}
+await writeBook({
+  slug: SLUG,
+  out: path.join(process.cwd(), "public", "books", SLUG),
+  parts: parts.map(({ n, ...p }) => p),
+  title: "The Book of Enoch",
+  author: "After R. H. Charles’s translation (1917)",
+  coverFile: cover,
+  pictureFile: async () => null,
+});
+console.log(`written to public/books/${SLUG}`);

@@ -833,7 +833,8 @@ function BlockView({
 /**
  * A run of text with its italics and bold, and its Bible references as
  * buttons. The markup is the build script's own two tags and nothing else,
- * so it is read here rather than handed to the DOM as HTML.
+ * so it is read here rather than handed to the DOM as HTML — and, in a book
+ * numbered as Scripture is (The Book of Enoch), its verse numbers.
  */
 function Inline({ html, onRef }: { html: string; onRef: (r: BookRef) => void }) {
   const nodes = useMemo(() => {
@@ -847,8 +848,10 @@ function Inline({ html, onRef }: { html: string; onRef: (r: BookRef) => void }) 
       if (bold) n = <b key={`b${key++}`}>{n}</b>;
       return n;
     };
-    for (const piece of html.split(/(<\/?[ib]>)/)) {
-      if (piece === "<i>") italic = true;
+    for (const piece of html.split(/(<\/?[ib]>|<sup>\d+<\/sup>)/)) {
+      const verse = piece.match(/^<sup>(\d+)<\/sup>$/);
+      if (verse) out.push(<sup key={key++} className="bk-vn">{verse[1]}</sup>);
+      else if (piece === "<i>") italic = true;
       else if (piece === "</i>") italic = false;
       else if (piece === "<b>") bold = true;
       else if (piece === "</b>") bold = false;

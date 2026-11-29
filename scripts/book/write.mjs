@@ -35,7 +35,9 @@ const tidy = (s) => curl(s.replace(/<\/i> <i>/g, " ").replace(/<\/b> <b>/g, " ")
 /** the widest a full-size picture is kept; the editions' are well within it */
 const FULL_WIDTH = 2400;
 
-const words = (s) => s.replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length;
+// a verse number (The Book of Enoch's) is not a word of the text
+const words = (s) =>
+  s.replace(/<sup>\d+<\/sup>/g, " ").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length;
 
 // ---- writing it ------------------------------------------------------------
 

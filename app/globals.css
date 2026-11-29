@@ -7226,6 +7226,25 @@ button.compare-pick:last-child {
   white-space: nowrap;
 }
 
+/* A verse number, in a book numbered as Scripture is (The Book of Enoch):
+   small and raised, in the gold the reader's own verse numbers are, and kept
+   with the word after it */
+.bk-vn {
+  margin-right: 0.18em;
+  font-family: var(--sans);
+  font-size: 0.6em;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 0;
+  vertical-align: 0.55em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.bk-p .bk-vn:not(:first-child) {
+  margin-left: 0.12em;
+}
+
 /* The drop cap: the letter in its own framed box, three lines deep, as the
    PDF draws it — cream on brown in a gold frame. */
 .bk-drop {
