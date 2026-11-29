@@ -56,14 +56,14 @@ speak with them:
 > Your power and kingship and greatness endure forever and ever,
 > and Your dominion throughout all generations;
 > all the heavens are Your throne forever,
-> and the whole earth Your footstool forever and ever.
+> and the whole earth Your footstool forever and ever. [Isaiah 66:1]
 >
 > {3} For You have made all things, and You rule them,
 > and nothing is too hard for You.
 > Wisdom does not depart from the place of Your throne,
 > nor turn away from Your presence.
 > You know and see and hear everything,
-> and there is nothing hidden from You, for You see everything.
+> and there is nothing hidden from You, for You see everything. [Jeremiah 32:17]
 >
 > {4} And now the angels of Your heavens are guilty of trespass,
 > and Your wrath rests on the flesh of men until the great day of judgment.
@@ -87,15 +87,15 @@ my son, I will speak. Hear my words; incline your ear to the dream-vision of
 your father. {3} Before I took your mother Edna, I saw in a vision on my bed,
 and behold, a bull came out of the earth, and that bull was white; and after it
 came out a heifer, and along with her came out two bulls, one of them black and
-the other red. {4} And that black bull gored the red one and pursued him over
-the earth, and after that I could no longer see that red bull. {5} But that
+the other red. [Genesis 4:1–2] {4} And that black bull gored the red one and pursued him over
+the earth, and after that I could no longer see that red bull. [Genesis 4:8] {5} But that
 black bull grew, and that heifer went with him, and I saw that many oxen came
 from him which resembled him and followed him. {6} And that cow, that first one,
 went from the presence of that first bull to look for that red one, but did not
 find him, and lamented over him with a great lamentation and searched for him.
 {7} And I looked until that first bull came to her and quieted her, and from
 that time on she cried no more. {8} After that she bore another white bull, and
-after him she bore many bulls and black cows.
+after him she bore many bulls and black cows. [Genesis 4:25]
 
 {9} "And I saw in my sleep that white bull likewise grow and become a great
 white bull, and from him came many white bulls, and they resembled him. {10} And
@@ -111,9 +111,9 @@ changed their stalls and pastures and their cattle, and began to live with one
 another. {3} And again I saw in the vision, and looked toward heaven, and
 behold, I saw many stars come down and cast themselves down from heaven to that
 first star, and they became bulls among those cattle and pastured with them in
-their midst. {4} I looked at them and saw, and behold, they all let out their
+their midst. [Genesis 6:1–2] {4} I looked at them and saw, and behold, they all let out their
 private parts like horses and began to mount the cows of the oxen, and they all
-became pregnant and bore elephants, camels, and donkeys. {5} And all the oxen
+became pregnant and bore elephants, camels, and donkeys. [Genesis 6:4] {5} And all the oxen
 feared them and were terrified of them, and they began to bite with their teeth
 and to devour, and to gore with their horns. {6} And moreover they began to
 devour those oxen; and behold, all the children of the earth began to tremble
@@ -136,7 +136,7 @@ them.'
 
 {1} "And I saw one of those four who had come out first, and he seized that
 first star which had fallen from heaven, and bound it hand and foot and cast it
-into an abyss; now that abyss was narrow and deep, and horrible and dark. {2}
+into an abyss; now that abyss was narrow and deep, and horrible and dark. [2 Peter 2:4] {2}
 And one of them drew a sword and gave it to those elephants and camels and
 donkeys; then they began to strike one another, and the whole earth quaked
 because of them. {3} And as I was watching in the vision, behold, one of those
@@ -149,12 +149,12 @@ hand and foot, and cast them into an abyss of the earth.
 {1} "And one of those four went to that white bull and taught him a secret,
 without his being terrified: he was born a bull and became a man, and built for
 himself a great vessel and lived on it; and three bulls lived with him in that
-vessel, and they were covered in. {2} And again I raised my eyes toward heaven
+vessel, and they were covered in. [Genesis 6:13–14, 18] {2} And again I raised my eyes toward heaven
 and saw a high roof, with seven torrents of water on it, and those torrents
 flowed with much water into an enclosure. {3} And I looked again, and behold,
 fountains were opened on the surface of that great enclosure, and that water
 began to swell and rise on the surface, and I watched that enclosure until all
-its surface was covered with water. {4} And the water, the darkness, and the
+its surface was covered with water. [Genesis 7:11] {4} And the water, the darkness, and the
 mist increased on it; and as I looked at the height of that water, that water
 had risen above the height of that enclosure and was streaming over that
 enclosure, and it stood on the earth. {5} And all the cattle of that enclosure
@@ -168,45 +168,45 @@ but perished and sank into the depths.
 from that high roof, and the chasms of the earth were leveled up, and other
 abysses were opened. {8} Then the water began to run down into these, until the
 earth became visible; and that vessel settled on the earth, and the darkness
-withdrew and light appeared. {9} Then that white bull which had become a man
+withdrew and light appeared. [Genesis 8:2–5] {9} Then that white bull which had become a man
 came out of that vessel, and the three bulls with him; and one of those three
 was white like that bull, and one of them was red as blood, and one black; and
-that white bull departed from them.
+that white bull departed from them. [Genesis 9:18–19]
 
 ### The sheep among the wolves
 
 {10} "And they began to bring forth beasts of the field and birds, so that there
 arose different kinds: lions, tigers, wolves, dogs, hyenas, wild boars, foxes,
 squirrels, swine, falcons, vultures, kites, eagles, and ravens; and among them a
-white bull was born. {11} And they began to bite one another; but that white
+white bull was born. [Genesis 11:26] {11} And they began to bite one another; but that white
 bull which was born among them fathered a wild donkey and a white bull with it,
-and the wild donkeys multiplied. {12} But that bull which was born from him
+and the wild donkeys multiplied. [Genesis 16:11–12; Genesis 21:2–3] {12} But that bull which was born from him
 fathered a black wild boar and a white sheep; and the boar fathered many boars,
-but that sheep fathered twelve sheep.
+but that sheep fathered twelve sheep. [Genesis 25:24–26; Genesis 35:22–26]
 
 {13} "And when those twelve sheep had grown, they gave up one of them to the
 donkeys, and those donkeys in turn gave up that sheep to the wolves, and that
-sheep grew up among the wolves. {14} And the Lord brought the eleven sheep to
+sheep grew up among the wolves. [Genesis 37:28, 36] {14} And the Lord brought the eleven sheep to
 live with it and to pasture with it among the wolves; and they multiplied and
-became many flocks of sheep. {15} And the wolves began to fear them, and they
+became many flocks of sheep. [Genesis 46:6–7] {15} And the wolves began to fear them, and they
 oppressed them until they destroyed their little ones, and they cast their young
 into a river of much water; but those sheep began to cry aloud on account of
-their little ones, and to complain to their Lord.
+their little ones, and to complain to their Lord. [Exodus 1:22]
 
 {16} "And a sheep which had been saved from the wolves fled and escaped to the
 wild donkeys; and I watched the sheep, how they lamented and cried and pleaded with
 their Lord with all their might, until that Lord of the sheep came down at the
-voice of the sheep from a lofty dwelling, and came to them and pastured them.
+voice of the sheep from a lofty dwelling, and came to them and pastured them. [Exodus 2:15; Exodus 3:7–8]
 {17} And He called that sheep which had escaped the wolves, and spoke with it
 about the wolves, that it should warn them not to touch the sheep. {18} And the
 sheep went to the wolves according to the word of the Lord, and another sheep
 met it and went with it; and the two went and entered together into the
 assembly of those wolves, and spoke with them and warned them not to touch the
-sheep from then on. {19} And after that I saw the wolves, and how they oppressed
+sheep from then on. [Exodus 4:27] {19} And after that I saw the wolves, and how they oppressed
 the sheep exceedingly with all their power; and the sheep cried aloud. {20} And
 the Lord came to the sheep, and they began to strike those wolves; and the
 wolves began to lament, but the sheep became quiet and at once ceased to cry
-out.
+out. [Exodus 12:29–30]
 
 {21} "And I watched the sheep until they departed from among the wolves; but the
 eyes of the wolves were blinded, and those wolves set out in pursuit of the
@@ -215,12 +215,12 @@ their leader, and all His sheep followed Him; and His face was dazzling and
 glorious and terrible to behold. {23} But the wolves began to pursue those sheep
 until they reached a sea of water. {24} And that sea was divided, and the water
 stood on this side and on that before their face; and their Lord led them and
-placed Himself between them and the wolves. {25} And as those wolves did not yet
+placed Himself between them and the wolves. [Exodus 14:19–22] {25} And as those wolves did not yet
 see the sheep, they went into the midst of that sea; and the wolves followed the
 sheep, and those wolves ran after them into that sea. {26} And when they saw the
 Lord of the sheep, they turned to flee before His face; but that sea gathered
 itself together and became as it had been created, and the water swelled and
-rose until it covered those wolves. {27} And I watched until all the wolves who
+rose until it covered those wolves. [Exodus 14:26–28] {27} And I watched until all the wolves who
 pursued those sheep perished and were drowned.
 
 ### The sheep in the wilderness
@@ -228,58 +228,58 @@ pursued those sheep perished and were drowned.
 {28} "But the sheep escaped from that water and went out into a wilderness,
 where there was no water and no grass; and they began to open their eyes and to
 see. And I saw the Lord of the sheep pasturing them and giving them water and
-grass, and that sheep going and leading them. {29} And that sheep went up to the
+grass, and that sheep going and leading them. [Exodus 15:22] {29} And that sheep went up to the
 summit of that lofty rock, and the Lord of the sheep sent it to them. {30} After
 that I saw the Lord of the sheep, who stood before them, and His appearance was
 great and terrible and majestic, and all those sheep saw Him and were afraid
-before His face. {31} And they all feared and trembled because of Him, and they
+before His face. [Exodus 19:16–20] {31} And they all feared and trembled because of Him, and they
 cried to that sheep which was with them in their midst, 'We are not able to
-stand before our Lord or to behold Him.'
+stand before our Lord or to behold Him.' [Exodus 20:18–19]
 
 {32} "And that sheep which led them went up again to the summit of that rock;
 but the sheep began to be blinded and to wander from the way that it had shown
-them, and that sheep did not know it. {33} And the Lord of the sheep was
+them, and that sheep did not know it. [Exodus 32:1, 7–8] {33} And the Lord of the sheep was
 exceedingly angry with them, and that sheep discovered it, and went down from
 the summit of the rock and came to the sheep, and found most of them blinded and
 fallen away. {34} And when they saw it, they feared and trembled at its
 presence, and wanted to return to their folds. {35} And that sheep took other
 sheep with it and came to those sheep which had fallen away, and began to kill
 them; and the sheep feared its presence. And so that sheep brought back those
-sheep that had fallen away, and they returned to their folds.
+sheep that had fallen away, and they returned to their folds. [Exodus 32:26–28]
 
 {36} "And I watched in this vision until that sheep became a man and built a house
-for the Lord of the sheep, and placed all the sheep in that house. {37} And I
+for the Lord of the sheep, and placed all the sheep in that house. [Exodus 40:33–34] {37} And I
 watched until this sheep which had met that sheep which led them fell asleep;
 and I watched until all the great sheep perished and little ones arose in their
-place, and they came to a pasture and approached a stream of water. {38} Then
+place, and they came to a pasture and approached a stream of water. [Numbers 20:28] {38} Then
 that sheep, their leader, which had become a man, withdrew from them and fell
-asleep, and all the sheep looked for it and cried over it with a great crying.
+asleep, and all the sheep looked for it and cried over it with a great crying. [Deuteronomy 34:5–8]
 {39} And I watched until they left off crying for that sheep and crossed that
 stream of water; and two sheep arose as leaders in the place of those which had
-led them and fallen asleep. {40} And I watched until the sheep came to a good
+led them and fallen asleep. [Joshua 3:17] {40} And I watched until the sheep came to a good
 place, a pleasant and glorious land, and I watched until those sheep were
 satisfied; and that house stood among them in the pleasant land.
 
 ### The rams and the tower
 
 {41} "And sometimes their eyes were opened, and sometimes blinded, until another
-sheep arose and led them and brought them all back, and their eyes were opened.
+sheep arose and led them and brought them all back, and their eyes were opened. [Judges 2:16–19]
 
 {42} "And the dogs and the foxes and the wild boars began to devour those sheep,
 until the Lord of the sheep raised up another sheep, a ram, from their midst,
-which led them. {43} And that ram began to butt those dogs, foxes, and wild
+which led them. [1 Samuel 9:16] {43} And that ram began to butt those dogs, foxes, and wild
 boars on either side, until he had destroyed them all. {44} And that sheep whose
 eyes were opened watched that ram, which was among the sheep, until it forsook
 its glory and began to butt those sheep, and trampled on them, and behaved
 shamefully. {45} And the Lord of the sheep sent the lamb to another lamb, and
 raised it to be a ram and leader of the sheep instead of that ram which had
-forsaken its glory. {46} And it went to it and spoke to it alone, and raised it
+forsaken its glory. [1 Samuel 16:12–13] {46} And it went to it and spoke to it alone, and raised it
 to be a ram, and made it the prince and leader of the sheep; but during all
 these things those dogs oppressed the sheep. {47} And the first ram pursued that
 second ram, and that second ram arose and fled before it; and I watched until
-those dogs pulled down the first ram. {48} And that second ram arose and led the
+those dogs pulled down the first ram. [1 Samuel 31:1–4] {48} And that second ram arose and led the
 little sheep. And that ram fathered many sheep and fell asleep; and a little
-sheep became ram in its place, and became prince and leader of those sheep.
+sheep became ram in its place, and became prince and leader of those sheep. [2 Samuel 5:3; 1 Kings 2:10–12]
 {49} And those sheep grew and multiplied; but all the dogs and foxes and wild
 boars feared and fled before it, and that ram butted and killed the wild beasts,
 and those wild beasts no longer had any power among the sheep, and robbed them
@@ -288,16 +288,16 @@ of nothing any more.
 {50} "And that house became great and broad, and it was built for those sheep;
 and a tower, lofty and great, was built on the house for the Lord of the sheep.
 That house was low, but the tower was raised up and lofty; and the Lord of the
-sheep stood on that tower, and they offered a full table before Him.
+sheep stood on that tower, and they offered a full table before Him. [1 Kings 6:1–2]
 
 ### The sheep forsake their house
 
 {51} "And again I saw those sheep, that they went astray again and went many
 ways, and forsook that house of theirs; and the Lord of the sheep called some
 from among the sheep and sent them to the sheep, but the sheep began to kill
-them. {52} And one of them was saved and was not killed, and it sped away and
+them. [Nehemiah 9:26] {52} And one of them was saved and was not killed, and it sped away and
 cried aloud over the sheep; and they tried to kill it, but the Lord of the sheep
-saved it from the sheep, and brought it up to me, and caused it to live there.
+saved it from the sheep, and brought it up to me, and caused it to live there. [2 Kings 2:11]
 {53} And many other sheep He sent to those sheep, to testify to them and lament
 over them.
 
@@ -307,9 +307,9 @@ of the sheep, how He brought about much slaughter among them in their herds,
 until those sheep invited that slaughter and betrayed His place. {55} And He
 gave them over into the hands of the lions and tigers, and wolves and hyenas,
 and into the hand of the foxes, and to all the wild beasts; and those wild
-beasts began to tear those sheep in pieces. {56} And I saw that He forsook that
+beasts began to tear those sheep in pieces. [2 Kings 17:6] {56} And I saw that He forsook that
 house of theirs and their tower, and gave them all into the hand of the lions,
-to tear and devour them, into the hand of all the wild beasts. {57} And I began
+to tear and devour them, into the hand of all the wild beasts. [Jeremiah 12:7] {57} And I began
 to cry aloud with all my power, and to appeal to the Lord of the sheep, and to
 lay before Him the case of the sheep, that they were devoured by all the wild
 beasts. {58} But He remained unmoved, though He saw it, and rejoiced that they
@@ -341,7 +341,7 @@ bring about, each in his time, and lay it all before me.'
 began to kill and to destroy more than they were ordered, and they delivered
 those sheep into the hand of the lions. {66} And the lions and tigers ate and
 devoured the greater part of those sheep, and the wild boars ate along with
-them; and they burned that tower and demolished that house. {67} And I became
+them; and they burned that tower and demolished that house. [2 Kings 25:8–10] {67} And I became
 exceedingly sorrowful over that tower, because that house of the sheep was
 demolished; and afterward I was unable to see whether those sheep entered that
 house.
@@ -366,10 +366,10 @@ down.
 {72} "And immediately I saw how the shepherds pastured for twelve hours; and
 behold, three of those sheep turned back and came and entered, and began to
 build up all that had fallen down of that house; and the wild boars tried to
-hinder them, but they were not able. {73} And they began again to build as
+hinder them, but they were not able. [Ezra 3:8; Ezra 4:4–5] {73} And they began again to build as
 before, and they raised up that tower, and it was named the high tower; and they
 began again to place a table before the tower, but all the bread on it was
-polluted and not pure. {74} And as for all this, the eyes of those sheep were
+polluted and not pure. [Ezra 6:14–15; Malachi 1:7] {74} And as for all this, the eyes of those sheep were
 blinded so that they did not see, and the eyes of their shepherds likewise; and
 they delivered them in large numbers to their shepherds for destruction, and
 they trampled the sheep with their feet and devoured them. {75} And the Lord of
@@ -445,7 +445,7 @@ birds of heaven fled before their face.
 
 {20} "And I watched until a throne was set up in the pleasant land, and the Lord
 of the sheep sat on it; and the other took the sealed books and opened those
-books before the Lord of the sheep. {21} And the Lord called those men, the
+books before the Lord of the sheep. [Daniel 7:9–10; Revelation 20:12] {21} And the Lord called those men, the
 seven first white ones, and commanded that they should bring before Him,
 beginning with the first star which led the way, all the stars whose private
 parts were like those of horses; and they brought them all before Him. {22} And
@@ -474,7 +474,7 @@ place in the south of the land. {29} And I watched until the Lord of the sheep
 brought a new house, greater and loftier than that first one, and set it up in
 the place of the first which had been folded up. All its pillars were new, and
 its ornaments were new and larger than those of the first, the old one which He
-had taken away; and all the sheep were within it.
+had taken away; and all the sheep were within it. [Haggai 2:9; Revelation 21:2]
 
 {30} "And I saw all the sheep which had been left, and all the beasts on the
 earth, and all the birds of heaven, falling down and paying homage to those
@@ -498,7 +498,7 @@ of the field and all the birds of the air feared him and made petition to him
 all the time. {38} And I watched until all their generations were transformed,
 and they all became white bulls; and the first among them became a lamb, and
 that lamb became a great animal and had great black horns on its head; and the
-Lord of the sheep rejoiced over it and over all the oxen. {39} And I slept in
+Lord of the sheep rejoiced over it and over all the oxen. [Revelation 5:6] {39} And I slept in
 their midst; and I awoke and saw everything.
 
 {40} "This is the vision which I saw while I slept; and I awoke and blessed the
