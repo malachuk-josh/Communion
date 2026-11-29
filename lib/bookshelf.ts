@@ -109,6 +109,17 @@ export const SHELF: ShelfBook[] = [
     },
   },
   {
+    slug: "book-of-jasher",
+    title: "The Book of Jasher",
+    subtitle: "Sefer haYashar, in modern English",
+    author: "After the English translation of 1840",
+    lang: "en",
+    blurb: {
+      en: "The Bible twice names a book of Jasher, now lost; this is the Hebrew book that bears its name, a medieval retelling of the story from Adam to the judges filled out with the legends of Jewish tradition: Abraham in Nimrod’s furnace, Joseph in Egypt, Moses king of Cush, the sun standing still at Gibeon. Scripture for no church. The English translation of 1840 in modern English, verse for verse, with nothing added and nothing taken away, and the Bible’s own telling a tap away.",
+      es: "La Biblia nombra dos veces un libro de Jaser, hoy perdido; este es el libro hebreo que lleva su nombre, un relato medieval de la historia desde Adán hasta los jueces, completado con las leyendas de la tradición judía: Abraham en el horno de Nimrod, José en Egipto, Moisés rey de Cus, el sol detenido en Gabaón. Ninguna iglesia lo cuenta como Escritura. La traducción inglesa de 1840 en inglés moderno, versículo por versículo, sin añadir ni quitar nada, y el relato de la propia Biblia a un toque.",
+    },
+  },
+  {
     slug: "sion",
     title: "Sion",
     author: "Jack Malachuk",

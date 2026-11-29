@@ -25,8 +25,9 @@
 - A timeline of the whole Bible, from Creation to Patmos: a ribbon of the eras pinned at the top, tapped or dragged to travel through time; 74 moments down a line, each opening to what happened, its verse, its era's map at that very step, its journey, and The Word; and the chapter you are reading, placed among them
 
 ### 📚 Bookshelf
-- Books to read beside Scripture, each with its contents, its pictures and a download for offline reading: Bunyan's Pilgrim's Progress (both parts) and Holy War retold in modern English, Milton's Paradise Lost in modern verse, Dante in Longfellow's translation, Sion, a novel, and the Book of Enoch
+- Books to read beside Scripture, each with its contents, its pictures and a download for offline reading: Bunyan's Pilgrim's Progress (both parts) and Holy War retold in modern English, Milton's Paradise Lost in modern verse, Dante in Longfellow's translation, Sion, a novel, and the Books of Enoch and Jasher
 - The Book of Enoch (1 Enoch) in modern English, verse for verse after R. H. Charles's translation of 1917, under its five books, with Charles's chapter and verse numbers; written in `scripts/enoch/` and built by `node scripts/build-retold.mjs enoch`, which checks every chapter's verses against Charles's and every Bible reference against the King James text
+- The Book of Jasher (Sefer haYashar, the medieval Hebrew retelling from Adam to the judges) in modern English, verse for verse after the English translation of 1840, with 759 Bible cross references, mostly to where the Bible tells the same event; written in `scripts/jasher/` and built by `node scripts/build-retold.mjs jasher`
 
 ### ✨ AI (Claude, by Anthropic), turned on per reader
 - Ask about a verse, from Compare
