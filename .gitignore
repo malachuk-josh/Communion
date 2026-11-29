@@ -11,3 +11,7 @@ build/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# the Book of Enoch's pictures, as their owner made them: only what
+# scripts/build-enoch.mjs makes of them is committed
+scripts/enoch/pictures/

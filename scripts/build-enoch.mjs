@@ -26,11 +26,20 @@
 //
 //   ### The Deluge                       a heading inside a long chapter
 //
-// *Words in asterisks* are italic, and **in two** bold. Every chapter must number its verses from
+// *Words in asterisks* are italic, and **in two** bold.
+//
+// Its pictures, one engraving at the head of every chapter and a plate on
+// each of the five books' own pages, are made by the book's owner from the
+// prompts in scripts/enoch/pictures.md and put in scripts/enoch/pictures/,
+// named as that list names them (enoch-006.jpg, enoch-book-2.png). They are
+// not committed — they are the originals, at full size — only what the
+// build makes of them under public/books is. A picture not there yet is
+// simply not in the book; the list's "Shows:" line is each one's
+// description for screen readers. Every chapter must number its verses from
 // {1} without a gap, and end on the verse Charles's chapter ends on (LAST,
 // below); nothing of Charles's critical marks may be left in it.
 
-import { existsSync, readdirSync, readFileSync } from "fs";
+import { existsSync, readdirSync, readFileSync, rmSync } from "fs";
 import path from "path";
 import { writeBook } from "./book/write.mjs";
 
@@ -228,18 +237,57 @@ if (problems.length) {
 console.log("  every chapter checks");
 if (checkOnly) process.exit(0);
 
+// ---- the pictures ----------------------------------------------------------
+
+const PICTURES = path.join(DIR, "pictures");
+/** Each picture's description, by its name, from the list of them. */
+const shows = new Map();
+if (existsSync(path.join(DIR, "pictures.md"))) {
+  let name = null;
+  for (const line of readFileSync(path.join(DIR, "pictures.md"), "utf8").split("\n")) {
+    const head = line.match(/^### (enoch-[a-z0-9-]+) \|/);
+    if (head) name = head[1];
+    const said = line.match(/^Shows: (.+)$/);
+    if (said && name) shows.set(name, said[1].trim());
+  }
+}
+const made = existsSync(PICTURES) ? readdirSync(PICTURES) : [];
+/** The file a picture was saved as, whatever kind of image it is. */
+const pictureOf = (name) => {
+  const file = made.find((f) => f.replace(/\.(jpe?g|png|webp)$/i, "").toLowerCase() === name);
+  return file ? path.join(PICTURES, file) : null;
+};
+let books = 0;
+let placed = 0;
+for (const p of parts) {
+  const name =
+    p.n !== undefined
+      ? `enoch-${String(p.n).padStart(3, "0")}`
+      : p.group && p.group === p.title
+        ? `enoch-book-${++books}`
+        : null;
+  if (!name || !pictureOf(name)) continue;
+  p.picture = name;
+  if (shows.has(name)) p.pictureAlt = shows.get(name);
+  placed++;
+}
+console.log(`  ${placed} of ${chapters.length + books} pictures in place`);
+
 const cover = path.join(DIR, "cover.jpg");
 if (!existsSync(cover)) {
   console.error(`no cover: ${cover}`);
   process.exit(1);
 }
+// written afresh every time, so that a picture taken out leaves nothing behind
+const OUT = path.join(process.cwd(), "public", "books", SLUG);
+rmSync(OUT, { recursive: true, force: true });
 await writeBook({
   slug: SLUG,
-  out: path.join(process.cwd(), "public", "books", SLUG),
+  out: OUT,
   parts: parts.map(({ n, ...p }) => p),
   title: "The Book of Enoch",
   author: "After R. H. Charles’s translation (1917)",
   coverFile: cover,
-  pictureFile: async () => null,
+  pictureFile: async (name) => pictureOf(name),
 });
 console.log(`written to public/books/${SLUG}`);
