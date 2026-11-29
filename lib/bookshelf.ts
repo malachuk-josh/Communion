@@ -131,6 +131,17 @@ export const SHELF: ShelfBook[] = [
     },
   },
   {
+    slug: "apocrypha",
+    title: "The Apocrypha",
+    subtitle: "Fourteen books, in modern English",
+    author: "After the King James Version (1611)",
+    lang: "en",
+    blurb: {
+      en: "The fourteen books printed between the Testaments in the King James Bible of 1611: the histories of Esdras and the Maccabees, the stories of Tobit and the angel Raphael, of Judith, Susanna, and Bel and the Dragon, the Wisdom of Solomon and the sayings of Ecclesiasticus, Baruch, the Prayer of Manasses and the Rest of Esther. Scripture for Catholic and Orthodox Christians, read by others “for example of life”. The King James text in modern English, verse for verse, with nothing added and nothing taken away, and the Bible’s own telling a tap away.",
+      es: "Los catorce libros impresos entre los dos Testamentos en la Biblia del rey Jacobo de 1611: las historias de Esdras y de los Macabeos, los relatos de Tobías y el ángel Rafael, de Judit, de Susana y de Bel y el Dragón, la Sabiduría de Salomón y las sentencias del Eclesiástico, Baruc, la Oración de Manasés y el resto de Ester. Escritura para católicos y ortodoxos, leída por otros «como ejemplo de vida». El texto del rey Jacobo en inglés moderno, versículo por versículo, sin añadir ni quitar nada, y el relato de la propia Biblia a un toque.",
+    },
+  },
+  {
     slug: "sion",
     title: "Sion",
     author: "Jack Malachuk",
