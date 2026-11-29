@@ -22,7 +22,7 @@
 
 {35} In the second year after the tower a man of the house of Asshur, whose name was Bela, went from the land of Nineveh to sojourn with his household wherever he could find a place. They came until they were opposite the cities of the plain, over against Sodom, and they lived there. {36} The man rose up and built a small city there, and he called its name Bela, after his own name; that is the land of Zoar to this day.
 
-{37} These are the families of the children of Shem according to their languages and cities, after they were scattered over the earth after the tower. {38} Every kingdom, city and family of the families of the children of Noah built themselves many cities after this. {39} They established governments in all their cities, so that they might be ruled by their own ordinances; so did all the families of the children of Noah forever.
+{37} These are the families of the children of Shem according to their languages and cities, after they were scattered over the earth after the tower. {38} Every kingdom, city and family of the families of the children of Noah built themselves many cities after this. {39} They established governments in all their cities, so that they might be ruled by their ordinances; so did all the families of the children of Noah forever.
 
 ## 11 | Abram breaks his father's idols and rebukes Nimrod
 
@@ -158,7 +158,7 @@
 
 {27} The king answered and said to Rikayon, "Your name will no longer be called Rikayon, but Pharaoh will be your name, since you exacted a tax from the dead." And he called his name Pharaoh. {28} The king and his subjects loved Rikayon for his wisdom, and they consulted with all the inhabitants of Egypt to make him prefect under the king. {29} All the inhabitants of Egypt and its wise men did so, and it was made a law in Egypt. {30} They made Rikayon Pharaoh prefect under Oswiris king of Egypt, and Rikayon Pharaoh governed over Egypt, administering justice to the whole city day by day; but Oswiris the king would judge the people of the land one day in the year, when he went out to make his appearance.
 
-{31} Rikayon Pharaoh cunningly seized the government of Egypt, and he exacted a tax from all the inhabitants of Egypt. {32} All the inhabitants of Egypt greatly loved Rikayon Pharaoh, and they made a decree to call every king who should reign over them and their seed in Egypt Pharaoh. {33} Therefore all the kings who reigned in Egypt from that time forward were called Pharaoh, to this day.
+{31} Rikayon Pharaoh cunningly seized the government of Egypt, and he exacted a tax from all the inhabitants of Egypt. {32} All the inhabitants of Egypt greatly loved Rikayon Pharaoh, and they made a decree to call Pharaoh every king who should reign over them and their seed in Egypt. {33} Therefore all the kings who reigned in Egypt from that time forward were called Pharaoh, to this day.
 
 ## 15 | Sarai is taken to Pharaoh, and Lot leaves Abram
 
@@ -192,7 +192,7 @@
 
 ## 16 | Abram rescues Lot, and Hagar bears Ishmael
 
-{1} At that time Chedorlaomer king of Elam sent to all the neighboring kings, to Nimrod king of Shinar, who was then under his power, and to Tidal king of Goyim, and to Arioch king of Ellasar, with whom he had made a covenant, saying, "Come up to me and help me, so that we may strike all the towns of Sodom and their inhabitants, for they have rebelled against me these thirteen years." {2} These four kings went up with all their camps, about eight hundred thousand men, and they went on as they were and struck down every man they found on their road.
+{1} At that time Chedorlaomer king of Elam sent to all the neighboring kings, to Nimrod king of Shinar, who was then under his power, and to Tidal king of Goyim, and to Arioch king of Ellasar, with whom he had made a covenant, saying, "Come up to me and help me, so that we may strike all the towns of Sodom and its inhabitants, for they have rebelled against me these thirteen years." {2} These four kings went up with all their camps, about eight hundred thousand men, and they went on as they were and struck down every man they found on their road.
 
 {3} The five kings of Sodom and Gomorrah, Shinab king of Admah, Shemeber king of Zeboiim, Bera king of Sodom, Birsha king of Gomorrah, and Bela king of Zoar, went out to meet them, and they all joined together in the valley of Siddim. {4} These nine kings made war in the valley of Siddim, and the kings of Sodom and Gomorrah were struck down before the kings of Elam. {5} The valley of Siddim was full of lime pits. The kings of Elam pursued the kings of Sodom, and the kings of Sodom with their camps fled and fell into the lime pits, and all who remained went to the mountain for safety. The five kings of Elam came after them and pursued them to the gates of Sodom, and they took all that there was in Sodom. {6} They plundered all the cities of Sodom and Gomorrah, and they also took Lot, Abram's brother's son, and his property; they seized all the goods of the cities of Sodom and went away. Unic, Abram's servant, who was in the battle, saw this, and he told Abram all that the kings had done to the cities of Sodom, and that Lot had been taken captive by them.
 
