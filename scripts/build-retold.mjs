@@ -176,6 +176,8 @@ function readFile(file, group = null) {
   const problems = [];
   let part = null;
   let block = [];
+  // whether this file names its book itself, with a "# " heading
+  let ownBook = false;
 
   const flush = () => {
     if (!block.length || !part) {
@@ -217,6 +219,7 @@ function readFile(file, group = null) {
     } else if (book) {
       flush();
       group = book[1].trim();
+      ownBook = true;
       // the note stands alone; a book within the book is a group, and its own page
       const note = name.startsWith("00");
       part = note
@@ -230,7 +233,7 @@ function readFile(file, group = null) {
       const n = Number(chapter[1]);
       // a file carrying on a book begun in another names the book's code
       // ("13-ecclesiasticus-15-26.md"), for when it is checked by itself
-      if (BOOKS_IN && !bookOf(group)) {
+      if (BOOKS_IN && !ownBook) {
         const named = BOOKS_IN.filter((b) => name.includes(`-${b.code}-`)).sort((a, b) => b.code.length - a.code.length)[0];
         if (named) group = named.title;
       }

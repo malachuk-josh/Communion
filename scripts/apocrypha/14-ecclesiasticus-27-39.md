@@ -745,11 +745,11 @@
 >
 > {9} My son, in your sickness do not be negligent,
 > but pray to the Lord, and He will make you well.
-> {10} Leave off sin, and order your hands aright,
+> {10} Turn from sin, and direct your hands rightly,
 > and cleanse your heart from all wickedness.
 > {11} Offer a sweet fragrance and a memorial of fine flour,
 > and make a rich offering, as though you were not.
-> {12} Then give place to the physician, for the Lord created him;
+> {12} Then make room for the physician, for the Lord created him;
 > do not let him leave you, for you need him.
 > {13} There is a time when success lies in their hands.
 > {14} For they too will pray to the Lord
@@ -761,7 +761,7 @@
 > and begin to lament as if you yourself had suffered great harm;
 > then cover his body according to custom,
 > and do not neglect his burial.
-> {17} Weep bitterly, and make great moan,
+> {17} Weep bitterly, and wail aloud,
 > and keep the lament as he deserves, for a day or two,
 > so that you are not spoken ill of;
 > and then take comfort for your grief.
@@ -834,7 +834,7 @@
 > and give thanks to the Lord in his prayer.
 > {7} He will direct his counsel and knowledge,
 > and meditate on His secrets.
-> {8} He will show forth what he has learned,
+> {8} He will make known what he has learned,
 > and will glory in the law of the covenant of the Lord.
 > {9} Many will praise his understanding,
 > and as long as the world endures it will not be blotted out;
@@ -854,7 +854,7 @@
 > send out a scent, and sing a song of praise;
 > bless the Lord in all His works.
 > {15} Magnify His name,
-> and show forth His praise with the songs of your lips and with harps,
+> and declare His praise with the songs of your lips and with harps,
 > and in praising Him you will say this:
 >
 > {16} "All the works of the Lord are exceedingly good,

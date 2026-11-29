@@ -56,7 +56,7 @@
 > {23} A friend and a companion never meet at the wrong time,
 > but above both is a wife with her husband.
 > {24} Brothers and help are for a time of trouble,
-> but almsgiving will rescue more surely than both.
+> but almsgiving will deliver more than both.
 > {25} Gold and silver make the foot stand firm,
 > but counsel is valued above them both.
 > {26} Riches and strength lift up the heart,
@@ -98,7 +98,7 @@
 > {6} The inheritance of sinners' children will perish,
 > and their descendants will bear a lasting reproach.
 > {7} Children will complain of an ungodly father,
-> because they are reproached for his sake.
+> because they will be reproached for his sake.
 > {8} Woe to you, ungodly men,
 > who have forsaken the law of the Most High God!
 > If you increase, it will be to your destruction;
@@ -110,7 +110,7 @@
 > {11} Men mourn over their bodies,
 > but the evil name of sinners will be blotted out.
 > {12} Take care of your name,
-> for it will stay with you longer than a thousand great treasures of gold.
+> for it will stay with you, more than a thousand great treasures of gold.
 > {13} A good life has only a few days,
 > but a good name endures forever.
 >
@@ -135,7 +135,7 @@
 > {20} of silence before those who greet you,
 > and of looking at a prostitute;
 > {21} of turning your face away from your kinsman,
-> of taking away someone's portion or gift,
+> of taking away a portion or a gift,
 > or of gazing at another man's wife;
 > {22} of being too familiar with his maidservant
 > (do not go near her bed);
@@ -153,7 +153,7 @@
 > {2} of the law of the Most High and His covenant,
 > and of passing judgment to acquit the ungodly;
 > {3} of keeping accounts with your partners and fellow travelers,
-> or of giving friends their share of an inheritance;
+> or of giving friends their inheritance;
 > {4} of accurate scales and weights,
 > or of getting much or little;
 > {5} of dealing evenly in the selling of merchants,
@@ -205,7 +205,7 @@
 > and reveals the traces of hidden things.
 > {20} No thought escapes Him,
 > and not a word is hidden from Him.
-> {21} He has set in order the splendid works of His wisdom,
+> {21} He has adorned the splendid works of His wisdom,
 > and He is from everlasting to everlasting.
 > Nothing can be added to Him, nor can He be diminished,
 > and He has no need of any counselor.
@@ -258,9 +258,9 @@
 > and the clouds fly out like birds.
 > {15} By His great power He makes the clouds firm,
 > and the hailstones are broken small.
-> {16} At His look the mountains are shaken,
+> {16} At His gaze the mountains are shaken,
 > and at His will the south wind blows.
-> {17} The noise of His thunder makes the earth tremble,
+> {17} The noise of the thunder makes the earth tremble,
 > and so do the northern storm and the whirlwind.
 > He scatters the snow like birds flying down,
 > and its falling is like grasshoppers alighting.
@@ -356,7 +356,7 @@
 > and was in covenant with Him;
 > he established the covenant in his flesh,
 > and when he was tested, he was found faithful.
-> {21} Therefore God assured him by an oath
+> {21} Therefore He assured him by an oath
 > that He would bless the nations in his descendants,
 > that He would multiply him like the dust of the earth
 > and exalt his descendants like the stars,
@@ -381,7 +381,7 @@
 > and He made him glorious in the sight of kings;
 > He gave him a commandment for his people,
 > and showed him part of His glory.
-> {4} He sanctified him for his faithfulness and meekness,
+> {4} He sanctified him in his faithfulness and meekness,
 > and chose him out of all men.
 > {5} He made him hear His voice,
 > and brought him into the dark cloud,
@@ -420,7 +420,7 @@
 > {13} Before him there had never been such things,
 > and no outsider ever put them on,
 > but only his children and his children's children for all time.
-> {14} Their sacrifices will be wholly burned up
+> {14} Their sacrifices will be wholly consumed
 > twice every day, continually.
 > {15} Moses consecrated him,
 > and anointed him with holy oil.
@@ -576,7 +576,7 @@
 > {10} He gave splendor to their feasts,
 > and set the appointed seasons in order until the end,
 > that they might praise His holy name,
-> and that the temple might ring with it from the morning.
+> and that the temple might resound from the morning.
 > {11} The Lord took away his sins,
 > and exalted his horn forever;
 > He gave him a covenant of kings
@@ -732,7 +732,7 @@
 > for they comforted Jacob,
 > and delivered them by sure hope.
 >
-> {11} How shall we magnify Zerubbabel?
+> {11} How can we magnify Zerubbabel?
 > He was like a signet ring on the right hand;
 > {12} so too was Jeshua the son of Jozadak.
 > In their time they built the house,
