@@ -22,7 +22,7 @@ my parable about them:
 > {4} and the eternal God will tread on the earth,
 > on Mount Sinai,
 > and appear from His camp,
-> and appear in the strength of His might from the highest heaven.
+> and appear in the strength of His might from the highest heaven. [Micah 1:3; Deuteronomy 33:2]
 >
 > {5} Everyone will be struck with fear,
 > and the Watchers will tremble,
@@ -30,7 +30,7 @@ my parable about them:
 >
 > {6} The high mountains will be shaken,
 > and the high hills will be made low,
-> and will melt like wax before the flame.
+> and will melt like wax before the flame. [Micah 1:4; Psalm 97:5]
 >
 > {7} The earth will be wholly torn apart,
 > and all that is on the earth will perish,
@@ -51,13 +51,13 @@ my parable about them:
 > and to destroy all the ungodly,
 > and to convict all flesh
 > of all the works of their ungodliness that they have committed in their ungodliness,
-> and of all the hard things that ungodly sinners have spoken against Him.
+> and of all the hard things that ungodly sinners have spoken against Him. [Jude 14–15]
 
 ## 2 | The heavens and the earth keep their order
 
 {1} Observe everything that takes place in the heaven, how they do not change
 their orbits, and the luminaries in the heaven, how they all rise and set in
-order, each in its season, and do not transgress against their appointed order.
+order, each in its season, and do not transgress against their appointed order. [Psalm 104:19]
 {2} Look at the earth, and pay attention to the things that take place on it
 from first to last, how steadfast they are, how none of the things on earth
 change, but all the works of God appear to you. {3} Look at the summer and the
@@ -86,7 +86,7 @@ who lives forever has made them so. {2} All His works go on in this way from
 year to year forever, and all the tasks that they accomplish for Him, and their
 tasks do not change, but as God has ordained, so it is done. {3} And see how the
 sea and the rivers in the same way accomplish their tasks, and do not change
-them from His commandments.
+them from His commandments. [Jeremiah 5:22–23]
 
 > {4} But you, you have not been steadfast, nor done the commandments of the Lord,
 > but you have turned away and spoken proud and hard words
@@ -106,11 +106,11 @@ them from His commandments.
 > and every mercy and peace and forbearance;
 > there will be salvation for them, a good light.
 > But for all of you sinners there will be no salvation,
-> but on you all a curse will rest.
+> but on you all a curse will rest. [Isaiah 65:15]
 >
 > {7} But for the chosen there will be light and joy and peace,
 > and they will inherit the earth.
-> And for you, the godless, there will be a curse.
+> And for you, the godless, there will be a curse. [Psalm 37:11]
 >
 > {8} And then wisdom will be given to the chosen,
 > and they will all live and never sin again,
@@ -132,7 +132,7 @@ them from His commandments.
 days beautiful and lovely daughters were born to them. {2} And the angels, the
 children of heaven, saw them and lusted after them, and said to one another,
 "Come, let us choose wives for ourselves from among the children of men and
-beget children for ourselves." {3} And Semjaza, who was their leader, said to
+beget children for ourselves." [Genesis 6:1–2] {3} And Semjaza, who was their leader, said to
 them, "I fear that you will not really agree to do this deed, and I alone will
 have to pay the penalty of a great sin." {4} They all answered him and said,
 "Let us all swear an oath, and all bind ourselves by mutual curses not to
@@ -154,7 +154,7 @@ chose one for himself, and they began to go in to them and to defile
 themselves with them. They taught them charms and enchantments, and the
 cutting of roots, and made them acquainted with plants. {2} And the women
 became pregnant, and they bore great giants, whose height was three thousand
-cubits. {3} The giants consumed everything people had acquired. And when people
+cubits. [Genesis 6:4] {3} The giants consumed everything people had acquired. And when people
 could no longer sustain them, {4} the giants turned against them and devoured
 humankind. {5} They began to sin against birds and beasts and reptiles and
 fish, and to devour one another's flesh, and to drink the blood. {6} Then the
@@ -167,7 +167,7 @@ breastplates, and made known to them the metals of the earth and the art of
 working them, and bracelets and ornaments, and the use of antimony, and the
 beautifying of the eyelids, and all kinds of costly stones, and all coloring
 dyes. {2} And much godlessness arose, and they committed fornication, and they
-were led astray and became corrupt in all their ways. {3} Semjaza taught
+were led astray and became corrupt in all their ways. [Genesis 6:11–12] {3} Semjaza taught
 enchantments and root-cuttings; Armaros, the undoing of enchantments;
 Baraqijal, astrology; Kokabel, the constellations; Ezeqeel, the knowledge of
 the clouds; Araqiel, the signs of the earth; Shamsiel, the signs of the sun;
@@ -186,9 +186,9 @@ cause before the Most High.'"
 {4} And they said to the Lord of the ages, "Lord of lords, God of gods, King of
 kings, and God of the ages, the throne of Your glory stands through all the
 generations of the ages, and Your name is holy and glorious and blessed through
-all the ages! {5} You have made all things, and power over all things is Yours.
+all the ages! [Deuteronomy 10:17] {5} You have made all things, and power over all things is Yours.
 All things are naked and open in Your sight, and You see all things, and
-nothing can hide itself from You. {6} You see what Azazel has done, who has
+nothing can hide itself from You. [Hebrews 4:13] {6} You see what Azazel has done, who has
 taught all unrighteousness on earth and revealed the eternal secrets which
 were kept in heaven, which people were striving to learn; {7} and Semjaza, to
 whom You have given authority to rule over his associates. {8} They have gone
@@ -197,7 +197,7 @@ defiled themselves, and revealed to them all kinds of sins. {9} And the women
 have borne giants, and the whole earth has thereby been filled with blood and
 unrighteousness. {10} And now, see, the souls of those who have died are crying
 out and pleading up to the gates of heaven, and their laments have gone up, and
-cannot cease because of the lawless deeds that are done on the earth. {11} You
+cannot cease because of the lawless deeds that are done on the earth. [Revelation 6:9–10] {11} You
 know all things before they come to pass, and You see these things and You
 permit them, and You do not tell us what we are to do to them concerning these
 things."
@@ -208,15 +208,15 @@ things."
 to the son of Lamech, and said to him, {2} "Go to Noah and tell him in My name,
 'Hide yourself!' and reveal to him the end that is approaching: that the whole
 earth will be destroyed, and a flood is about to come on the whole earth and
-will destroy all that is on it. {3} And now instruct him so that he may escape,
+will destroy all that is on it. [Genesis 6:13, 17] {3} And now instruct him so that he may escape,
 and his offspring may be preserved for all the generations of the world."
 
 {4} And again the Lord said to Raphael, "Bind Azazel hand and foot, and cast
 him into the darkness. Make an opening in the desert which is in Dudael, and
-cast him into it. {5} Place on him rough and jagged rocks, and cover him with
+cast him into it. [Matthew 22:13] {5} Place on him rough and jagged rocks, and cover him with
 darkness, and let him stay there forever, and cover his face so that he may not
 see light. {6} And on the day of the great judgment he will be cast into the
-fire. {7} And heal the earth which the angels have corrupted, and proclaim the
+fire. [Jude 6] {7} And heal the earth which the angels have corrupted, and proclaim the
 healing of the earth, so that they may heal the plague, and so that all the
 children of men may not perish through all the secret things that the Watchers
 have disclosed and have taught their sons. {8} The whole earth has been
@@ -238,15 +238,15 @@ all their uncleanness. {12} And when their sons have killed one another, and
 they have seen the destruction of their beloved ones, bind them fast for
 seventy generations in the valleys of the earth, until the day of their
 judgment and of their end, until the judgment that is forever and ever is
-complete. {13} In those days they will be led away to the abyss of fire, and
-to the torment and the prison in which they will be confined forever. {14} And
+complete. [2 Peter 2:4] {13} In those days they will be led away to the abyss of fire, and
+to the torment and the prison in which they will be confined forever. [Matthew 25:41] {14} And
 whoever is condemned and destroyed will from then on be bound together with
 them to the end of all generations. {15} And destroy all the spirits of the
 reprobate and the children of the Watchers, because they have wronged
 humankind. {16} Destroy all wrong from the face of the earth, and let every evil
 work come to an end; and let the plant of righteousness and truth appear, and
 it will prove a blessing: the works of righteousness and truth will be planted
-in truth and joy forevermore.
+in truth and joy forevermore. [Isaiah 61:3]
 
 > {17} "And then all the righteous will escape,
 > and will live until they beget thousands of children,
@@ -271,13 +271,13 @@ generation and forever.
 
 {1} "And in those days I will open the storehouses of blessing which are in
 heaven, so as to send them down on the earth, over the work and labor of the
-children of men. {2} And truth and peace will be joined together throughout all
+children of men. [Deuteronomy 28:12] {2} And truth and peace will be joined together throughout all
 the days of the world and throughout all the generations of men."
 
 ## 12 | Enoch is sent to the Watchers
 
 {1} Before these things Enoch was hidden, and no one of the children of men
-knew where he was hidden, or where he lived, or what had become of him. {2} His
+knew where he was hidden, or where he lived, or what had become of him. [Genesis 5:24; Hebrews 11:5] {2} His
 activities had to do with the Watchers, and his days were with the holy ones.
 
 {3} I, Enoch, was blessing the Lord of majesty and the King of the ages, and
@@ -360,20 +360,20 @@ extent that I cannot describe to you its splendor and its extent. {17} Its floor
 was of fire, and above it were lightnings and the path of the stars, and its
 ceiling also was flaming fire. {18} And I looked and saw in it a lofty throne.
 Its appearance was like crystal, and its wheels like the shining sun, and there
-was the vision of cherubim. {19} And from underneath the throne came streams of
-flaming fire, so that I could not look at it. {20} And the Great Glory sat on
-it, and His robe shone more brightly than the sun and was whiter than any snow.
+was the vision of cherubim. [Ezekiel 10:1, 9] {19} And from underneath the throne came streams of
+flaming fire, so that I could not look at it. [Daniel 7:10] {20} And the Great Glory sat on
+it, and His robe shone more brightly than the sun and was whiter than any snow. [Daniel 7:9]
 {21} None of the angels could enter and look on His face because of the
-magnificence and glory, and no flesh could look on Him. {22} The flaming fire
+magnificence and glory, and no flesh could look on Him. [Exodus 33:20] {22} The flaming fire
 was all around Him, and a great fire stood before Him, and none of those around
 could come near Him. Ten thousand times ten thousand stood before Him, yet He
-needed no counselor. {23} And the most holy ones who were near to Him did not
+needed no counselor. [Revelation 5:11] {23} And the most holy ones who were near to Him did not
 leave by night nor depart from Him.
 
 {24} Until then I had been lying on my face, trembling; and the Lord called me
 with His own mouth and said to me, "Come here, Enoch, and hear My word." {25} And
 one of the holy ones came to me and woke me, and He made me rise up and approach
-the door; and I bowed my face down.
+the door; and I bowed my face down. [Daniel 8:17–18]
 
 ## 15 | The giants will become evil spirits
 
@@ -383,7 +383,7 @@ you righteous man and scribe of righteousness. Come near and hear My voice.
 them: 'You should intercede for men, and not men for you. {3} Why have you left
 the high, holy, and eternal heaven, and lain with women, and defiled yourselves
 with the daughters of men and taken wives for yourselves, and done like the
-children of earth, and begotten giants as your sons? {4} Though you were holy,
+children of earth, and begotten giants as your sons? [Jude 6] {4} Though you were holy,
 spiritual, living the eternal life, you have defiled yourselves with the blood
 of women, and have begotten children with the blood of flesh, and, like the
 children of men, have lusted after flesh and blood as those also do who die and
@@ -392,7 +392,7 @@ them pregnant and beget children by them, so that nothing might be lacking to
 them on earth. {6} But you were formerly spiritual, living the eternal life, and
 immortal for all generations of the world. {7} And so I have not appointed
 wives for you; for as for the spiritual ones of heaven, in heaven is their
-dwelling.
+dwelling. [Matthew 22:30]
 
 {8} "'And now the giants, who are produced from the spirits and flesh, will be
 called evil spirits on the earth, and on the earth will be their dwelling.
@@ -424,7 +424,7 @@ mysteries women and men work much evil on earth.' {4} Say to them therefore:
 ## 17 | Enoch is taken to the ends of the earth
 
 {1} And they took me and brought me to a place in which those who were there
-were like flaming fire, and, when they wished, they appeared as men. {2} They
+were like flaming fire, and, when they wished, they appeared as men. [Psalm 104:4] {2} They
 brought me to the place of darkness, and to a mountain whose highest point
 reached to heaven. {3} And I saw the places of the luminaries and the
 treasuries of the stars and of the thunder, and in the uttermost depths, where
@@ -441,11 +441,11 @@ of the deep.
 ## 18 | The winds, seven mountains, and a prison for stars
 
 {1} I saw the treasuries of all the winds. I saw how He had furnished the whole
-creation and the firm foundations of the earth with them. {2} And I saw the
+creation and the firm foundations of the earth with them. [Psalm 135:7] {2} And I saw the
 cornerstone of the earth. I saw the four winds which bear the earth and the
-firmament of heaven. {3} And I saw how the winds stretch out the vaults of
+firmament of heaven. [Job 38:6] {3} And I saw how the winds stretch out the vaults of
 heaven, and have their station between heaven and earth: these are the pillars
-of heaven. {4} I saw the winds of heaven which turn and bring the circumference
+of heaven. [Job 26:11] {4} I saw the winds of heaven which turn and bring the circumference
 of the sun and all the stars to their setting. {5} I saw the winds on the earth
 carrying the clouds. I saw the paths of the angels. I saw at the end of the
 earth the firmament of heaven above.
@@ -466,10 +466,10 @@ firmament of heaven above, and no firmly founded earth beneath it. There was no
 water on it, and no birds, but it was a waste and horrible place. {13} I saw
 there seven stars like great burning mountains, and when I asked about them,
 {14} the angel said to me, "This place is the end of heaven and earth: this has
-become a prison for the stars and the host of heaven. {15} And the stars which
+become a prison for the stars and the host of heaven. [Isaiah 24:21–22] {15} And the stars which
 roll over the fire are those which have transgressed the commandment of the
 Lord in the beginning of their rising, because they did not come out at their
-appointed times. {16} And He was angry with them, and bound them until the time
+appointed times. [Jude 13] {16} And He was angry with them, and bound them until the time
 when their guilt should be complete, even for ten thousand years."
 
 ## 19 | Where the fallen angels will stand
@@ -478,17 +478,17 @@ when their guilt should be complete, even for ten thousand years."
 themselves with women, and their spirits, taking on many different forms, are
 defiling humankind and will lead them astray into sacrificing to demons as
 gods. Here they will stand until the day of the great judgment, in which they
-will be judged until they are brought to an end. {2} And the women also of the
+will be judged until they are brought to an end. [Deuteronomy 32:17] {2} And the women also of the
 angels who went astray will become sirens." {3} And I, Enoch, alone saw the
 vision, the ends of all things; and no man will see as I have seen.
 
 ## 20 | The names of the holy angels who watch
 
-{1} These are the names of the holy angels who watch. {2} Uriel, one of the
+{1} These are the names of the holy angels who watch. [Daniel 4:13, 17] {2} Uriel, one of the
 holy angels, who is over the world and over Tartarus. {3} Raphael, one of the
 holy angels, who is over the spirits of men. {4} Raguel, one of the holy angels,
 who takes vengeance on the world of the luminaries. {5} Michael, one of the holy
-angels, namely, he who is set over the best part of humankind and over chaos.
+angels, namely, he who is set over the best part of humankind and over chaos. [Daniel 12:1]
 {6} Saraqael, one of the holy angels, who is set over the spirits who sin in the
 spirit. {7} Gabriel, one of the holy angels, who is over Paradise and the
 serpents and the cherubim. {8} Remiel, one of the holy angels, whom God set over
@@ -516,7 +516,7 @@ at!" {9} Then Uriel, one of the holy angels who was with me, answered me and
 said to me, "Enoch, why do you have such fear and terror?" And I answered,
 "Because of this fearful place, and because of the sight of the pain." {10} And
 he said to me, "This place is the prison of the angels, and here they will be
-imprisoned forever."
+imprisoned forever." [1 Peter 3:19–20]
 
 ## 22 | The hollow places of the dead
 
@@ -538,13 +538,13 @@ with me, and I said to him, "This spirit, whose is it, whose voice goes out and
 pleads?" {7} And he answered me, saying, "This is the spirit which went out from
 Abel, whom his brother Cain killed, and he pleads against him until his
 offspring is destroyed from the face of the earth, and his offspring is wiped
-out from among the offspring of men."
+out from among the offspring of men." [Genesis 4:8–10]
 
 {8} Then I asked about it, and about all the hollow places: "Why is one
 separated from the other?" {9} And he answered me, saying, "These three have
 been made so that the spirits of the dead might be separated. And such a
 division has been made for the spirits of the righteous, in which there is the
-bright spring of water. {10} And such a place has been made for sinners when
+bright spring of water. [Luke 16:22–26] {10} And such a place has been made for sinners when
 they die and are buried in the earth and judgment has not been carried out on
 them in their lifetime. {11} Here their spirits will be set apart in this great
 pain, until the great day of judgment and punishment and torment of the accursed
@@ -582,7 +582,7 @@ fragrant trees encircled the throne. {4} And among them was a tree such as I
 had never yet smelled, nor was any among them like it, nor were others like it.
 It had a fragrance beyond all fragrance, and its leaves and blossoms and wood
 never wither; and its fruit is beautiful, and its fruit resembles the dates of
-a palm. {5} Then I said, "How beautiful is this tree, and fragrant, and its
+a palm. [Ezekiel 47:12] {5} Then I said, "How beautiful is this tree, and fragrant, and its
 leaves are fair, and its blossoms very delightful in appearance!" {6} Then
 Michael, one of the holy and honored angels, who was with me and was their
 leader, answered.
@@ -597,9 +597,9 @@ the throne of God, is His throne, where the Holy Great One, the Lord of Glory,
 the Eternal King, will sit when He comes down to visit the earth with goodness.
 {4} And as for this fragrant tree, no mortal is permitted to touch it until the
 great judgment, when He will take vengeance on all and bring everything to its
-completion forever. It will then be given to the righteous and holy. {5} Its
+completion forever. It will then be given to the righteous and holy. [Genesis 3:22–24] {5} Its
 fruit will be food for the chosen. It will be transplanted to the holy place,
-to the temple of the Lord, the Eternal King.
+to the temple of the Lord, the Eternal King. [Revelation 22:2, 14]
 
 > {6} "Then they will rejoice with joy and be glad,
 > and into the holy place they will enter;
@@ -618,7 +618,7 @@ them.
 {1} And I went from there to the middle of the earth, and I saw a blessed place
 in which there were trees with branches living and blooming, of a tree that had
 been cut down. {2} And there I saw a holy mountain, and underneath the mountain,
-to the east, there was a stream, and it flowed toward the south. {3} And I saw
+to the east, there was a stream, and it flowed toward the south. [Ezekiel 47:1] {3} And I saw
 toward the east another mountain higher than this, and between them a deep and
 narrow ravine; in it also ran a stream underneath the mountain. {4} And to the
 west of it there was another mountain, lower than the former and of small
@@ -638,7 +638,7 @@ together who speak unseemly words against the Lord with their lips, and speak
 hard things of His glory. Here they will be gathered together, and here will be
 their place of judgment. {3} In the last days there will be upon them the
 spectacle of righteous judgment in the presence of the righteous forever; here
-the merciful will bless the Lord of Glory, the Eternal King. {4} In the days of
+the merciful will bless the Lord of Glory, the Eternal King. [Isaiah 66:24] {4} In the days of
 judgment over the former, they will bless Him for the mercy in accordance with
 which He has assigned them their lot." {5} Then I blessed the Lord of Glory, and
 proclaimed His glory, and praised Him gloriously.
@@ -656,7 +656,7 @@ on every side.
 {1} And from there I went to another place in the desert, and came near to the
 east of this mountain range. {2} And there I saw aromatic trees giving off the
 fragrance of frankincense and myrrh, and the trees also were like the almond
-tree.
+tree. [Song of Solomon 4:14]
 
 ## 30 | Mastic and cinnamon in the east
 
@@ -671,7 +671,7 @@ And beyond these I went on to the east.
 flowed out from them nectar, which is called sarara and galbanum. {2} And beyond
 these mountains I saw another mountain, to the east of the ends of the earth,
 on which were aloe trees, and all the trees were full of stacte, being like
-almond trees. {3} And when one burned it, it smelled sweeter than any fragrant
+almond trees. [Exodus 30:34] {3} And when one burned it, it smelled sweeter than any fragrant
 odor.
 
 ## 32 | The Garden of Righteousness and the tree of wisdom
@@ -683,7 +683,7 @@ mountains, far toward the east of the earth, and passed above the Erythraean
 Sea and went far from it, and passed over the angel Zotiel. {3} And I came to
 the Garden of Righteousness, and saw beyond those trees many large trees
 growing there, of good fragrance, large, very beautiful and glorious, and the
-tree of wisdom, of which they eat and know great wisdom. {4} That tree is like
+tree of wisdom, of which they eat and know great wisdom. [Genesis 2:8–9] {4} That tree is like
 the fir in height, and its leaves are like those of the carob tree, and its
 fruit is like the clusters of the vine, very beautiful; and the fragrance of the
 tree reaches far. {5} Then I said, "How beautiful is the tree, and how
@@ -691,7 +691,7 @@ attractive is its look!" {6} Then Raphael the holy angel, who was with me,
 answered me and said, "This is the tree of wisdom, of which your father, old in
 years, and your aged mother, who were before you, have eaten, and they learned
 wisdom and their eyes were opened, and they knew that they were naked, and they
-were driven out of the garden."
+were driven out of the garden." [Genesis 3:6–7, 23–24]
 
 ## 33 | Enoch counts the portals of the stars
 
@@ -703,7 +703,7 @@ portals of heaven open. {3} And I saw how the stars of heaven come out, and I
 counted the portals out of which they come, and wrote down all their outlets,
 of each individual star by itself, according to their number and their names,
 their courses and their positions, and their times and their months, as Uriel
-the holy angel who was with me showed me. {4} He showed all things to me and
+the holy angel who was with me showed me. [Psalm 147:4] {4} He showed all things to me and
 wrote them down for me; he also wrote their names for me, and their laws and
 their companies.
 
@@ -715,7 +715,7 @@ saw three portals of heaven open in the heaven; through each of them north
 winds come out. When they blow, there is cold, hail, frost, snow, dew, and rain.
 {3} And out of one portal they blow for good; but when they blow through the
 other two portals, it is with violence and affliction on the earth, and they
-blow with violence.
+blow with violence. [Job 37:9–10, 13]
 
 ## 35 | The three portals of the west
 
