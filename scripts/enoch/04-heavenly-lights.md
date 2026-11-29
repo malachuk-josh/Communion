@@ -16,7 +16,7 @@ their names and places of origin, and according to their months. Uriel, the
 holy angel who was with me, who is their guide, showed them to me. He showed me
 all their laws exactly as they are, and how it is with all the years of the
 world and to eternity, until the new creation is accomplished which endures to
-eternity.
+eternity. [Isaiah 65:17]
 
 {2} This is the first law of the lights: the light called the Sun has its
 rising in the eastern portals of heaven and its setting in the western portals
@@ -31,7 +31,7 @@ like the circumference of heaven, and he is wholly filled with fire that gives
 light and heat. {5} The wind drives the chariot on which he ascends. The sun
 goes down from heaven and returns through the north to reach the east, and he
 is guided so that he comes to the proper portal and shines on the face of
-heaven.
+heaven. [Psalm 19:4–6; Ecclesiastes 1:5]
 
 {6} In this way he rises in the first month in the great portal, which is the
 fourth of those six portals in the east. {7} In that fourth portal, from which
@@ -114,7 +114,7 @@ moon, but in size they are both equal.
 ## 73 | The law of the moon and her light
 
 {1} After this law I saw another law, dealing with the smaller light, which is
-named the Moon. {2} Her circumference is like the circumference of heaven, and
+named the Moon. [Psalm 104:19] {2} Her circumference is like the circumference of heaven, and
 her chariot in which she rides is driven by the wind, and light is given to her
 in definite measure. {3} Her rising and setting change every month. Her days
 are like the days of the sun, and when her light is uniform, that is, full, it
@@ -167,7 +167,7 @@ to six days: in 5 years, 6 days every year come to 30 days, and the moon falls
 behind the sun and stars by 30 days. {12} The sun and the stars bring in all
 the years exactly, so that they do not advance or delay their position by a
 single day to eternity, but complete the years with perfect justice in 364
-days. {13} In 3 years there are 1092 days, and in 5 years 1820 days, so that in
+days. [Jeremiah 31:35–36] {13} In 3 years there are 1092 days, and in 5 years 1820 days, so that in
 8 years there are 2912 days.
 
 {14} For the moon alone the days amount in 3 years to 1062 days, and in 5 years
@@ -195,7 +195,7 @@ days: Uriel, whom the Lord of Glory has set forever over all the lights of
 heaven, in heaven and in the world, so that they should rule on the face of
 heaven and be seen on the earth, and be leaders for the day and the night,
 that is, the sun, moon and stars, and all the ministering creatures that make
-their revolution in all the chariots of heaven. {4} In the same way Uriel
+their revolution in all the chariots of heaven. [Genesis 1:14–18] {4} In the same way Uriel
 showed me twelve doors, open in the circumference of the sun's chariot in
 heaven, through which the rays of the sun break out; and from them warmth is
 spread over the earth when they are opened at their appointed seasons. {5} So
@@ -207,7 +207,7 @@ go the sun, moon and stars, and all the works of heaven, in the east and in the
 west. {7} There are many windows open to the left and right of them, and one
 window at its appointed season produces warmth, corresponding, as these do, to
 those doors from which the stars come out as He has commanded them, and in
-which they set, corresponding to their number. {8} I saw chariots in heaven,
+which they set, corresponding to their number. [Isaiah 40:26] {8} I saw chariots in heaven,
 running in the world, above those portals in which the stars that never set
 revolve. {9} One is larger than all the rest, and it is that one which makes
 its course through the entire world.
@@ -215,7 +215,7 @@ its course through the entire world.
 ## 76 | The twelve portals of the winds
 
 {1} At the ends of the earth I saw twelve portals open to all the quarters of
-heaven, from which the winds go out and blow over the earth. {2} Three of them
+heaven, from which the winds go out and blow over the earth. [Psalm 135:7] {2} Three of them
 are open on the face of the heavens, that is, the east, and three in the west,
 and three on the right of heaven, that is, the south, and three on the left,
 that is, the north. {3} The first three are those of the east, and three are of
@@ -233,7 +233,7 @@ prosperity and dew. And through the third portal, which lies toward the north,
 come cold and drought.
 
 {7} After these the south winds come out through three portals. Through the
-first portal of them, inclining to the east, comes a hot wind. {8} Through the
+first portal of them, inclining to the east, comes a hot wind. [Luke 12:55] {8} Through the
 middle portal next to it come fragrant smells, and dew and rain, and prosperity
 and health. {9} Through the third portal, lying to the west, come dew and rain,
 locusts and desolation.
@@ -280,7 +280,7 @@ and on the mainland: two on the mainland and five in the Great Sea.
 {2} The moon has four names: the first name is Asonja, the second Ebla, the
 third Benase, and the fourth Erae. {3} These are the two great lights. Their
 circumference is like the circumference of heaven, and the size of the
-circumference of both is alike. {4} In the circumference of the sun there are
+circumference of both is alike. [Genesis 1:16] {4} In the circumference of the sun there are
 seven portions of light which are added to it more than to the moon, and in
 definite measures it is transferred until the seventh portion of the sun is
 exhausted. {5} They set and enter the portals of the west, and make their
@@ -327,7 +327,7 @@ the heaven, and there is nothing else in her except her light.
 {1} Now, my son, I have shown you everything, and the law of all the stars of
 heaven is completed. {2} He showed me all the laws of these for every day, and
 for every season of bearing rule, and for every year, and for its going out,
-and for the order prescribed to it every month and every week; {3} and the
+and for the order prescribed to it every month and every week; [Job 38:33] {3} and the
 waning of the moon, which takes place in the sixth portal, for in this sixth
 portal her light is accomplished, and after that there is the beginning of the
 waning; {4} and the waning which takes place in the first portal in its season,
@@ -349,7 +349,7 @@ those who turn them, their tasks and times and departures.
 > and all things on the earth will change
 > and will not appear in their time;
 > the rain will be kept back,
-> and heaven will withhold it.
+> and heaven will withhold it. [Deuteronomy 11:17]
 >
 > {3} In those times the fruits of the earth will be late
 > and will not grow in their time,
@@ -364,12 +364,12 @@ those who turn them, their tasks and times and departures.
 >
 > {6} Many chiefs of the stars will transgress the order prescribed,
 > and these will change their orbits and tasks,
-> and not appear at the seasons prescribed to them.
+> and not appear at the seasons prescribed to them. [Jude 13]
 >
 > {7} The whole order of the stars will be hidden from the sinners,
 > and the thoughts of those on the earth will err concerning them,
 > and they will be altered from all their ways;
-> yes, they will err and take them to be gods.
+> yes, they will err and take them to be gods. [Deuteronomy 4:19]
 >
 > {8} Evil will be multiplied upon them,
 > and punishment will come upon them
@@ -386,7 +386,7 @@ those who turn them, their tasks and times and departures.
 {2} I looked at the heavenly tablets, and read everything that was written on
 them, and understood everything. I read the book of all the deeds of mankind,
 and of all the children of flesh who will be on the earth to the remotest
-generations.
+generations. [Revelation 20:12]
 
 > {3} At once I blessed the great Lord, the King of Glory forever,
 > because He has made all the works of the world,
@@ -397,15 +397,15 @@ generations.
 
 > "Blessed is the man who dies in righteousness and goodness,
 > about whom no book of unrighteousness is written,
-> and against whom no day of judgment will be found."
+> and against whom no day of judgment will be found." [Revelation 14:13]
 
 {5} Then those seven holy ones brought me and set me on the earth before the
 door of my house, and said to me, "Declare everything to your son Methuselah,
 and show all your children that no flesh is righteous in the sight of the
-Lord, for He is their Creator. {6} One year we will leave you with your son,
+Lord, for He is their Creator. [Psalm 143:2] {6} One year we will leave you with your son,
 until you give your last commands, so that you may teach your children and
 record it for them, and testify to all your children; and in the second year
-they will take you from their midst.
+they will take you from their midst. [Genesis 5:24]
 
 > {7} Let your heart be strong,
 > for the good will announce righteousness to the good;
