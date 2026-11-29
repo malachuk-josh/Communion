@@ -20,10 +20,12 @@ export function curl(s) {
   return s
     // speech broken off — "he is—" — closes after its dash
     .replace(/([—–])"(?=\s|$|<)/g, "$1”")
-    .replace(/(^|[\s([{—–-]|<[ib]>)"/g, "$1“")
+    // a verse number (The Book of Enoch's) stands where a space would: a
+    // quotation that begins its verse opens
+    .replace(/(^|[\s([{—–-]|<[ib]>|<\/sup>)"/g, "$1“")
     .replace(/"/g, "”")
-    .replace(/(^|[\s([{—–-]|<[ib]>)'(?=(tis|twas|em|cause)\b)/gi, "$1’")
-    .replace(/(^|[\s([{—–-]|<[ib]>)'/g, "$1‘")
+    .replace(/(^|[\s([{—–-]|<[ib]>|<\/sup>)'(?=(tis|twas|em|cause)\b)/gi, "$1’")
+    .replace(/(^|[\s([{—–-]|<[ib]>|<\/sup>)'/g, "$1‘")
     .replace(/'/g, "’");
 }
 
