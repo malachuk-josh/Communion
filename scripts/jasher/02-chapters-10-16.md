@@ -2,9 +2,9 @@
 
 {1} Peleg the son of Eber died in those days, in the forty-eighth year of
 the life of Abram the son of Terah; all the days of Peleg were two hundred
-and thirty-nine years. {2} When the Lord had scattered the sons of men
+and thirty-nine years. [Genesis 11:18–19] {2} When the Lord had scattered the sons of men
 because of their sin at the tower, they spread out into many divisions,
-and all the sons of men were dispersed to the four corners of the earth. {3}
+and all the sons of men were dispersed to the four corners of the earth. [Genesis 11:8] {3}
 All the families came to be, each according to its language, its land or its
 city. {4} The sons of men built many cities according to their families, in
 all the places where they went and throughout the earth where the Lord had
@@ -17,7 +17,7 @@ in the places where they were scattered, and they called all their cities
 after their names; and the sons of Japheth were divided over the face of the
 earth into many divisions and languages. {7} These are the sons of Japheth
 according to their families: Gomer, Magog, Madai, Javan, Tubal, Meshech and
-Tiras. These are the children of Japheth according to their generations.
+Tiras. These are the children of Japheth according to their generations. [Genesis 10:2–5]
 
 {8} The children of Gomer, according to their cities, were the Francum,
 who live in the land of Franza, by the river Franza, by the river Senah. {9}
@@ -54,7 +54,7 @@ and these are the names of all their cities according to their families,
 which they built in those days after the tower.
 
 {19} The children of Ham were Cush, Mizraim, Phut and Canaan, according to
-their generations and cities. {20} All these went and built themselves cities
+their generations and cities. [Genesis 10:6, 13–20] {20} All these went and built themselves cities
 wherever they found places fit for them, and they called their cities after
 the names of their fathers Cush, Mizraim, Phut and Canaan. {21} The children
 of Mizraim are the Ludim, Anamim, Lehabim, Naphtuhim, Pathrusim, Casluhim
@@ -85,14 +85,14 @@ when they were scattered to their countries after the tower.
 children of Eber, also went and built themselves cities in the places where
 they were scattered, and they called their cities after their names. {31} The
 sons of Shem were Elam, Asshur, Arphaxad, Lud and Aram; they built themselves
-cities and called the names of all their cities after their names. {32}
+cities and called the names of all their cities after their names. [Genesis 10:22–23] {32}
 At that time Asshur the son of Shem went out with his children and his
 household, a very large company of them, to a distant land that they found;
 and in the land where they went they came upon a very wide valley. There they
 built themselves four cities, and they called them after their own names and
 after the things that befell them. {33} These are the names of the cities
 that the children of Asshur built: Nineveh, Resen, Calah and Rehoboth; and the
-children of Asshur live there to this day. {34} The children of Aram also went
+children of Asshur live there to this day. [Genesis 10:11–12] {34} The children of Aram also went
 and built themselves a city, and they called the name of the city Uz, after
 their eldest brother, and they live in it; that is the land of Uz to this day.
 
@@ -101,7 +101,7 @@ name was Bela, went from the land of Nineveh to sojourn with his household
 wherever he could find a place. They came until they were opposite the cities
 of the plain, over against Sodom, and they lived there. {36} The man rose
 up and built a small city there, and he called its name Bela, after his own
-name; that is the land of Zoar to this day.
+name; that is the land of Zoar to this day. [Genesis 14:2]
 
 {37} These are the families of the children of Shem according to their
 languages and cities, after they were scattered over the earth after the
@@ -113,12 +113,12 @@ ordinances; so did all the families of the children of Noah forever.
 ## 11 | Abram breaks his father's idols and rebukes Nimrod
 
 {1} Nimrod the son of Cush was still in the land of Shinar; he reigned
-over it and lived there, and he built cities in the land of Shinar. {2}
+over it and lived there, and he built cities in the land of Shinar. [Genesis 10:8–10] {2}
 These are the names of the four cities that he built; he called their names
 after the things that happened to them in the building of the tower. {3}
 He called the first Babel, saying, "Because there the Lord confounded the
 language of the whole earth"; and the name of the second he called Erech,
-because from there God dispersed them. {4} The third he called Accad,
+because from there God dispersed them. [Genesis 11:9] {4} The third he called Accad,
 saying that there had been a great battle at that place; and the fourth
 he called Calneh, because his princes and mighty men were consumed there,
 and they had provoked the Lord, they had rebelled and transgressed against Him.
@@ -128,11 +128,11 @@ them the remainder of his people, his princes and his mighty men who were
 left in his kingdom. {6} Nimrod lived in Babel, and there he renewed his
 reign over the rest of his subjects, and he reigned securely. The subjects
 and princes of Nimrod called his name Amraphel, saying that at the tower his
-princes and men had fallen because of him. {7} Yet in spite of this Nimrod did
+princes and men had fallen because of him. [Genesis 14:1] {7} Yet in spite of this Nimrod did
 not return to the Lord. He went on in wickedness and in teaching wickedness
 to the sons of men; and Mardon his son was worse than his father, and kept
 adding to his father's abominations. {8} He caused the sons of men to sin;
-therefore it is said, "Out of the wicked comes wickedness."
+therefore it is said, "Out of the wicked comes wickedness." [1 Samuel 24:13]
 
 {9} At that time there was war among the families of the children of Ham, as
 they were living in the cities that they had built. {10} Chedorlaomer king
@@ -142,13 +142,13 @@ fought against them and subdued them, and they were under his control. {11}
 They served him twelve years, and they gave him a yearly tax.
 
 {12} At that time Nahor the son of Serug died, in the forty-ninth year of
-the life of Abram the son of Terah.
+the life of Abram the son of Terah. [Genesis 11:24–25]
 
 {13} In the fiftieth year of the life of Abram the son of Terah, Abram came
 out of the house of Noah and went to his father's house. {14} Abram knew
 the Lord, and he walked in His ways and His instructions, and the Lord his
 God was with him. {15} In those days Terah his father was still captain of
-the host of King Nimrod, and he still followed strange gods.
+the host of King Nimrod, and he still followed strange gods. [Joshua 24:2]
 
 {16} Abram came to his father's house and saw twelve gods standing there in
 their temples, and the anger of Abram was kindled when he saw these images
@@ -206,7 +206,7 @@ this wicked generation, whose hearts are all inclined to vanity, who serve
 these idols of wood and stone, which can neither eat, smell, hear nor speak,
 which have mouths without speech, eyes without sight, ears without hearing,
 hands without feeling, and legs that cannot move! Like them are those who
-made them and those who trust in them."
+made them and those who trust in them." [Psalm 115:4–8]
 
 {33} When Abram saw all these things his anger was kindled against his father,
 and he hurried and took a hatchet in his hand and came into the chamber
@@ -421,7 +421,7 @@ all things in His power, He delivered me from the fire into which you cast me."
 body, and they found it consumed. {37} Haran was eighty-two years old when he
 died in the fire of Casdim. When the king, the princes and the inhabitants
 of the land saw that Abram was delivered from the fire, they came and bowed
-down to Abram. {38} Abram said to them, "Do not bow down to me, but bow down
+down to Abram. [Genesis 11:28] {38} Abram said to them, "Do not bow down to me, but bow down
 to the God of the world who made you, and serve Him and walk in His ways;
 for it is He who delivered me out of this fire, and it is He who created
 the souls and spirits of all men, and formed man in his mother's womb and
@@ -443,7 +443,7 @@ Abram turned the hearts of the sons of men to serve the Lord.
 
 {44} At that time Nahor and Abram took wives for themselves, the daughters of
 their brother Haran; the wife of Nahor was Milcah, and the name of Abram's wife
-was Sarai. Sarai, Abram's wife, was barren; she had no child in those days.
+was Sarai. Sarai, Abram's wife, was barren; she had no child in those days. [Genesis 11:29–30]
 
 {45} At the end of two years from Abram's coming out of the fire, that
 is, in the fifty-second year of his life, King Nimrod was sitting on the
@@ -536,7 +536,7 @@ Sarai his daughter-in-law, the wife of his son Abram, and all the souls
 of his household, and went with them from Ur of the Chaldees to go to the land
 of Canaan. When they came as far as the land of Haran they stayed there,
 for it was exceedingly good land for pasture, and large enough for those
-who went with them. {2} The people of the land of Haran saw that Abram was
+who went with them. [Genesis 11:31] {2} The people of the land of Haran saw that Abram was
 good and upright with God and men, and that the Lord his God was with him;
 and some of the people of the land of Haran came and joined Abram, and he
 taught them the instruction of the Lord and His ways. These men stayed with
@@ -567,7 +567,7 @@ Abram called on the name of the Lord.
 {9} At that time, at the end of three years of Abram's living in the land of
 Canaan, in that year Noah died, which was the fifty-eighth year of the life
 of Abram; all the days that Noah lived were nine hundred and fifty years,
-and he died. {10} Abram lived in the land of Canaan, he and his wife and all
+and he died. [Genesis 9:29] {10} Abram lived in the land of Canaan, he and his wife and all
 that belonged to him, and all those who went with him, together with those
 who had joined him from the people of the land; but Nahor, Abram's brother,
 and Terah his father, and Lot the son of Haran, and all that belonged to
@@ -577,7 +577,7 @@ them lived in Haran.
 of Sodom and Gomorrah and all the cities of the plain revolted from the
 power of Chedorlaomer king of Elam. For all the kings of the cities of the
 plain had served Chedorlaomer for twelve years and given him a yearly tax,
-but in those days, in the thirteenth year, they rebelled against him.
+but in those days, in the thirteenth year, they rebelled against him. [Genesis 14:4]
 
 {12} In the tenth year of Abram's living in the land of Canaan there was war
 between Nimrod king of Shinar and Chedorlaomer king of Elam; Nimrod came to
@@ -602,7 +602,7 @@ made a covenant with them, and they were all obedient to his commands.
 {17} It was in the fifteenth year of Abram's living in the land of Canaan,
 which is the seventieth year of the life of Abram, that the Lord appeared to
 Abram, and He said to him, "I am the Lord who brought you out of Ur of the Chaldees
-to give you this land for an inheritance. {18} Now therefore walk before
+to give you this land for an inheritance. [Genesis 15:7, 15–16, 18] {18} Now therefore walk before
 Me and be perfect, and keep My commands; for to you and to your seed I will
 give this land for an inheritance, from the river Mizraim to the great river
 Euphrates. {19} You will go to your fathers in peace and in a good old age,
@@ -621,7 +621,7 @@ the instruction of the Lord and His ways, and he taught them to know the Lord.
 from your birthplace and from your father's house, to the land that I have
 shown you, to give it to you and to your children; for there in that land I
 will bless you, and make you a great nation, and make your name great, and
-in you the families of the earth will be blessed.' {24} Now therefore arise,
+in you the families of the earth will be blessed.' [Genesis 12:1–3] {24} Now therefore arise,
 go out from this place, you and your wife and all that belongs to you, and
 also everyone born in your house and all the souls you have made in Haran,
 and bring them out with you from here, and rise up to return to the land
@@ -629,7 +629,7 @@ of Canaan."
 
 {25} Abram arose and took his wife Sarai and all that belonged to him, and
 all who were born to him in his house, and the souls they had made in Haran,
-and they came out to go to the land of Canaan. {26} Abram went and returned
+and they came out to go to the land of Canaan. [Genesis 12:4–5] {26} Abram went and returned
 to the land of Canaan according to the word of the Lord, and Lot the son
 of his brother Haran went with him. Abram was seventy-five years old when
 he went out from Haran to return to the land of Canaan. {27} He came to the
@@ -637,7 +637,7 @@ land of Canaan according to the word of the Lord to Abram, and he pitched his
 tent and lived in the plain of Mamre; and with him was Lot his brother's son,
 and all that belonged to him. {28} The Lord appeared again to Abram and said,
 "To your seed I will give this land." There he built an altar to the Lord
-who had appeared to him, which is still in the plains of Mamre to this day.
+who had appeared to him, which is still in the plains of Mamre to this day. [Genesis 12:7]
 
 ## 14 | Rikayon taxes the dead and becomes Pharaoh
 
@@ -746,7 +746,7 @@ to this day.
 
 {1} In that year there was a heavy famine throughout the land of Canaan,
 and the inhabitants of the land could not remain because of the famine,
-for it was very severe. {2} Abram and all that belonged to him rose and went
+for it was very severe. [Genesis 12:10–13] {2} Abram and all that belonged to him rose and went
 down to Egypt because of the famine; and when they were at the brook Mizraim
 they stayed there some time to rest from the weariness of the road.
 
@@ -784,7 +784,7 @@ the chest. {14} When the king's officers saw Sarai they were struck with
 admiration at her beauty, and all the princes and servants of Pharaoh gathered
 to see Sarai, for she was very beautiful. The king's officers ran and told
 Pharaoh all that they had seen, and they praised Sarai to the king; and
-Pharaoh ordered her to be brought, and the woman came before the king. {15}
+Pharaoh ordered her to be brought, and the woman came before the king. [Genesis 12:14–16] {15}
 Pharaoh looked at Sarai and she pleased him exceedingly, and he was struck
 by her beauty; and the king rejoiced greatly on her account, and he gave
 presents to those who had brought him the news about her.
@@ -818,7 +818,7 @@ held back from reaching for her. {24} When the king came near to Sarai,
 the angel struck him to the ground, and did so to him the whole night,
 and the king was terrified. {25} That night the angel struck heavily all
 the servants of the king and his whole household on account of Sarai, and
-there was a great lamentation that night among the people of Pharaoh's house.
+there was a great lamentation that night among the people of Pharaoh's house. [Genesis 12:17]
 
 {26} Pharaoh, seeing the evil that had befallen him, said, "Surely it is
 because of this woman that this thing has happened to me." He moved some
@@ -833,7 +833,7 @@ Sarai, and the king was greatly astonished at this.
 {29} In the morning the king called for Abram and said to him, "What is
 this that you have done to me? Why did you say, 'She is my sister,' so
 that I took her to me for a wife, and this heavy plague has come upon me
-and my household? {30} Now therefore, here is your wife; take her and go
+and my household? [Genesis 12:18–20] {30} Now therefore, here is your wife; take her and go
 from our land, lest we all die on her account." Pharaoh took more cattle,
 menservants and maidservants, and silver and gold, to give to Abram, and
 he returned Sarai his wife to him. {31} The king took a maiden whom he had
@@ -845,14 +845,14 @@ have seen the evil that befell us on account of this woman."
 {33} Abram arose, and he and all that belonged to him went away from Egypt;
 and Pharaoh ordered some of his men to escort him and all who went with
 him. {34} Abram returned to the land of Canaan, to the place where he had
-made the altar, where he had first pitched his tent.
+made the altar, where he had first pitched his tent. [Genesis 13:1–4]
 
 {35} Lot the son of Haran, Abram's brother, had a heavy stock of cattle,
 flocks and herds and tents, for the Lord was bountiful to them on account of
 Abram. {36} When Abram was living in the land, the herdsmen of Lot quarreled
 with the herdsmen of Abram; for their property was too great for them to
 remain together in the land, and the land could not bear them because of
-their cattle. {37} When Abram's herdsmen went to feed their flock they
+their cattle. [Genesis 13:5–7] {37} When Abram's herdsmen went to feed their flock they
 would not go into the fields of the people of the land; but the cattle of
 Lot's herdsmen did otherwise, for they were allowed to feed in the fields of
 the people of the land. {38} The people of the land saw this happen daily,
@@ -867,7 +867,7 @@ he went on doing the same, and the inhabitants of the land came and told Abram.
 
 {41} Abram said to Lot, "How long will you be a stumbling block to me with
 the inhabitants of the land? Now I beg you, let there be no more quarreling
-between us, for we are kinsmen. {42} But please separate from me; go and
+between us, for we are kinsmen. [Genesis 13:8–12] {42} But please separate from me; go and
 choose a place where you may live with your cattle and all that belongs to
 you, but keep yourself at a distance from me, you and your household. {43}
 Do not be afraid in going from me, for if anyone does you an injury, let me
@@ -879,7 +879,7 @@ this place was well watered, and good for man as well as giving pasture for
 the cattle. {46} Lot went from Abram to that place, and there he pitched
 his tent and lived in Sodom, and they were separated from each other. {47}
 Abram lived in the plain of Mamre, which is in Hebron, and he pitched his
-tent there, and Abram remained in that place many years.
+tent there, and Abram remained in that place many years. [Genesis 13:18]
 
 ## 16 | Abram rescues Lot, and Hagar bears Ishmael
 
@@ -895,7 +895,7 @@ their road.
 {3} The five kings of Sodom and Gomorrah, Shinab king of Admah, Shemeber king
 of Zeboiim, Bera king of Sodom, Birsha king of Gomorrah, and Bela king of
 Zoar, went out to meet them, and they all joined together in the valley of
-Siddim. {4} These nine kings made war in the valley of Siddim, and the kings
+Siddim. [Genesis 14:2–3, 8–11] {4} These nine kings made war in the valley of Siddim, and the kings
 of Sodom and Gomorrah were struck down before the kings of Elam. {5} The valley
 of Siddim was full of lime pits. The kings of Elam pursued the kings of Sodom,
 and the kings of Sodom with their camps fled and fell into the lime pits,
@@ -905,7 +905,7 @@ there was in Sodom. {6} They plundered all the cities of Sodom and Gomorrah,
 and they also took Lot, Abram's brother's son, and his property; they seized
 all the goods of the cities of Sodom and went away. Unic, Abram's servant,
 who was in the battle, saw this, and he told Abram all that the kings had
-done to the cities of Sodom, and that Lot had been taken captive by them.
+done to the cities of Sodom, and that Lot had been taken captive by them. [Genesis 14:12–16]
 
 {7} Abram heard this, and he rose up with about three hundred and eighteen
 men who were with him, and that night he pursued these kings and struck them,
@@ -920,13 +920,13 @@ which they had fallen, to meet Abram and his men.
 
 {11} Adoni-zedek king of Jerusalem, who was Shem, went out with his men to
 meet Abram and his people with bread and wine, and they stayed together
-in the valley of Melech. {12} Adoni-zedek blessed Abram, and Abram gave
+in the valley of Melech. [Genesis 14:18–20; Hebrews 7:1–2] {12} Adoni-zedek blessed Abram, and Abram gave
 him a tenth of all that he had brought from the spoil of his enemies, for
 Adoni-zedek was a priest before God.
 
 {13} All the kings of Sodom and Gomorrah who were there, with their servants,
 approached Abram and begged him to return to them their servants whom he
-had taken captive, and to take all the property for himself. {14} Abram
+had taken captive, and to take all the property for himself. [Genesis 14:21–24] {14} Abram
 answered the kings of Sodom, "As the Lord lives, who created heaven and
 earth, and who redeemed my soul from all affliction, and who delivered
 me this day from my enemies and gave them into my hand, I will not take
@@ -951,17 +951,17 @@ to the plains of Mamre, which is in Hebron.
 {20} At that time the Lord appeared again to Abram in Hebron, and He said
 to him, "Do not fear; your reward is very great before Me, for I will not
 leave you until I have multiplied you and blessed you, and made your seed
-like the stars in heaven, which cannot be measured or numbered. {21} I will
+like the stars in heaven, which cannot be measured or numbered. [Genesis 15:1, 5] {21} I will
 give to your seed all these lands that you see with your eyes; to them I
 will give them for an inheritance forever. Only be strong and do not fear;
 walk before Me and be perfect."
 
 {22} In the seventy-eighth year of the life of Abram, in that year Reu the
 son of Peleg died; all the days of Reu were two hundred and thirty-nine years,
-and he died.
+and he died. [Genesis 11:20–21]
 
 {23} Sarai the daughter of Haran, Abram's wife, was still barren in those days;
-she did not bear Abram either son or daughter. {24} When she saw that she
+she did not bear Abram either son or daughter. [Genesis 16:1–3] {24} When she saw that she
 bore no children, she took her handmaid Hagar, whom Pharaoh had given her,
 and she gave her to Abram her husband for a wife. {25} For Hagar learned
 all the ways of Sarai as Sarai taught her; she was not lacking in any way
@@ -976,7 +976,7 @@ and he took his handmaid Hagar, and Abram went in to her and she conceived.
 mistress was despised in her eyes, and she said within herself, "This can
 only be because I am better before God than Sarai my mistress; for all the
 days that my mistress has been with my lord she did not conceive, but me
-the Lord has caused to conceive by him in so short a time." {30} When Sarai
+the Lord has caused to conceive by him in so short a time." [Genesis 16:4–6] {30} When Sarai
 saw that Hagar had conceived by Abram, Sarai was jealous of her handmaid,
 and Sarai said within herself, "This is surely nothing else but that she
 must be better than I am."
@@ -993,8 +993,8 @@ Hagar fled from her into the wilderness.
 {34} An angel of the Lord found her in the place where she had fled, by a
 well, and he said to her, "Do not fear, for I will multiply your seed; for
 you will bear a son, and you will call his name Ishmael. Now then, return
-to Sarai your mistress, and submit yourself under her hands." {35} Hagar
+to Sarai your mistress, and submit yourself under her hands." [Genesis 16:7–11] {35} Hagar
 called the place of that well Beer-lahai-roi; it is between Kadesh and the
-wilderness of Bered. {36} At that time Hagar returned to her master's house,
+wilderness of Bered. [Genesis 16:14] {36} At that time Hagar returned to her master's house,
 and in due time Hagar bore Abram a son, and Abram called his name Ishmael;
-and Abram was eighty-six years old when he fathered him.
+and Abram was eighty-six years old when he fathered him. [Genesis 16:15–16]
