@@ -1,0 +1,98 @@
+{
+  "slug": "apocrypha",
+  "title": "The Apocrypha",
+  "author": "After the King James Version (1611)",
+  "source": "the King James Version",
+  "pictures": "apocrypha",
+  "about": "The fourteen books printed between the Testaments in the King James Bible of 1611, in its order; each book's chapters and verses as the King James numbers them, read from the standard text of 1769 (eBible.org, public domain). The Rest of Esther begins where the King James begins it, at 10:4.",
+  "books": [
+    {
+      "code": "1-esdras",
+      "title": "The First Book of Esdras",
+      "usfm": "1ES",
+      "last": [58, 30, 24, 63, 73, 34, 15, 96, 55]
+    },
+    {
+      "code": "2-esdras",
+      "title": "The Second Book of Esdras",
+      "usfm": "2ES",
+      "last": [40, 48, 36, 52, 56, 59, 70, 63, 47, 59, 46, 51, 58, 48, 63, 78]
+    },
+    {
+      "code": "tobit",
+      "title": "Tobit",
+      "usfm": "TOB",
+      "last": [22, 14, 17, 21, 22, 17, 18, 21, 6, 12, 19, 22, 18, 15]
+    },
+    {
+      "code": "judith",
+      "title": "Judith",
+      "usfm": "JDT",
+      "last": [16, 28, 10, 15, 24, 21, 32, 36, 14, 23, 23, 20, 20, 19, 13, 25]
+    },
+    {
+      "code": "esther",
+      "title": "The Rest of Esther",
+      "usfm": "ESG",
+      "first": 10,
+      "start": {
+        "10": 4
+      },
+      "last": [13, 12, 6, 18, 19, 16, 24]
+    },
+    {
+      "code": "wisdom",
+      "title": "The Wisdom of Solomon",
+      "usfm": "WIS",
+      "last": [16, 24, 19, 20, 23, 25, 30, 21, 18, 21, 26, 27, 19, 31, 19, 29, 21, 25, 22]
+    },
+    {
+      "code": "ecclesiasticus",
+      "title": "Ecclesiasticus",
+      "usfm": "SIR",
+      "last": [30, 18, 31, 31, 15, 37, 36, 19, 18, 31, 34, 18, 26, 27, 20, 30, 32, 33, 30, 32, 28, 27, 28, 34, 26, 29, 30, 26, 28, 25, 31, 24, 31, 26, 20, 26, 31, 34, 35, 30, 24, 25, 33, 23, 26, 20, 25, 25, 16, 29, 30]
+    },
+    {
+      "code": "baruch",
+      "title": "Baruch",
+      "usfm": "BAR",
+      "last": [22, 35, 37, 37, 9, 73]
+    },
+    {
+      "code": "three-children",
+      "title": "The Song of the Three Holy Children",
+      "usfm": "S3Y",
+      "last": [68]
+    },
+    {
+      "code": "susanna",
+      "title": "The History of Susanna",
+      "usfm": "SUS",
+      "last": [64]
+    },
+    {
+      "code": "bel",
+      "title": "Bel and the Dragon",
+      "usfm": "BEL",
+      "last": [42]
+    },
+    {
+      "code": "manasses",
+      "title": "The Prayer of Manasses",
+      "usfm": "MAN",
+      "last": [15]
+    },
+    {
+      "code": "1-maccabees",
+      "title": "The First Book of the Maccabees",
+      "usfm": "1MA",
+      "last": [64, 70, 60, 61, 68, 63, 50, 32, 73, 89, 74, 53, 53, 49, 41, 24]
+    },
+    {
+      "code": "2-maccabees",
+      "title": "The Second Book of the Maccabees",
+      "usfm": "2MA",
+      "last": [36, 32, 40, 50, 27, 31, 42, 36, 29, 38, 38, 45, 26, 46, 39]
+    }
+  ]
+}

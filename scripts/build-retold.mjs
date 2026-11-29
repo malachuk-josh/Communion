@@ -77,6 +77,22 @@ const CONFIG = BOOK ? JSON.parse(readFileSync(path.join(DIR, "book.json"), "utf8
 const SLUG = CONFIG?.slug;
 /** The last verse of each chapter in its source's numbering, chapter 1 first. */
 const LAST = CONFIG?.last ?? [];
+/**
+ * A volume of several books, each numbering its own chapters (the
+ * Apocrypha): "books" lists them, each with its code (its parts' ids), its
+ * title (its "# " heading), the first chapter it has ("first", 1 unless the
+ * book is a continuation, as the Rest of Esther begins at 10), the first verse
+ * of any chapter that does not begin at 1 ("start"), and its "last" verses.
+ */
+const BOOKS_IN = CONFIG?.books ?? null;
+const bookOf = (title) => BOOKS_IN?.find((b) => b.title === title) ?? null;
+/** What a chapter's verses must run from and to. */
+const span = (p) => {
+  const b = p.book && BOOKS_IN.find((x) => x.code === p.book);
+  return b
+    ? { from: b.start?.[String(p.n)] ?? 1, to: b.last[p.n - (b.first ?? 1)] }
+    : { from: 1, to: LAST[p.n - 1] };
+};
 
 const MARKS = /[⌈⌉†‡]|\[\[|\]\]|\. \. \./;
 
@@ -192,7 +208,11 @@ function readFile(file, group = null) {
     const opening = l.match(/^## ([A-Za-z][^|]*)$/);
     if (opening) {
       flush();
-      part = { id: slugOf(opening[1].trim()), title: opening[1].trim(), blocks: [] };
+      // in a volume of books, the part belongs to the book it stands in
+      const inBook = bookOf(group);
+      part = inBook
+        ? { id: `${inBook.code}-${slugOf(opening[1].trim())}`, group, title: opening[1].trim(), blocks: [] }
+        : { id: slugOf(opening[1].trim()), title: opening[1].trim(), blocks: [] };
       parts.push(part);
     } else if (book) {
       flush();
@@ -201,16 +221,27 @@ function readFile(file, group = null) {
       const note = name.startsWith("00");
       part = note
         ? { id: "note", title: group, blocks: [] }
-        : { id: slugOf(group), group, title: group, blocks: [] };
+        : { id: bookOf(group)?.code ?? slugOf(group), group, title: group, blocks: [] };
+      if (!note && BOOKS_IN && !bookOf(group)) problems.push(`${name}: "${group}" is not one of the books in book.json`);
       if (note) group = null;
       parts.push(part);
     } else if (chapter) {
       flush();
       const n = Number(chapter[1]);
+      // a file carrying on a book begun in another names the book's code
+      // ("13-ecclesiasticus-15-26.md"), for when it is checked by itself
+      if (BOOKS_IN && !bookOf(group)) {
+        const named = BOOKS_IN.filter((b) => name.includes(`-${b.code}-`)).sort((a, b) => b.code.length - a.code.length)[0];
+        if (named) group = named.title;
+      }
+      const inBook = bookOf(group);
+      if (BOOKS_IN && !inBook) problems.push(`${name}: chapter ${n} is in no book of book.json`);
       part = {
-        id: String(n).padStart(3, "0"),
+        id: inBook ? `${inBook.code}-${String(n).padStart(3, "0")}` : String(n).padStart(3, "0"),
         n,
-        label: `Chapter ${n}`,
+        ...(inBook ? { book: inBook.code } : {}),
+        // a book of one chapter (Susanna) is not "Chapter 1"
+        ...(inBook && inBook.last.length === 1 ? {} : { label: `Chapter ${n}` }),
         ...(group ? { group } : {}),
         title: chapter[2].trim(),
         blocks: [],
@@ -242,14 +273,21 @@ function readFile(file, group = null) {
     p.refs = refsIn(text).length;
     if (p.n === undefined) continue;
     const verses = [...text.matchAll(/<sup>(\d+)<\/sup>/g)].map((m) => Number(m[1]));
-    const want = LAST[p.n - 1];
-    const gap = verses.findIndex((v, i) => v !== i + 1);
-    if (gap !== -1) {
-      problems.push(`${name}: chapter ${p.n}: verse ${verses[gap]} where ${gap + 1} should be (verses ${verses.join(",")})`);
-    } else if (verses.length !== want) {
-      problems.push(`${name}: chapter ${p.n}: ends at verse ${verses.length}; ${CONFIG.source} ends at ${want}`);
+    const { from, to: want } = span(p);
+    const where = p.book ? `${p.book} ${p.n}` : `chapter ${p.n}`;
+    if (want === undefined) {
+      problems.push(`${name}: ${where}: ${CONFIG.source} has no such chapter`);
+      continue;
     }
-    if (!text.startsWith("<sup>1</sup>")) problems.push(`${name}: chapter ${p.n}: does not begin with verse 1`);
+    const gap = verses.findIndex((v, i) => v !== i + from);
+    if (gap !== -1) {
+      problems.push(`${name}: ${where}: verse ${verses[gap]} where ${gap + from} should be (verses ${verses.join(",")})`);
+    } else if (verses.length !== want - from + 1) {
+      problems.push(`${name}: ${where}: ends at verse ${verses[verses.length - 1]}; ${CONFIG.source} ends at ${want}`);
+    }
+    // a heading may stand over the first verse (Baruch 6, the Epistle of Jeremy)
+    const body = p.blocks.filter((b) => b.kind !== "section").map((b) => (b.kind === "v" ? b.stanzas.flat().join(" ") : b.text)).join(" ");
+    if (!body.startsWith(`<sup>${from}</sup>`)) problems.push(`${name}: ${where}: does not begin with verse ${from}`);
   }
   return { parts, problems, group };
 }
@@ -297,14 +335,21 @@ function groupBefore(file) {
 }
 
 const chapters = parts.filter((p) => p.n !== undefined).map((p) => p.n);
-if (!named.length) {
-  // the whole book: every chapter once, in order
-  const missing = LAST.map((_, i) => i + 1).filter((n) => !chapters.includes(n));
-  if (missing.length) problems.push(`chapters missing: ${missing.join(", ")}`);
+// each book's chapters (one book, unless the volume lists several)
+const runs = BOOKS_IN
+  ? BOOKS_IN.map((b) => ({ name: b.code, first: b.first ?? 1, count: b.last.length, ns: parts.filter((p) => p.book === b.code).map((p) => p.n) }))
+  : [{ name: "", first: 1, count: LAST.length, ns: chapters }];
+for (const r of runs) {
+  const of = r.name ? `${r.name} ` : "";
+  if (!named.length) {
+    // the whole book: every chapter once, in order
+    const missing = Array.from({ length: r.count }, (_, i) => r.first + i).filter((n) => !r.ns.includes(n));
+    if (missing.length) problems.push(`chapters missing: ${of}${missing.join(", ")}`);
+  }
+  r.ns.forEach((n, i) => {
+    if (i && n !== r.ns[i - 1] + 1) problems.push(`chapter ${of}${n} follows chapter ${of}${r.ns[i - 1]}`);
+  });
 }
-chapters.forEach((n, i) => {
-  if (i && n !== chapters[i - 1] + 1) problems.push(`chapter ${n} follows chapter ${chapters[i - 1]}`);
-});
 
 const words = parts
   .flatMap((p) => p.blocks)
@@ -350,8 +395,10 @@ let placed = 0;
 for (const p of parts) {
   const name =
     p.n !== undefined
-      ? `${CONFIG.pictures}-${String(p.n).padStart(3, "0")}`
-      : p.group && p.group === p.title
+      ? p.book
+        ? `${p.book}-${String(p.n).padStart(3, "0")}`
+        : `${CONFIG.pictures}-${String(p.n).padStart(3, "0")}`
+      : p.group && p.group === p.title && !BOOKS_IN
         ? `${CONFIG.pictures}-book-${++books}`
         : null;
   if (!name || !pictureOf(name)) continue;
@@ -372,7 +419,7 @@ rmSync(OUT, { recursive: true, force: true });
 await writeBook({
   slug: SLUG,
   out: OUT,
-  parts: parts.map(({ n, refs, ...p }) => p),
+  parts: parts.map(({ n, refs, book, ...p }) => p),
   title: CONFIG.title,
   author: CONFIG.author,
   coverFile: cover,
