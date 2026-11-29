@@ -18,7 +18,7 @@ is the end of the second Parable.
 > {3} The righteous will be in the light of the sun,
 > and the chosen in the light of eternal life.
 > The days of their life will be unending,
-> and the days of the holy without number.
+> and the days of the holy without number. [Matthew 13:43]
 >
 > {4} They will seek the light and find righteousness with the Lord of Spirits.
 > There will be peace for the righteous in the name of the Eternal Lord.
@@ -26,7 +26,7 @@ is the end of the second Parable.
 > {5} After this the holy in heaven will be told
 > to seek out the secrets of righteousness, the heritage of faith,
 > for it has become bright as the sun on the earth,
-> and the darkness is past.
+> and the darkness is past. [1 John 2:8]
 >
 > {6} There will be a light that never ends,
 > and they will not come to a limit of days,
@@ -38,7 +38,7 @@ is the end of the second Parable.
 
 {1} In those days my eyes saw the secrets of the lightnings, and of the
 lights, and the judgments they carry out; and they flash for a blessing or a
-curse, as the Lord of Spirits wills. {2} There I saw the secrets of the
+curse, as the Lord of Spirits wills. [Job 37:13] {2} There I saw the secrets of the
 thunder, and how, when it resounds above in heaven, its sound is heard; and he
 caused me to see the judgments carried out on the earth, whether they are for
 well-being and blessing, or for a curse, according to the word of the Lord of
@@ -52,7 +52,7 @@ the month, in the life of Enoch. In that Parable I saw how a mighty quaking
 made the heaven of heavens quake, and the host of the Most High and the
 angels, a thousand thousands and ten thousand times ten thousand, were
 disturbed with a great disturbance. {2} And the Head of Days sat on the throne
-of His glory, and the angels and the righteous stood around Him.
+of His glory, and the angels and the righteous stood around Him. [Daniel 7:9–10]
 
 > {3} A great trembling seized me,
 > and fear took hold of me,
@@ -72,11 +72,11 @@ deny the righteous judgment, and for those who take His name in vain, that day
 is prepared: for the chosen a covenant, but for sinners an inquisition."
 
 {7} On that day two monsters were parted: a female monster named Leviathan,
-to dwell in the abysses of the ocean over the fountains of the waters; {8} but
+to dwell in the abysses of the ocean over the fountains of the waters; [Job 41:1] {8} but
 the male is named Behemoth, who occupied with his breast a desolate wilderness
 named Duidain, on the east of the garden where the chosen and the righteous
 dwell, where my grandfather was taken up, the seventh from Adam, the first man
-whom the Lord of Spirits created. {9} I begged the other angel to show me the
+whom the Lord of Spirits created. [Job 40:15; Jude 14] {9} I begged the other angel to show me the
 might of those monsters, how they were parted on one day and cast, the one
 into the abysses of the sea, and the other onto the dry land of the
 wilderness. {10} He said to me, "You, son of man, are seeking here to know
@@ -107,7 +107,7 @@ is driven forward and disperses among all the mountains of the earth. {17} The
 spirit of the frost is his own angel, and the spirit of the hail is a good
 angel. {18} The spirit of the snow has left his chambers because of his
 strength. There is a special spirit in it, and what rises from it is like
-smoke, and its name is frost. {19} The spirit of the mist is not united with
+smoke, and its name is frost. [Job 38:22] {19} The spirit of the mist is not united with
 them in their chambers, but it has a special chamber; for its course is
 glorious both in light and in darkness, and in winter and in summer, and in
 its chamber is an angel. {20} The spirit of the dew has its dwelling at the
@@ -134,7 +134,7 @@ the judgment will take place according to His mercy and His patience."
 {1} In those days I saw how long cords were given to those angels, and they
 took wings for themselves and flew, and they went toward the north. {2} I
 asked the angel, saying to him, "Why have those angels taken these cords and
-gone off?" He said to me, "They have gone to measure."
+gone off?" He said to me, "They have gone to measure." [Zechariah 2:1–2]
 
 {3} And the angel who went with me said to me:
 
@@ -153,7 +153,7 @@ gone off?" He said to me, "They have gone to measure."
 > that they may return and lean
 > on the day of the Elect One;
 > for none will be destroyed before the Lord of Spirits,
-> and none can be destroyed."
+> and none can be destroyed." [Revelation 20:13]
 
 {6} And all who dwell above in heaven received a command and power and one
 voice and one light like fire.
@@ -164,7 +164,7 @@ voice and one light like fire.
 >
 > {8} The Lord of Spirits placed the Elect One on the throne of glory,
 > and he will judge all the works of the holy above in heaven,
-> and in the balance their deeds will be weighed.
+> and in the balance their deeds will be weighed. [Matthew 25:31]
 >
 > {9} And when he lifts up his face
 > to judge their secret ways according to the word of the name of the Lord of Spirits,
@@ -201,7 +201,7 @@ horns, if you are able to recognize the Elect One."
 > {2} The Lord of Spirits seated him on the throne of His glory,
 > and the spirit of righteousness was poured out on him,
 > and the word of his mouth slays all the sinners,
-> and all the unrighteous are destroyed from before his face.
+> and all the unrighteous are destroyed from before his face. [Isaiah 11:2, 4]
 >
 > {3} In that day all the kings and the mighty will stand up,
 > and the exalted and those who hold the earth,
@@ -220,7 +220,7 @@ horns, if you are able to recognize the Elect One."
 > and their faces will be downcast,
 > and pain will seize them,
 > when they see that Son of Man
-> sitting on the throne of his glory.
+> sitting on the throne of his glory. [Isaiah 13:8; Matthew 19:28]
 
 {6} And the kings and the mighty and all who possess the earth will bless and
 glorify and extol him who rules over all, who was hidden.
@@ -248,7 +248,7 @@ glorify and extol him who rules over all, who was hidden.
 > {12} They will be a spectacle for the righteous and for His chosen;
 > they will rejoice over them,
 > because the wrath of the Lord of Spirits rests on them,
-> and His sword is drunk with their blood.
+> and His sword is drunk with their blood. [Jeremiah 46:10]
 >
 > {13} The righteous and chosen will be saved on that day,
 > and from then on they will never see the face of the sinners and the unrighteous.
@@ -283,7 +283,7 @@ the Lord of Spirits, and say:
 > and Your righteousness is beyond reckoning.
 >
 > {4} We have now learned that we should glorify
-> and bless the Lord of kings and Him who is king over all kings."
+> and bless the Lord of kings and Him who is king over all kings." [Daniel 2:47]
 
 {5} And they will say:
 
@@ -326,7 +326,7 @@ earth before the Lord of Spirits."
 {1} I saw other forms hidden in that place. {2} I heard the voice of the angel
 saying, "These are the angels who came down to the earth, and revealed what
 was hidden to the children of men, and led the children of men astray into
-committing sin."
+committing sin." [Jude 6]
 
 ## 65 | Noah cries out to his grandfather Enoch
 
@@ -356,11 +356,11 @@ up, and said to me, "Go, for I have asked the Lord of Spirits about this
 commotion on the earth. {10} And He said to me, 'Because of their
 unrighteousness their judgment has been determined, and it will not be
 withheld by Me forever. Because of the sorceries that they have searched out
-and learned, the earth and those who dwell on it will be destroyed.' {11} As
+and learned, the earth and those who dwell on it will be destroyed.' [Genesis 6:13] {11} As
 for these, they have no place of repentance forever, because they have shown
 them what was hidden, and they are the damned. But as for you, my son, the
 Lord of Spirits knows that you are pure, and guiltless of this reproach
-concerning the secrets.
+concerning the secrets. [Genesis 6:9]
 
 > {12} "He has destined your name to be among the holy,
 > and will preserve you among those who dwell on the earth,
@@ -371,7 +371,7 @@ concerning the secrets.
 
 {1} After that he showed me the angels of punishment who are prepared to come
 and let loose all the powers of the waters that are beneath in the earth, to
-bring judgment and destruction on all who abide and dwell on the earth. {2}
+bring judgment and destruction on all who abide and dwell on the earth. [Genesis 7:11] {2}
 The Lord of Spirits gave a command to the angels who were going out, that they
 should not cause the waters to rise but should hold them in check; for those
 angels were over the powers of the waters. {3} And I went away from the
@@ -384,14 +384,14 @@ lot has come up before Me, a lot without blame, a lot of love and uprightness.
 {2} Now the angels are making a wooden building, and when they have completed
 that task I will place My hand on it and preserve it, and the seed of life
 will come out of it, and a change will set in so that the earth will not
-remain without inhabitant. {3} I will make your seed firm before Me forever
+remain without inhabitant. [Genesis 6:14] {3} I will make your seed firm before Me forever
 and ever, and I will spread abroad those who dwell with you; it will not be
 unfruitful on the face of the earth, but it will be blessed and multiply on
-the earth in the name of the Lord."
+the earth in the name of the Lord." [Genesis 9:1]
 
 {4} He will imprison those angels who have shown unrighteousness in that
 burning valley which my grandfather Enoch had shown me before, in the west
-among the mountains of gold and silver and iron and soft metal and tin. {5} I
+among the mountains of gold and silver and iron and soft metal and tin. [2 Peter 2:4] {5} I
 saw that valley, in which there was a great convulsion and a convulsion of the
 waters. {6} When all this took place, from that fiery molten metal and from
 its convulsion in that place, a smell of sulfur was produced, and it was
@@ -407,7 +407,7 @@ may be punished in their body, for they have denied the Lord of Spirits, and
 they see their punishment daily, and yet they do not believe in His name. {9}
 And as the burning of their bodies grows severe, a corresponding change will
 take place in their spirit forever and ever; for before the Lord of Spirits no
-one will utter an idle word. {10} For the judgment will come on them, because
+one will utter an idle word. [Matthew 12:36] {10} For the judgment will come on them, because
 they believe in the lust of their body and deny the Spirit of the Lord. {11}
 Those same waters will undergo a change in those days; for when those angels
 are punished in these waters, these springs will change their temperature,
@@ -462,7 +462,7 @@ the daughters of men. {6} The third was named Gadreel: he is the one who
 showed the children of men all the blows of death, and he led Eve astray, and
 showed the weapons of death to the sons of men, the shield and the coat of
 mail, and the sword for battle, and all the weapons of death to the children
-of men. {7} From his hand they have gone out against those who dwell on the
+of men. [Genesis 3:13] {7} From his hand they have gone out against those who dwell on the
 earth from that day and forevermore.
 
 {8} The fourth was named Penemue: he taught the children of men the bitter and
@@ -499,7 +499,7 @@ oath, Akae, in the hand of Michael. {16} These are the secrets of this oath …
 >
 > {18} And through that oath the sea was created,
 > and as its foundation He set the sand for it against the time of its anger,
-> and it dares not pass beyond it from the creation of the world to eternity.
+> and it dares not pass beyond it from the creation of the world to eternity. [Jeremiah 5:22]
 >
 > {19} And through that oath the depths are made fast,
 > and abide and do not stir from their place from eternity to eternity.
@@ -509,7 +509,7 @@ oath, Akae, in the hand of Michael. {16} These are the secrets of this oath …
 >
 > {21} And through that oath the stars complete their course,
 > and He calls them by their names,
-> and they answer Him from eternity to eternity.
+> and they answer Him from eternity to eternity. [Psalm 147:4]
 
 {22} In the same way the spirits of the water, and of the winds, and of all
 the breezes, and their paths from all the quarters of the winds. {23} There
@@ -531,11 +531,11 @@ thank and glorify and extol the name of the Lord of Spirits forever and ever.
 > {27} And he sat on the throne of his glory,
 > and the sum of judgment was given to the Son of Man,
 > and he caused the sinners to pass away and be destroyed from off the face of the earth,
-> and those who have led the world astray.
+> and those who have led the world astray. [John 5:22, 27]
 >
 > {28} With chains they will be bound,
 > and in their assembly place of destruction they will be imprisoned,
-> and all their works will vanish from the face of the earth.
+> and all their works will vanish from the face of the earth. [Revelation 20:1–3]
 >
 > {29} And from now on there will be nothing corruptible;
 > for that Son of Man has appeared,
@@ -551,7 +551,7 @@ This is the third Parable of Enoch.
 {1} After this it came to pass that his name, during his lifetime, was raised
 aloft to that Son of Man and to the Lord of Spirits from among those who dwell
 on the earth. {2} He was raised aloft on the chariots of the spirit, and his
-name vanished among them. {3} From that day I was no longer counted among
+name vanished among them. [Genesis 5:24; Hebrews 11:5] {3} From that day I was no longer counted among
 them; and he set me between the two winds, between the north and the west,
 where the angels took the cords to measure for me the place for the chosen and
 the righteous. {4} There I saw the first fathers and the righteous who from
@@ -588,14 +588,14 @@ the beginning dwell in that place.
 >
 > {7} And round about were seraphim, cherubim and ophanim,
 > and these are the ones who do not sleep
-> and guard the throne of His glory.
+> and guard the throne of His glory. [Isaiah 6:2–3]
 >
 > {8} And I saw angels who could not be counted,
 > a thousand thousands, and ten thousand times ten thousand,
 > encircling that house.
 > And Michael, and Raphael, and Gabriel, and Phanuel,
 > and the holy angels who are above the heavens,
-> go in and out of that house.
+> go in and out of that house. [Daniel 7:10]
 >
 > {9} And they came out of that house,
 > and Michael and Gabriel, Raphael and Phanuel,
@@ -603,7 +603,7 @@ the beginning dwell in that place.
 >
 > {10} And with them the Head of Days,
 > His head white and pure as wool,
-> and His raiment beyond description.
+> and His raiment beyond description. [Daniel 7:9]
 >
 > {11} And I fell on my face,
 > and my whole body went limp,
@@ -620,7 +620,7 @@ and Phanuel, thousands and ten thousands of angels without number.
 
 > "This is the Son of Man who is born to righteousness,
 > and righteousness abides over him,
-> and the righteousness of the Head of Days does not forsake him."
+> and the righteousness of the Head of Days does not forsake him." [Daniel 7:13]
 
 {15} And he said to me:
 
