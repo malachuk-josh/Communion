@@ -14,6 +14,7 @@ import { useEffect } from "react";
 import Icon, { type IconName } from "@/components/Icon";
 import InstallSteps, { useInstallWay } from "@/components/InstallSteps";
 import PromoVideo from "@/components/PromoVideo";
+import SharePill from "@/components/SharePill";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 
 const INSIDE: [IconName, MessageKey][] = [
@@ -58,6 +59,9 @@ export default function GetPage() {
           </li>
         ))}
       </ul>
+
+      {/* somebody just sent this page can send it on */}
+      <SharePill row />
 
       <p className="get-links">
         <Link href="/">{t("get.openHere")}</Link>

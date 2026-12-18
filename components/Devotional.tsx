@@ -18,6 +18,7 @@ import Icon from "@/components/Icon";
 import { getBook } from "@/lib/bible";
 import { useI18n } from "@/lib/i18n";
 import { intoParagraphs } from "@/lib/paragraphs";
+import SharePill from "@/components/SharePill";
 
 interface Reading {
   ref: string;
@@ -133,6 +134,7 @@ export default function Devotional({
           </div>
         )}
         <p className="mh-who">{t("devotional.who")}</p>
+        {readings && (readings.m || readings.e) && <SharePill row />}
       </div>
     </div>
   );

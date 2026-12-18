@@ -35,6 +35,7 @@ import {
 import { faceStack } from "@/lib/typefaces";
 import ReadingSliders from "@/components/ReadingSliders";
 import TypefacePicker from "@/components/TypefacePicker";
+import SharePill from "@/components/SharePill";
 
 
 const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
@@ -192,6 +193,7 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
           </div>
         </>
       )}
+      <SharePill row />
 
       {/* First, and on its own: the one setting people come back to change,
           and the only one whose effect is visible the moment it is pressed. */}

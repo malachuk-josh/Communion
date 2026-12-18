@@ -5233,6 +5233,40 @@ button.compare-pick:last-child {
   color: var(--gold);
 }
 
+/* "Share Communion" outside the menu (components/SharePill) */
+.share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.share-pill:hover,
+.share-pill:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.share-pill svg {
+  width: 16px;
+  height: 16px;
+}
+
+.share-pill-row {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+}
+
 /* ---- modal ---- */
 .modal-overlay {
   position: fixed;

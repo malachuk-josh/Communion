@@ -37,6 +37,7 @@ import PlanBuilder from "@/components/PlanBuilder";
 import Settings from "@/components/Settings";
 import { HOME_TAB_EVENT, HOME_TABS } from "@/lib/menuItems";
 import { jumpToTop, scrollToY } from "@/lib/scroller";
+import SharePill from "@/components/SharePill";
 import {
   isCustomPlanId,
   type CustomPlanRow,
@@ -188,6 +189,8 @@ export default function Discover() {
           {/* the Picture Bible: its stories, and the way to the gallery */}
           <PictureShelf />
           <PlansSection open={openPlan} />
+          {/* at the foot of Home, under everything there is to read */}
+          <SharePill row />
         </>
       )}
       </div>
@@ -632,6 +635,8 @@ function PlansSection({ open }: { open: string | null }) {
                   <Link className="btn btn-sm" href="/menu/journal">
                     <Icon name="plan" /> {t("discover.addedToJournal")}
                   </Link>
+                  {/* a plan finished is a good moment to pass the app on */}
+                  <SharePill />
                 </div>
               ) : (
                 today && (
