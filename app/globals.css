@@ -5238,15 +5238,15 @@ button.compare-pick:last-child {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 16px;
+  padding: 9px 20px;
   /* the gold of the app's main buttons (.btn-primary) */
   border: 1px solid rgba(229, 180, 91, 0.6);
   border-radius: 999px;
   background: linear-gradient(120deg, rgba(229, 180, 91, 0.9), rgba(196, 138, 48, 0.9));
   color: #221604;
   font: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 0.94rem;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -5257,8 +5257,8 @@ button.compare-pick:last-child {
 }
 
 .share-pill svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .share-pill-row {

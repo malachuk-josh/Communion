@@ -635,8 +635,6 @@ function PlansSection({ open }: { open: string | null }) {
                   <Link className="btn btn-sm" href="/menu/journal">
                     <Icon name="plan" /> {t("discover.addedToJournal")}
                   </Link>
-                  {/* a plan finished is a good moment to pass the app on */}
-                  <SharePill />
                 </div>
               ) : (
                 today && (
