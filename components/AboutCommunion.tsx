@@ -3,6 +3,7 @@
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import AboutTour from "@/components/AboutTour";
 import BackToMenu from "@/components/BackToMenu";
+import PromoVideo from "@/components/PromoVideo";
 
 export default function AboutCommunion() {
   const { t } = useI18n();
@@ -17,6 +18,8 @@ export default function AboutCommunion() {
         </blockquote>
         <p>{t("about.p1")}</p>
         <p>{t("about.p2")}</p>
+
+        <PromoVideo />
 
         <AboutTour />
 

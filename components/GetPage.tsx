@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Icon, { type IconName } from "@/components/Icon";
 import InstallSteps, { useInstallWay } from "@/components/InstallSteps";
+import PromoVideo from "@/components/PromoVideo";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 
 const INSIDE: [IconName, MessageKey][] = [
@@ -39,6 +40,8 @@ export default function GetPage() {
         <p className="get-tag">{t("get.tagline")}</p>
         <p className="get-lead">{t("get.lead")}</p>
       </div>
+
+      <PromoVideo />
 
       <section className="glass card get-install" aria-labelledby="get-install-title">
         <h2 id="get-install-title">

@@ -260,6 +260,7 @@ const dictionaries = {
     "get.offline": "Works offline, once it is on your phone",
     "get.openHere": "Open Communion in your browser",
     "get.tour": "See it in thirteen screens",
+    "get.video": "Watch: what Communion does, in under a minute",
     "menu.shareDesc": "Show a QR code, or send a friend the link",
     "menu.shareMessage":
       "Come read the Word with me on Communion 🙏 It’s free, and the link shows you how to add it to your Home Screen like an app: {url}",
@@ -1287,6 +1288,7 @@ const dictionaries = {
     "get.offline": "Funciona sin conexión, una vez en tu teléfono",
     "get.openHere": "Abrir Communion en el navegador",
     "get.tour": "Verla en trece pantallas",
+    "get.video": "Ver: lo que hace Communion, en menos de un minuto (en inglés)",
     "menu.shareDesc": "Muestra un código QR, o envía el enlace a un amigo",
     "menu.shareMessage":
       "Ven a leer la Palabra conmigo en Communion 🙏 Es gratis, y el enlace te muestra cómo añadirla a tu pantalla de inicio como una app: {url}",
