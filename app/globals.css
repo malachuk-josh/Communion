@@ -5239,21 +5239,21 @@ button.compare-pick:last-child {
   align-items: center;
   gap: 7px;
   padding: 7px 16px;
-  border: 1px solid var(--glass-border);
+  /* the gold of the app's main buttons (.btn-primary) */
+  border: 1px solid rgba(229, 180, 91, 0.6);
   border-radius: 999px;
-  background: none;
-  color: var(--gold);
+  background: linear-gradient(120deg, rgba(229, 180, 91, 0.9), rgba(196, 138, 48, 0.9));
+  color: #221604;
   font: inherit;
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: background 0.15s;
 }
 
 .share-pill:hover,
 .share-pill:focus-visible {
-  border-color: var(--gold);
-  background: var(--gold-soft);
+  background: linear-gradient(120deg, #eec06b, #cf9339);
 }
 
 .share-pill svg {
