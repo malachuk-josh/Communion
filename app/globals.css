@@ -4383,35 +4383,46 @@ button.menu-tile {
 
 /* The settings title, with the way to the download screen beside it. Wraps to
    its own line on a narrow phone rather than squeezing the title. */
-.settings-head {
+/* Settings: a row of jumps to its sections, which scrolls sideways on a
+   narrow phone rather than wrapping into a block of its own */
+.settings-jumps {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* the title takes the room that is left, so the button stays on its line
-   rather than being pushed under the subtitle on a narrow phone */
-.settings-head > div {
-  flex: 1;
-  min-width: 0;
+.settings-jumps::-webkit-scrollbar {
+  display: none;
 }
 
-.settings-offline-btn {
+.settings-jumps .cal-link {
   flex: none;
-  margin-top: 10px;
+  background: none;
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 6px 14px;
+  cursor: pointer;
   white-space: nowrap;
 }
 
-/* inside Home, where the tab row is the heading: the download button alone,
-   at the right, above the first card */
-.settings-head-tab {
-  justify-content: flex-end;
-  margin: -6px 0 10px;
+/* a section jumped to stops below the fixed header, not under it */
+.settings-page .section-head,
+.settings-page #set-notify {
+  scroll-margin-top: 84px;
 }
 
-.settings-head-tab .settings-offline-btn {
-  margin-top: 0;
+.settings-page .glass.card + .glass.card {
+  margin-top: 12px;
+}
+
+.settings-rule {
+  border: 0;
+  border-top: 1px solid var(--glass-border);
+  margin: 16px 0 12px;
 }
 
 /* ---- how Scripture is set: the preview and its two sliders ---- */

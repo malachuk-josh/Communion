@@ -10,7 +10,7 @@ import {
   useUser,
 } from "@clerk/nextjs";
 import { api, saveName } from "@/lib/client";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type MessageKey } from "@/lib/i18n";
 import BackToMenu from "@/components/BackToMenu";
 import OfflineSettings from "@/components/OfflineSettings";
 import ReminderSettings from "@/components/ReminderSettings";
@@ -167,36 +167,49 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
   const offlineButton = (
     <button
       type="button"
-      className="btn btn-sm settings-offline-btn"
+      className="btn btn-sm"
       onClick={() => setOfflineOpen(true)}
     >
-      <Icon name="download" /> {t("menu.offline")}
+      {t("settings.offlineOpen")}
     </button>
   );
 
+  // The sections of the page, in order, for the row of jumps at its head: a
+  // long page of settings is easier to use when its parts can be reached
+  // without scrolling past the others.
+  const sections: [string, MessageKey][] = [
+    ["set-look", "settings.appearance"],
+    ["set-reading", "settings.reading"],
+    ["set-notify", "settings.notifications"],
+    ["set-offline", "menu.offline"],
+    ["set-account", "profile.account"],
+  ];
+  const jump = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   return (
-    <div>
-      {/* The way to the download screen sits at the head of the page, not
-          buried under the sections — it is a place to go, not a preference to
-          set. Inside Home it heads the tab on its own. */}
-      {embedded ? (
-        <div className="settings-head settings-head-tab">{offlineButton}</div>
-      ) : (
+    <div className="settings-page">
+      {!embedded && (
         <>
           <BackToMenu />
-          <div className="settings-head">
-            <div>
-              <h1 className="page-title">{t("settings.title")}</h1>
-              <p className="subtitle">{t("settings.subtitle")}</p>
-            </div>
-            {offlineButton}
-          </div>
+          <h1 className="page-title">{t("settings.title")}</h1>
+          <p className="subtitle">{t("settings.subtitle")}</p>
         </>
       )}
-      <SharePill row />
 
-      {/* First, and on its own: the one setting people come back to change,
-          and the only one whose effect is visible the moment it is pressed. */}
+      <nav className="settings-jumps" aria-label={t("settings.title")}>
+        {sections.map(([id, key]) => (
+          <button key={id} type="button" className="cal-link" onClick={() => jump(id)}>
+            {t(key)}
+          </button>
+        ))}
+      </nav>
+
+      {/* How the app looks and what language it speaks: the two choices whose
+          effect is seen the moment they are pressed. */}
+      <div className="section-head" id="set-look">
+        <h2>{t("settings.appearance")}</h2>
+      </div>
       <div className="glass card">
         <div className="pref-row">
           <span>{t("settings.theme")}</span>
@@ -221,12 +234,29 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
             </button>
           </div>
         </div>
+        <div className="pref-row">
+          <span>{t("settings.language")}</span>
+          <div className="lang-toggle" role="group">
+            <button
+              className={lang === "en" ? "active" : ""}
+              onClick={() => setLang("en")}
+            >
+              English
+            </button>
+            <button
+              className={lang === "es" ? "active" : ""}
+              onClick={() => setLang("es")}
+            >
+              Español
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Under the theme, and the same kind of choice: how the page looks.
-          The verse at the top is set exactly as The Word will set it, so the
-          sliders are judged by their effect rather than by a number. */}
-      <div className="section-head">
+      {/* How Scripture is set. The verse at the top is set exactly as The
+          Word will set it, so the sliders are judged by their effect rather
+          than by a number; what the page shows with the text follows. */}
+      <div className="section-head" id="set-reading">
         <h2>{t("settings.reading")}</h2>
       </div>
       <div className="glass card reading-card">
@@ -262,32 +292,7 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
         />
         <p className="cal-hint">{t("settings.readingHint")}</p>
       </div>
-
-      {/* Second, under the theme and with it: language and red letters are
-          the same kind of choice — how the app reads — and the three of them
-          being the first thing on the page is why anybody opens it. What
-          follows is account business, which is looked at once. */}
-      <div className="section-head">
-        <h2>{t("settings.preferences")}</h2>
-      </div>
       <div className="glass card">
-        <div className="pref-row">
-          <span>{t("settings.language")}</span>
-          <div className="lang-toggle" role="group">
-            <button
-              className={lang === "en" ? "active" : ""}
-              onClick={() => setLang("en")}
-            >
-              English
-            </button>
-            <button
-              className={lang === "es" ? "active" : ""}
-              onClick={() => setLang("es")}
-            >
-              Español
-            </button>
-          </div>
-        </div>
         {/* Kept on the device rather than on the account: it is a preference
             about how a page looks, like the theme above it, and it should be
             true of this phone whether or not anyone is signed in. */}
@@ -329,8 +334,29 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
         <p className="cal-hint">{t("settings.bookPicturesHint")}</p>
       </div>
 
-      <div className="section-head">
-        <h2>{t("settings.you")}</h2>
+      <div id="set-notify">
+        <ReminderSettings />
+      </div>
+
+      {/* The download screen is a place to go, not a preference to set, so it
+          has a section of its own that says what it is for. */}
+      <div className="section-head" id="set-offline">
+        <h2>{t("menu.offline")}</h2>
+      </div>
+      <div className="glass card">
+        <div className="pref-row">
+          <span>
+            <Icon name="download" /> {t("offline.title")}
+            <br />
+            <small className="cal-hint">{t("settings.offlineHint")}</small>
+          </span>
+          {offlineButton}
+        </div>
+      </div>
+
+      {/* Who you are here: the name others see, and the account it is on. */}
+      <div className="section-head" id="set-account">
+        <h2>{t("profile.account")}</h2>
       </div>
       <div className="glass card">
         <label className="field">
@@ -353,12 +379,7 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
             {nameSaved ? `✓ ${t("settings.saved")}` : t("common.save")}
           </button>
         </div>
-      </div>
-
-      <div className="section-head">
-        <h2>{t("profile.account")}</h2>
-      </div>
-      <div className="glass card">
+        <hr className="settings-rule" />
         {clerkEnabled ? (
           <ClerkAccount />
         ) : (
@@ -366,8 +387,7 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
         )}
       </div>
 
-      <ReminderSettings />
-
+      <SharePill row />
 
       {/* Last on the page. Leaving is the end of a screen, not the middle of
           one — nobody should meet it on the way to changing their reminder. */}
