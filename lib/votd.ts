@@ -14,8 +14,20 @@ import { verseOfTheDay } from "@/lib/devotional";
 import { sendPushToUser } from "@/lib/push";
 import { dayIn, hourIn } from "@/lib/zoneTime";
 
-/** The hour of the morning it is sent, in the reader's own timezone. */
+/** The hour it is sent, in the reader's own timezone, until they pick one. */
 export const VOTD_HOUR = 8;
+
+/** The hour this reader chose in Settings, or the eight it starts at. */
+export function votdHour(profile: Record<string, string>): number {
+  const hour = Number(profile.votdHour);
+  return profile.votdHour !== undefined && Number.isInteger(hour) && hour >= 0 && hour <= 23
+    ? hour
+    : VOTD_HOUR;
+}
+
+export async function setVotdHour(userId: string, hour: number): Promise<void> {
+  await db().hset(keys.user(userId), { votdHour: String(hour) });
+}
 
 export type VotdState = "on" | "off" | "unset";
 
@@ -72,8 +84,8 @@ export async function todaysVerse(
 }
 
 /**
- * Send today's verse to everyone who asked, at their own eight in the
- * morning — or within two hours after, should a run be missed, as the plan
+ * Send today's verse to everyone who asked, at the hour they chose (eight in
+ * the morning unless they said otherwise) — or within two hours after, should a run be missed, as the plan
  * reminders allow. One a day: the date it went out is kept on the account.
  */
 export async function sweepVerseOfDay(): Promise<{ notified: number }> {
@@ -87,7 +99,8 @@ export async function sweepVerseOfDay(): Promise<{ notified: number }> {
     if (profile.votd !== "on") continue;
     const tz = profile.votdTz || profile.planReminderTz;
     const nowHour = hourIn(tz);
-    if (nowHour < VOTD_HOUR || nowHour - VOTD_HOUR > 2) continue;
+    const hour = votdHour(profile);
+    if (nowHour < hour || nowHour - hour > 2) continue;
     const today = dayIn(tz);
     if (profile.votdSent === today) continue;
 

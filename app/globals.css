@@ -5267,6 +5267,12 @@ button.compare-pick:last-child {
   margin: 18px 0;
 }
 
+/* the hour the verse of the day comes at, in Settings */
+.votd-time select {
+  width: auto;
+  flex: none;
+}
+
 /* the one-time offer of the verse of the day (components/VotdPrompt) */
 .votd-prompt {
   max-width: 400px;

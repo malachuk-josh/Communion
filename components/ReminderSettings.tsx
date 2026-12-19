@@ -12,6 +12,7 @@ import Icon from "@/components/Icon";
 import { api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { saveVerseOfDay, turnOnPush } from "@/lib/pushClient";
+import { hourName } from "@/components/PlanReminderSheet";
 
 type PushState =
   | "loading"
@@ -38,10 +39,25 @@ export default function ReminderSettings() {
   const [verse, setVerse] = useState<"loading" | "on" | "off" | "busy" | null>("loading");
 
   useEffect(() => {
-    api<{ verseOfDay: "on" | "off" | "unset" }>("/api/profile")
-      .then((p) => setVerse(p.verseOfDay === "on" ? "on" : "off"))
+    api<{ verseOfDay: "on" | "off" | "unset"; verseOfDayHour: number }>("/api/profile")
+      .then((p) => {
+        setVerse(p.verseOfDay === "on" ? "on" : "off");
+        setVerseHour(p.verseOfDayHour);
+      })
       .catch(() => setVerse(null));
   }, []);
+
+  // the hour it comes at, in this reader's own time; kept on the account
+  const [verseHour, setVerseHour] = useState(8);
+  const pickHour = async (hour: number) => {
+    const before = verseHour;
+    setVerseHour(hour);
+    try {
+      await api("/api/profile", { method: "POST", body: { verseOfDayHour: hour } });
+    } catch {
+      setVerseHour(before); // not saved: show what it still is
+    }
+  };
 
   const verseOn = async () => {
     setVerse("busy");
@@ -187,6 +203,19 @@ export default function ReminderSettings() {
             </span>
           )}
         </div>
+
+        {verse === "on" && (
+          <label className="pref-row votd-time">
+            <span>{t("settings.votdTime")}</span>
+            <select value={verseHour} onChange={(e) => pickHour(Number(e.target.value))}>
+              {Array.from({ length: 24 }, (_, h) => (
+                <option key={h} value={h}>
+                  {hourName(h, lang)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
 
         {/* The reading reminder used to be here, as one hour for every plan
             at once. One hour is wrong the moment somebody walks two plans,

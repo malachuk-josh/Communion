@@ -3,7 +3,7 @@ import { getDisplayName, getUserId, nameNotAddress } from "@/lib/auth";
 import { db, keys } from "@/lib/db";
 import { isTrusted } from "@/lib/admin";
 import { pushEnabled } from "@/lib/push";
-import { setVotd, votdState } from "@/lib/votd";
+import { setVotd, setVotdHour, votdHour, votdState } from "@/lib/votd";
 
 // The reader's name, their reading-reminder hour, and what this deployment can
 // do, so Settings shows accurate state.
@@ -41,6 +41,7 @@ export async function GET(req: Request) {
     // on, off, or never yet answered: the last is what the one-time question
     // on opening the app looks for (components/VotdPrompt)
     verseOfDay: votdState(profile),
+    verseOfDayHour: votdHour(profile),
     // what the menu uses to decide whether the admin tile exists at all
     isAdmin: await isTrusted(userId),
   });
@@ -56,6 +57,7 @@ export async function POST(req: Request) {
     planReminderHour?: number | "off";
     planReminderTz?: string;
     verseOfDay?: boolean;
+    verseOfDayHour?: number;
     tz?: string;
     lang?: string;
   } | null;
@@ -89,6 +91,13 @@ export async function POST(req: Request) {
   }
   if (Object.keys(updates).length > 0) {
     await db().hset(keys.user(userId), updates);
+  }
+  if (body.verseOfDayHour !== undefined) {
+    const hour = Number(body.verseOfDayHour);
+    if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
+      return NextResponse.json({ error: "Invalid hour" }, { status: 400 });
+    }
+    await setVotdHour(userId, hour);
   }
   if (typeof body.verseOfDay === "boolean") {
     await setVotd(
