@@ -9,6 +9,7 @@
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import { WELCOMED_EVENT, WELCOMED_KEY } from "@/components/Welcome";
+import { VOTD_PROMPT_EVENT } from "@/components/VotdPrompt";
 import { api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import { readLocal, writeLocal } from "@/lib/storage";
@@ -77,8 +78,17 @@ export default function PushPrompt() {
     // front door is how you teach somebody to say no.
     let timer = 0;
     const start = () => {
-      timer = window.setTimeout(() => setShow(true), 3000);
+      timer = window.setTimeout(() => {
+        // the verse-of-the-day question may have been put in the meantime,
+        // and it asks for this permission itself (components/VotdPrompt)
+        if (readLocal(ASKED_KEY) !== "1") setShow(true);
+      }, 3000);
     };
+    const stand = () => {
+      window.clearTimeout(timer);
+      setShow(false);
+    };
+    window.addEventListener(VOTD_PROMPT_EVENT, stand);
     let welcomed = true;
     try {
       welcomed = readLocal(WELCOMED_KEY) === "1";
@@ -90,6 +100,7 @@ export default function PushPrompt() {
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener(WELCOMED_EVENT, start);
+      window.removeEventListener(VOTD_PROMPT_EVENT, stand);
     };
   }, []);
 

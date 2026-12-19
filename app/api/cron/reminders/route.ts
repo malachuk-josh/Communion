@@ -11,9 +11,12 @@ import {
   nudgedOn,
 } from "@/lib/planReminders";
 import { pushEnabled, sendPushToUser } from "@/lib/push";
+import { sweepVerseOfDay } from "@/lib/votd";
+import { dayIn, hourIn, weekdayIn } from "@/lib/zoneTime";
 
 // Hourly reminder sweep (Vercel Cron, see vercel.json): nudges each reader by
-// web push at the hour each of their reading plans asks for.
+// web push at the hour each of their reading plans asks for, and sends the
+// verse of the day to those who asked for it (lib/votd).
 //
 // It used to remind every member of a Gathering about sessions starting within
 // the day as well, by email, push and text message. The Gatherings are gone,
@@ -31,48 +34,9 @@ export async function GET(req: Request) {
     return NextResponse.json({ skipped: "push is not configured" });
   }
   const plans = await sweepPlanReminders();
-  return NextResponse.json({ plans });
-}
-
-/** The hour it is right now in a given IANA timezone (falls back to UTC). */
-function hourIn(timeZone: string | undefined): number {
-  try {
-    return Number(
-      new Intl.DateTimeFormat("en-US", {
-        timeZone: timeZone || "UTC",
-        hour: "numeric",
-        hour12: false,
-      }).format(new Date())
-    );
-  } catch {
-    return new Date().getUTCHours();
-  }
-}
-
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-/** Today's day of the week in a timezone, Sunday 0, as Date.getDay() counts. */
-function weekdayIn(timeZone: string | undefined): number {
-  try {
-    const name = new Intl.DateTimeFormat("en-US", {
-      timeZone: timeZone || "UTC",
-      weekday: "short",
-    }).format(new Date());
-    return WEEKDAYS.indexOf(name);
-  } catch {
-    return new Date().getUTCDay();
-  }
-}
-
-/** Today's date in a timezone, as YYYY-MM-DD. */
-function dayIn(timeZone: string | undefined): string {
-  try {
-    return new Intl.DateTimeFormat("en-CA", {
-      timeZone: timeZone || "UTC",
-    }).format(new Date());
-  } catch {
-    return new Date().toISOString().slice(0, 10);
-  }
+  // the verse of the day, to those who asked for it, at their own morning
+  const verse = await sweepVerseOfDay();
+  return NextResponse.json({ plans, verse });
 }
 
 /**

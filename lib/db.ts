@@ -216,6 +216,8 @@ export const keys = {
   sharedPlan: (token: string) => `shared:plan:${token}`,
   sharedCollection: (token: string) => `shared:${token}`,
   planUsers: "plans:users",
+  /** everyone who asked for the verse of the day as a notification */
+  votdUsers: "votd:users",
   /**
    * The verses hung on a reader's own wall.
    *

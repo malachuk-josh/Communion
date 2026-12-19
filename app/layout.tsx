@@ -7,6 +7,7 @@ import Nav from "@/components/Nav";
 import PullToRefresh from "@/components/PullToRefresh";
 import ViewportInsets from "@/lib/viewport";
 import PushPrompt from "@/components/PushPrompt";
+import VotdPrompt from "@/components/VotdPrompt";
 import InstallWatch from "@/components/InstallWatch";
 import Welcome from "@/components/Welcome";
 import OfflineReady from "@/components/OfflineReady";
@@ -103,6 +104,7 @@ export default function RootLayout({
             <ActingAs />
             <Welcome />
             <PushPrompt />
+            <VotdPrompt />
             <InstallWatch />
             <OfflineReady />
           </ReadingProvider>

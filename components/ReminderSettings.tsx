@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import { api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
+import { saveVerseOfDay, turnOnPush } from "@/lib/pushClient";
 
 type PushState =
   | "loading"
@@ -30,8 +31,45 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
 }
 
 export default function ReminderSettings() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [push, setPush] = useState<PushState>("loading");
+  // The verse of the day is a choice kept on the account, unlike the switch
+  // above it, which is this device's. null: no account to keep it on.
+  const [verse, setVerse] = useState<"loading" | "on" | "off" | "busy" | null>("loading");
+
+  useEffect(() => {
+    api<{ verseOfDay: "on" | "off" | "unset" }>("/api/profile")
+      .then((p) => setVerse(p.verseOfDay === "on" ? "on" : "off"))
+      .catch(() => setVerse(null));
+  }, []);
+
+  const verseOn = async () => {
+    setVerse("busy");
+    // it arrives as a notification, so this device has to allow those first
+    const device = await turnOnPush();
+    if (device !== "on") {
+      if (device === "blocked") setPush("blocked");
+      setVerse("off");
+      return;
+    }
+    setPush("on");
+    try {
+      await saveVerseOfDay(true, lang);
+      setVerse("on");
+    } catch {
+      setVerse("off");
+    }
+  };
+
+  const verseOff = async () => {
+    setVerse("busy");
+    try {
+      await saveVerseOfDay(false, lang);
+      setVerse("off");
+    } catch {
+      setVerse("on");
+    }
+  };
 
   useEffect(() => {
     if (!VAPID_PUBLIC) {
@@ -121,6 +159,31 @@ export default function ReminderSettings() {
                   : push === "unavailable"
                     ? t("settings.pushUnavailable")
                     : t("common.loading")}
+            </span>
+          )}
+        </div>
+
+        <div className="pref-row">
+          <span>
+            <Icon name="book" /> {t("discover.votd")}
+            <br />
+            <small className="cal-hint">{t("settings.votdHint")}</small>
+          </span>
+          {verse === "on" ? (
+            <button className="btn btn-sm" onClick={verseOff}>
+              ✓ {t("settings.pushOn")}
+            </button>
+          ) : verse === "off" && (push === "on" || push === "off") ? (
+            <button className="btn btn-sm btn-primary" onClick={verseOn}>
+              {t("settings.pushEnable")}
+            </button>
+          ) : (
+            <span className="cal-hint">
+              {verse === null
+                ? t("settings.votdSignIn")
+                : verse === "off" && push !== "loading" && push !== "busy"
+                  ? t("settings.votdNeedsPush")
+                  : t("common.loading")}
             </span>
           )}
         </div>

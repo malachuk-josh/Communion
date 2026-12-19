@@ -3,6 +3,7 @@ import { getDisplayName, getUserId, nameNotAddress } from "@/lib/auth";
 import { db, keys } from "@/lib/db";
 import { isTrusted } from "@/lib/admin";
 import { pushEnabled } from "@/lib/push";
+import { setVotd, votdState } from "@/lib/votd";
 
 // The reader's name, their reading-reminder hour, and what this deployment can
 // do, so Settings shows accurate state.
@@ -37,6 +38,9 @@ export async function GET(req: Request) {
     planReminder: profile.planReminder === "off" ? "off" : "on",
     planReminderHour: Number(profile.planReminderHour ?? 7),
     pushAvailable: pushEnabled(),
+    // on, off, or never yet answered: the last is what the one-time question
+    // on opening the app looks for (components/VotdPrompt)
+    verseOfDay: votdState(profile),
     // what the menu uses to decide whether the admin tile exists at all
     isAdmin: await isTrusted(userId),
   });
@@ -51,6 +55,9 @@ export async function POST(req: Request) {
     displayName?: string;
     planReminderHour?: number | "off";
     planReminderTz?: string;
+    verseOfDay?: boolean;
+    tz?: string;
+    lang?: string;
   } | null;
   if (!body) {
     return NextResponse.json({ error: "Invalid body" }, { status: 400 });
@@ -80,6 +87,16 @@ export async function POST(req: Request) {
   if (body.planReminderTz !== undefined) {
     updates.planReminderTz = body.planReminderTz.slice(0, 64);
   }
-  await db().hset(keys.user(userId), updates);
+  if (Object.keys(updates).length > 0) {
+    await db().hset(keys.user(userId), updates);
+  }
+  if (typeof body.verseOfDay === "boolean") {
+    await setVotd(
+      userId,
+      body.verseOfDay,
+      typeof body.tz === "string" ? body.tz : undefined,
+      typeof body.lang === "string" ? body.lang : undefined
+    );
+  }
   return NextResponse.json({ ok: true });
 }

@@ -288,6 +288,11 @@ const dictionaries = {
     "settings.pushBlocked": "Blocked in your browser settings — allow notifications for this site to enable.",
     "settings.pushUnsupported": "Not supported here. On iPhone, add Communion to your home screen first, then enable from the app.",
     "settings.pushUnavailable": "Not configured on the server yet.",
+    "settings.votdHint": "One verse each morning, around 8, as a notification on the devices where notifications are on.",
+    "settings.votdSignIn": "Sign in to turn this on.",
+    "settings.votdNeedsPush": "Needs notifications on this device — see above.",
+    "votd.promptBody": "Would you like one verse from Scripture each morning, as a notification on this device?",
+    "votd.promptHint": "It comes around 8. You can turn it off at any time in Settings.",
     "settings.saved": "Saved",
     "settings.about": "About Communion",
     "about.p1":
@@ -1317,6 +1322,11 @@ const dictionaries = {
     "settings.pushBlocked": "Bloqueadas en la configuración del navegador — permite las notificaciones para este sitio.",
     "settings.pushUnsupported": "No compatible aquí. En iPhone, añade Communion a tu pantalla de inicio primero y actívalas desde la app.",
     "settings.pushUnavailable": "Aún no configuradas en el servidor.",
+    "settings.votdHint": "Un versículo cada mañana, hacia las 8, como notificación en los dispositivos que tengan las notificaciones activadas.",
+    "settings.votdSignIn": "Inicia sesión para activarlo.",
+    "settings.votdNeedsPush": "Necesita las notificaciones en este dispositivo — mira arriba.",
+    "votd.promptBody": "¿Quieres recibir un versículo de las Escrituras cada mañana, como notificación en este dispositivo?",
+    "votd.promptHint": "Llega hacia las 8. Puedes desactivarlo cuando quieras en Ajustes.",
     "settings.saved": "Guardado",
     "settings.about": "Acerca de Communion",
     "about.p1":
