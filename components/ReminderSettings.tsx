@@ -39,8 +39,11 @@ export default function ReminderSettings() {
   const [verse, setVerse] = useState<"loading" | "on" | "off" | "busy" | null>("loading");
 
   useEffect(() => {
-    api<{ verseOfDay: "on" | "off" | "unset"; verseOfDayHour: number }>("/api/profile")
+    api<{ verseOfDay: "on" | "off" | "unset"; verseOfDayHour: number; isOwner?: boolean }>(
+      "/api/profile"
+    )
       .then((p) => {
+        setOwner(!!p.isOwner);
         setVerse(p.verseOfDay === "on" ? "on" : "off");
         setVerseHour(p.verseOfDayHour);
       })
@@ -56,6 +59,20 @@ export default function ReminderSettings() {
       await api("/api/profile", { method: "POST", body: { verseOfDayHour: hour } });
     } catch {
       setVerseHour(before); // not saved: show what it still is
+    }
+  };
+
+  // For the owner alone: today's verse sent now to their own devices, to see
+  // a notification arrive without waiting for the morning.
+  const [owner, setOwner] = useState(false);
+  const [test, setTest] = useState<"idle" | "busy" | "sent" | "none" | "failed">("idle");
+  const sendTest = async () => {
+    setTest("busy");
+    try {
+      const res = await api<{ sent: number }>("/api/push/test", { method: "POST" });
+      setTest(res.sent > 0 ? "sent" : "none");
+    } catch {
+      setTest("failed");
     }
   };
 
@@ -215,6 +232,27 @@ export default function ReminderSettings() {
               ))}
             </select>
           </label>
+        )}
+
+        {owner && (
+          <div className="pref-row">
+            <span>
+              <Icon name="send" /> {t("settings.testPush")}
+              <br />
+              <small className="cal-hint">
+                {test === "sent"
+                  ? t("settings.testPushSent")
+                  : test === "none"
+                    ? t("settings.testPushNone")
+                    : test === "failed"
+                      ? t("settings.testPushFailed")
+                      : t("settings.testPushHint")}
+              </small>
+            </span>
+            <button className="btn btn-sm" onClick={sendTest} disabled={test === "busy"}>
+              {t("settings.testPushSend")}
+            </button>
+          </div>
         )}
 
         {/* The reading reminder used to be here, as one hour for every plan

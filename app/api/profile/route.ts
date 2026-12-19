@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getDisplayName, getUserId, nameNotAddress } from "@/lib/auth";
+import { getDisplayName, getRealUserId, getUserId, nameNotAddress } from "@/lib/auth";
 import { db, keys } from "@/lib/db";
-import { isTrusted } from "@/lib/admin";
+import { isOwner, isTrusted } from "@/lib/admin";
 import { pushEnabled } from "@/lib/push";
 import { setVotd, setVotdHour, votdHour, votdState } from "@/lib/votd";
 
@@ -44,6 +44,8 @@ export async function GET(req: Request) {
     verseOfDayHour: votdHour(profile),
     // what the menu uses to decide whether the admin tile exists at all
     isAdmin: await isTrusted(userId),
+    // the owner alone: who may send themself a test notification
+    isOwner: isOwner(await getRealUserId(req)),
   });
 }
 
