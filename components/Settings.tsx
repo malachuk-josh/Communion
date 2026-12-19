@@ -197,6 +197,8 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
         </>
       )}
 
+      <SharePill row />
+
       <nav className="settings-jumps" aria-label={t("settings.title")}>
         {sections.map(([id, key]) => (
           <button key={id} type="button" className="cal-link" onClick={() => jump(id)}>
@@ -386,8 +388,6 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
           <p className="cal-hint">{t("profile.guestHint")}</p>
         )}
       </div>
-
-      <SharePill row />
 
       {/* Last on the page. Leaving is the end of a screen, not the middle of
           one — nobody should meet it on the way to changing their reminder. */}
