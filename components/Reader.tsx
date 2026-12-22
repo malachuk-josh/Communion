@@ -83,6 +83,9 @@ import Concordance from "@/components/Concordance";
 import ReadingSliders from "@/components/ReadingSliders";
 import TypefacePicker from "@/components/TypefacePicker";
 import HangOnWall from "@/components/HangOnWall";
+import VerseSheet, { type StudyDoor } from "@/components/VerseSheet";
+import { HIGHLIGHT_PAINT, highlightKey, useHighlights } from "@/lib/highlights";
+import { signInNeeded, useAccount } from "@/lib/account";
 import MenuMenu from "@/components/MenuMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import { readLocal, writeLocal } from "@/lib/storage";
@@ -381,6 +384,10 @@ export default function Reader({
     end: number;
   } | null>(null);
   const [bmSheetColl, setBmSheetColl] = useState("");
+  // the verses a tap has picked, for the sheet at the foot of the screen
+  const [picked, setPicked] = useState<{ ch: number; verses: number[] } | null>(null);
+  const [marks, paintMarks] = useHighlights();
+  const account = useAccount();
   const [bmSheetMsg, setBmSheetMsg] = useState("");
   /**
    * The bookmark sheet's note while it is being written: null until a key is
@@ -431,10 +438,12 @@ export default function Reader({
   const [foundByClaude, setFoundByClaude] = useState(false);
   /** what Claude said with them, or why there are none */
   const [findNote, setFindNote] = useState("");
-  const { setPosition, panelOpen, setPanelOpen, study } = useReading();
+  const { setPosition, panelOpen, setPanelOpen, study, setStudyMode } = useReading();
   // Ask lives inside Compare, for the people the owner has switched on, and
   // the one pill's lamp says so rather than a second pill joining the row
   const [askStatus, setAskStatus] = useAskStatus(study);
+  // another book, another translation, or the star: what was picked is gone
+  useEffect(() => setPicked(null), [bookNr, translation, study]);
   const sheetRef = useRef<HTMLDivElement>(null);
   /** the "Found in N verses" pill, so closing the concordance returns here */
   const concBtnRef = useRef<HTMLButtonElement>(null);
@@ -2291,6 +2300,31 @@ export default function Reader({
   }
   const studyAt = (ch: number) =>
     study && ch >= studyRange.lo && ch <= studyRange.hi;
+
+  /*
+   * A tap on a verse, outside study mode, picks it: a sheet rises for it
+   * (components/VerseSheet), and tapping another verse of the same chapter
+   * adds that one. In study mode a tap already means a word, and every verse
+   * carries its own chips, so this stays out of the way there.
+   */
+  const pickVerse = (e: React.MouseEvent<HTMLElement>, ch: number) => {
+    const target = e.target as HTMLElement;
+    // a link, a button, a picture: those are their own taps
+    if (target.closest("a, button, img, figure, input, textarea")) return;
+    // dragging over words to select them is not a tap
+    if (window.getSelection()?.toString()) return;
+    const at = target.closest<HTMLElement>("[data-v]")?.dataset.v;
+    if (!at) return;
+    const verse = Number(at.split(":")[1]);
+    if (!Number.isInteger(verse)) return;
+    setPicked((prev) => {
+      if (!prev || prev.ch !== ch) return { ch, verses: [verse] };
+      const verses = prev.verses.includes(verse)
+        ? prev.verses.filter((v) => v !== verse)
+        : [...prev.verses, verse].sort((x, y) => x - y);
+      return verses.length ? { ch, verses } : null;
+    });
+  };
   const proseAt = (ch: number) => !studyAt(ch) && paras !== null;
   const bookNameOf = (nr: number) => {
     const b = getBook(nr);
@@ -2840,6 +2874,7 @@ export default function Reader({
           <article
             key={`${bookNr}-${ch}`}
             className={`scripture${study ? " study" : ""}`}
+            onClick={study ? undefined : (e) => pickVerse(e, ch)}
             style={{
               fontSize: `${pt}pt`,
               WebkitTextStrokeWidth: strokeOf(weight),
@@ -3795,6 +3830,104 @@ export default function Reader({
           </div>
         </div>
       )}
+
+      {/* Highlights and the picked verses, painted by rule rather than by
+          class: the verse is set three ways (lines, prose, study), and all
+          three carry data-v, so one rule reaches whichever is on the page. */}
+      <style>
+        {Object.entries(marks)
+          .filter(([key]) => key.startsWith(`${bookNr}:`))
+          .map(([key, color]) => {
+            const [, c, v] = key.split(":");
+            return `.scripture [data-v="${Number(c)}:${Number(v)}"]{background:${HIGHLIGHT_PAINT[color]};border-radius:4px}`;
+          })
+          .join("")}
+        {picked &&
+          picked.verses
+            .map(
+              (v) =>
+                `.scripture [data-v="${picked.ch}:${v}"]{outline:1.5px solid var(--gold);outline-offset:2px;border-radius:4px}`
+            )
+            .join("")}
+      </style>
+      {picked &&
+        (() => {
+          const { ch, verses: nums } = picked;
+          const rows = (chapters.find((c) => c.ch === ch)?.verses ?? []).filter((v) =>
+            nums.includes(v.verse)
+          );
+          if (rows.length === 0) return null;
+          // "3–5" for a run, "3, 5" for verses apart
+          const runs: string[] = [];
+          for (let i = 0; i < nums.length; i++) {
+            let j = i;
+            while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+            runs.push(j > i ? `${nums[i]}–${nums[j]}` : String(nums[i]));
+            i = j;
+          }
+          const title = `${bookName} ${ch}:${runs.join(", ")}`;
+          const first = nums[0];
+          const keys = nums.map((v) => highlightKey(bookNr, ch, v));
+          const shared = marks[keys[0]];
+          const doors: StudyDoor[] = [];
+          const done = (open: () => void) => () => {
+            setPicked(null);
+            open();
+          };
+          if (ctxOf(ch)) {
+            doors.push({
+              icon: "pin",
+              label: t("reader.context"),
+              open: done(() => setContextOpen(ch)),
+            });
+          }
+          if (henryFor(ch, first) || spurgeonFor(ch, first)) {
+            doors.push({
+              icon: "quote",
+              label: t("reader.commentary"),
+              open: done(() => setHenryOn([ch, first])),
+            });
+          }
+          if (originalsAt(ch, first).length > 0) {
+            doors.push({
+              icon: "letters",
+              label: t("reader.originals"),
+              open: done(() => openVerseRefs(ch, first)),
+            });
+          }
+          doors.push({
+            icon: "books",
+            label: t("reader.compare"),
+            open: done(() => openCompare(ch, first)),
+          });
+          // The Hebrew and Greek, the commentaries and the context load with
+          // study mode, so the way to them from here is to turn it on, at
+          // this verse. It needs an account, as the star does.
+          if (!signInNeeded(account)) {
+            doors.push({
+              icon: "letters",
+              label: t("vsheet.study"),
+              open: done(() => {
+                setHighlightVerse(first);
+                setStudyMode(true);
+              }),
+            });
+          }
+          return (
+            <VerseSheet
+              title={title}
+              where={`${title} · ${transAbbrev}`}
+              text={rows.map((v) => v.text).join(" ")}
+              color={shared && keys.every((k) => marks[k] === shared) ? shared : null}
+              onColor={(color) => paintMarks(keys, color)}
+              onJournal={
+                signInNeeded(account) ? undefined : done(() => openJournal(ch, first))
+              }
+              doors={doors}
+              onClose={() => setPicked(null)}
+            />
+          );
+        })()}
 
       {backStack.length > 0 ? (
         <button type="button" className="glass back-pill" onClick={goBack}>
