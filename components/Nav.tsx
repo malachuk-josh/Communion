@@ -21,7 +21,7 @@ import ThemeToggle from "@/components/ThemeToggle";
  * and the desktop row are written from the same order by hand — if they ever
  * disagree, a swipe would go somewhere the reader cannot see it went.
  */
-const TAB_ORDER = ["/discover", "/menu/journal", "/maps", "/"] as const;
+const TAB_ORDER = ["/discover", "/library", "/menu/journal", "/maps", "/"] as const;
 
 /*
  * What counts as a swipe across the tabs.
@@ -370,6 +370,7 @@ export default function Nav() {
   const isDiscover = pathname.startsWith("/discover") || pathname.startsWith("/bookshelf");
   const isJournal = pathname.startsWith("/menu/journal");
   const isMaps = pathname.startsWith("/maps");
+  const isLibrary = pathname.startsWith("/library");
 
   // The Home button always means the top of the Discover tab. From anywhere
   // else it opens there, whichever tab Home was left on (the new screen starts
@@ -404,6 +405,12 @@ export default function Nav() {
               scroll={false}
             >
               {t("nav.discover")}
+            </Link>
+            <Link
+              href="/library"
+              className={`nav-link${isLibrary ? " active" : ""}`}
+            >
+              {t("nav.library")}
             </Link>
             <Link
               href="/menu/journal"
@@ -500,8 +507,12 @@ export default function Nav() {
           onClick={homeClick}
           scroll={false}
         >
-          <span className="bn-icon"><Icon name="globe" /></span>
+          <span className="bn-icon"><Icon name="sun" /></span>
           <span>{t("nav.discover")}</span>
+        </Link>
+        <Link href="/library" className={isLibrary ? "active" : ""}>
+          <span className="bn-icon"><Icon name="books" /></span>
+          <span>{t("nav.library")}</span>
         </Link>
         <Link
           href="/menu/journal"

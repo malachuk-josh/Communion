@@ -50,6 +50,8 @@ import {
 import { readLocal, writeLocal } from "@/lib/storage";
 import { JOURNAL_TABS } from "@/lib/menuItems";
 import { SITE_URL } from "@/lib/site";
+import MyPrayers from "@/components/MyPrayers";
+import HighlightList from "@/components/HighlightList";
 
 /** The toggles, in the order the row shows them — see lib/menuItems. */
 type Tab = (typeof JOURNAL_TABS)[number];
@@ -913,7 +915,8 @@ export default function Journal() {
     };
   }, [plans, custom]);
 
-  const counts: Record<Tab, number> = {
+  // the prayer list keeps its own count, inside itself
+  const counts: Partial<Record<Tab, number>> & { plans: number } = {
     bookmarks: Object.keys(bookmarks).length,
     notes: notes.length,
     plans: planRows.going.length + planRows.finished.length,
@@ -1004,6 +1007,7 @@ export default function Journal() {
     { id: "bookmarks", icon: "bookmark", key: "journal.bookmarks" },
     { id: "notes", icon: "note", key: "journal.notes" },
     { id: "plans", icon: "plan", key: "journal.plans" },
+    { id: "prayer", icon: "prayer", key: "journal.prayer" },
   ];
 
   return (
@@ -1028,7 +1032,9 @@ export default function Journal() {
             <Icon name={entry.icon} />
             <span className="jr-tab-label">
               {t(entry.key)}
-              <span className="jr-count">{counts[entry.id]}</span>
+              {counts[entry.id] !== undefined && (
+                <span className="jr-count">{counts[entry.id]}</span>
+              )}
             </span>
           </button>
         ))}
@@ -1037,6 +1043,15 @@ export default function Journal() {
       {/* everything under the tab row, which is what moves when a swipe
           changes the tab (components/Nav) */}
       <div className="tab-pane">
+      {/* What the reader is praying for, and what was answered. It sat under
+          the verses on their wall; it is kept here, with the rest of what
+          they have written. Highlights follow it: the other marks they make. */}
+      {tab === "prayer" && (
+        <>
+          <MyPrayers />
+          <HighlightList />
+        </>
+      )}
       {tab === "notes" &&
         (noteBooks.length === 0 ? (
           <Empty message={t("journal.noNotes")} href="/" cta={t("journal.openWord")} />

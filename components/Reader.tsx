@@ -86,6 +86,7 @@ import HangOnWall from "@/components/HangOnWall";
 import VerseSheet, { type StudyDoor } from "@/components/VerseSheet";
 import { HIGHLIGHT_PAINT, highlightKey, useHighlights } from "@/lib/highlights";
 import { signInNeeded, useAccount } from "@/lib/account";
+import { markReadToday } from "@/lib/readingDays";
 import MenuMenu from "@/components/MenuMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import { readLocal, writeLocal } from "@/lib/storage";
@@ -442,6 +443,8 @@ export default function Reader({
   // Ask lives inside Compare, for the people the owner has switched on, and
   // the one pill's lamp says so rather than a second pill joining the row
   const [askStatus, setAskStatus] = useAskStatus(study);
+  // opening The Word is a day in it, for the week of marks on Today
+  useEffect(() => markReadToday(), []);
   // another book, another translation, or the star: what was picked is gone
   useEffect(() => setPicked(null), [bookNr, translation, study]);
   const sheetRef = useRef<HTMLDivElement>(null);

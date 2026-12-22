@@ -38,6 +38,7 @@ import Settings from "@/components/Settings";
 import { HOME_TAB_EVENT, HOME_TABS } from "@/lib/menuItems";
 import { jumpToTop, scrollToY } from "@/lib/scroller";
 import SharePill from "@/components/SharePill";
+import Today from "@/components/Today";
 import {
   isCustomPlanId,
   type CustomPlanRow,
@@ -81,7 +82,9 @@ export default function Discover() {
     // names it is the one thing this link exists to serve — testing only
     // against PLANS made every custom plan's 7am push land nowhere.
     if (wanted && (PLANS.some((p) => p.id === wanted) || isCustomPlanId(wanted))) {
-      setOpenPlan(wanted);
+      // the plans live in the Library now; a reminder's link follows them
+      window.location.replace(`/library?plan=${encodeURIComponent(wanted)}`);
+      return;
       // A reminder tapped at seven in the morning has to land on the plan,
       // and the plans live under Scripture. Whichever toggle this reader was
       // last on, arriving by deep link is arriving somewhere specific — so
@@ -173,23 +176,16 @@ export default function Discover() {
           <WallSignIn />
         ) : (
           <>
+            {/* the prayer list that sat under the verses is in the Journal
+                now, on a tab of its own */}
             <MyWall />
-            {/* under the verses: what the reader is praying about, which is
-                theirs alone in the same way the wall is */}
-            <MyPrayers />
           </>
         )
       ) : (
         <>
-          <VerseOfDay />
-          <TopicsSection />
-          {/* the books, above the plans: reading materials sit together, and
-              the covers are seen before the long list of plans */}
-          <Bookshelf />
-          {/* the Picture Bible: its stories, and the way to the gallery */}
-          <PictureShelf />
-          <PlansSection open={openPlan} />
-          {/* at the foot of Home, under everything there is to read */}
+          {/* Today. What there is to read — the books, the plans, the
+              topics, the pictures — has a tab of its own (components/Library). */}
+          <Today />
           <SharePill row />
         </>
       )}
@@ -266,7 +262,7 @@ function VerseOfDay() {
   );
 }
 
-function TopicsSection() {
+export function TopicsSection() {
   const { lang, t } = useI18n();
   const [open, setOpen] = useState<Topic | null>(null);
 
@@ -320,7 +316,7 @@ function TopicsSection() {
   );
 }
 
-function PlansSection({ open }: { open: string | null }) {
+export function PlansSection({ open }: { open: string | null }) {
   const { lang, t } = useI18n();
   const [progress, setProgress] = useState<Record<string, number>>({});
   // the handlers need what progress is *now*, not what it was when they were
