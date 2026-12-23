@@ -27,6 +27,8 @@ import Icon from "@/components/Icon";
 import PlaceCard, { type TappedPlace } from "@/components/PlaceCard";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { load } from "@/lib/mapData";
+import MapPicture from "@/components/MapPicture";
+import type { MapPictureAsk } from "@/lib/mapPicture";
 
 export interface Place {
   /** the name as the reader knows it */
@@ -1836,19 +1838,6 @@ export function MapViewer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view !== null, about !== null]);
 
-  /** A step of zoom about the middle, for a mouse and for a keyboard. */
-  const step = (factor: number) => {
-    stopGlide();
-    settling.current = null;
-    const v = viewRef.current;
-    const { min, max } = limits.current;
-    const w = Math.min(max, Math.max(min, v[2] * factor));
-    const h = (w * v[3]) / v[2];
-    setView(
-      clamp([v[0] + (v[2] - w) / 2, v[1] + (v[3] - h) / 2, w, h], base, limits.current)
-    );
-  };
-
   // back to the opening view, fitted to the words as they now are: above
   // them if they are open, to the whole stage if they have been folded
   const reset = () => {
@@ -1858,8 +1847,28 @@ export function MapViewer({
     if (el) setView(opening(el));
   };
 
+  // Share: the map on the glass, with the name it is under here
+  const [picture, setPicture] = useState<MapPictureAsk | null>(null);
+  const sharePicture = () => {
+    const svg = boxRef.current?.querySelector<SVGSVGElement>("svg.mp-svg");
+    const full = boxRef.current?.closest<HTMLElement>(".map-full");
+    if (!svg || !full) return;
+    const page = getComputedStyle(full);
+    const head = full.querySelector(".mp-era");
+    const sub = full.querySelector(".mp-journey");
+    setPicture({
+      svg,
+      title: head?.textContent?.trim() || "Communion",
+      subtitle: sub?.textContent?.trim() || undefined,
+      ground: page.backgroundColor,
+      ink: head ? getComputedStyle(head).color : page.color,
+      accent: sub ? getComputedStyle(sub).color : page.color,
+    });
+  };
+
   return (
     <div className="map-full">
+      {picture && <MapPicture ask={picture} onClose={() => setPicture(null)} />}
       <div className="map-full-bar">
         <div className="map-full-title">
           {title !== undefined ? (
@@ -1879,22 +1888,8 @@ export function MapViewer({
           )}
         </div>
         <div className="map-full-tools">
-          <button
-            type="button"
-            className="lex-close"
-            onClick={() => step(1 / 0.6)}
-            aria-label={t("map.zoomOut")}
-          >
-            −
-          </button>
-          <button
-            type="button"
-            className="lex-close"
-            onClick={() => step(0.6)}
-            aria-label={t("map.zoomIn")}
-          >
-            +
-          </button>
+          {/* The − and + that stood here are gone: a pinch zooms, a wheel
+              does, and the globe puts the map back. */}
           <button
             type="button"
             className="lex-close"
@@ -1902,6 +1897,16 @@ export function MapViewer({
             aria-label={resetLabel ?? t("map.reset")}
           >
             <Icon name="globe" />
+          </button>
+          {/* the map as it is framed now, as a picture to save or send */}
+          <button
+            type="button"
+            className="lex-close"
+            onClick={sharePicture}
+            aria-label={t("vpic.title")}
+            title={t("vpic.title")}
+          >
+            <Icon name="share" />
           </button>
           <button
             type="button"

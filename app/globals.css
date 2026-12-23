@@ -3392,13 +3392,28 @@ mark {
   flex: 0 0 auto;
 }
 
+/* Three buttons, and each one is a way out or a way back: large enough for
+   a thumb, and filled so they stand off the bar instead of being outlines
+   on it. */
+.map-full-tools {
+  gap: 10px;
+}
+
 .map-full-tools .lex-close {
-  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent);
 }
 
 .map-full-tools svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 /*
@@ -9506,4 +9521,15 @@ button.compare-pick:last-child {
 .vpic-text {
   display: block;
   margin: 12px auto 0;
+}
+
+/* a map as a picture (components/MapPicture): over the full-screen map */
+.modal-overlay.over-map {
+  z-index: 90;
+}
+
+.mpic-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 52vh;
 }
