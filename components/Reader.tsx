@@ -93,6 +93,7 @@ import {
 } from "@/lib/highlights";
 import { signInNeeded, useAccount } from "@/lib/account";
 import { markReadToday } from "@/lib/readingDays";
+import { VERSE_LINES_CHANGED, readVerseLines } from "@/lib/verseLines";
 import MenuMenu from "@/components/MenuMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import { readLocal, writeLocal } from "@/lib/storage";
@@ -450,11 +451,6 @@ export default function Reader({
   const { setPosition, panelOpen, setPanelOpen, study, setStudyMode } = useReading();
   // Ask lives inside Compare, for the people the owner has switched on, and
   // the one pill's lamp says so rather than a second pill joining the row
-  const [askStatus, setAskStatus] = useAskStatus(study);
-  // opening The Word is a day in it, for the week of marks on Today
-  useEffect(() => markReadToday(), []);
-  // another book, another translation, or the star: what was picked is gone
-  useEffect(() => setPicked(null), [bookNr, translation, study]);
   /*
    * The context, the commentaries and the Hebrew and Greek used to load with
    * study mode alone. The card offers them out of study mode as well, so they
@@ -465,6 +461,19 @@ export default function Reader({
     if (picked) setDeepOn(true);
   }, [picked]);
   const deepData = study || deepOn;
+  const [askStatus, setAskStatus] = useAskStatus(true); // the side panel's search wants it before any verse is picked
+  // a verse to a line or paragraphs: the reader's choice, heard when it changes
+  const [verseLines, setVerseLines] = useState(false);
+  useEffect(() => {
+    const read = () => setVerseLines(readVerseLines());
+    read();
+    window.addEventListener(VERSE_LINES_CHANGED, read);
+    return () => window.removeEventListener(VERSE_LINES_CHANGED, read);
+  }, []);
+  // opening The Word is a day in it, for the week of marks on Today
+  useEffect(() => markReadToday(), []);
+  // another book, another translation, or the star: what was picked is gone
+  useEffect(() => setPicked(null), [bookNr, translation, study]);
   const sheetRef = useRef<HTMLDivElement>(null);
   /** the "Found in N verses" pill, so closing the concordance returns here */
   const concBtnRef = useRef<HTMLButtonElement>(null);
@@ -1226,7 +1235,7 @@ export default function Reader({
    * downloading half a megabyte of it would buy a Spanish reader nothing.
    */
   useEffect(() => {
-    if (!study || translation === "kjv") return;
+    if (!deepData || translation === "kjv") return;
     let cancelled = false;
     setGloss(null);
     fetch(`/gloss/${bookNr}.json`)
@@ -1242,11 +1251,11 @@ export default function Reader({
     return () => {
       cancelled = true;
     };
-  }, [study, translation, bookNr]);
+  }, [deepData, translation, bookNr]);
 
   // the same vocabulary serves every book, so it is fetched once
   useEffect(() => {
-    if (!study || translation === "kjv" || glossVocab) return;
+    if (!deepData || translation === "kjv" || glossVocab) return;
     if (!aligned) return; // English words only; see the note above
     let cancelled = false;
     fetch("/gloss/vocab.json")
@@ -1260,7 +1269,7 @@ export default function Reader({
     return () => {
       cancelled = true;
     };
-  }, [study, translation, glossVocab]);
+  }, [deepData, translation, glossVocab]);
 
   // chapter context (practical + spiritual), one static file per book
   useEffect(() => {
@@ -2410,7 +2419,8 @@ export default function Reader({
       return verses.length ? { ch, verses } : null;
     });
   };
-  const proseAt = (ch: number) => !studyAt(ch) && paras !== null;
+  // paragraphs, unless the reader asked for a verse to a line (Settings)
+  const proseAt = (ch: number) => !studyAt(ch) && paras !== null && !verseLines;
   const bookNameOf = (nr: number) => {
     const b = getBook(nr);
     return b ? (lang === "es" ? b.es : b.en) : "";

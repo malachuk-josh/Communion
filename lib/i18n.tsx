@@ -67,6 +67,8 @@ const dictionaries = {
     "settings.previewRef": "John 1:1",
     "settings.you": "You",
     "settings.appearance": "Appearance",
+    "settings.verseLines": "One verse to a line",
+    "settings.verseLinesHint": "Sets each verse on a line of its own in The Word, in place of paragraphs.",
     "settings.offlineHint": "Download the Bible and the books to this device, to read without a connection.",
     "settings.offlineOpen": "Downloads",
     "settings.preferences": "Preferences",
@@ -347,8 +349,8 @@ const dictionaries = {
     "about.tourTitle": "A tour, in thirteen screens",
     "about.tourReader": "The Word",
     "about.tourReaderDesc": "Scripture set like a book, reading on from chapter into chapter.",
-    "about.tourStudy": "Study mode",
-    "about.tourStudyDesc": "Tap the star and every verse opens its own row of tools.",
+    "about.tourStudy": "The verse card",
+    "about.tourStudyDesc": "Tap any verse and a card opens with its tools.",
     "about.tourLexicon": "The word behind the word",
     "about.tourLexiconDesc": "Tap anything underlined for the Hebrew or Greek behind it.",
     "about.tourConcordance": "The concordance",
@@ -365,9 +367,9 @@ const dictionaries = {
     "about.tourAiSearch": "Illuminated Search",
     "about.tourAiSearchDesc": "Search by what’s on your heart, not only the words you remember. Describe it — “when I can’t sleep for worry” — and the passages that speak to it come to you, in your own translation.",
     "about.tourPathLabel": "Find it",
-    "about.tourScholarsPath": "The Word › tap ✦ › Commentary, under any verse › pick a scholar",
-    "about.tourAskVersePath": "The Word › tap ✦ › Compare, under any verse › Ask about this verse",
-    "about.tourAiSearchPath": "The Word › tap ✦ › the tab on the right edge › Illuminated Search, at the top",
+    "about.tourScholarsPath": "The Word › tap a verse › Commentary › pick a scholar",
+    "about.tourAskVersePath": "The Word › tap a verse › Compare › Ask about this verse",
+    "about.tourAiSearchPath": "The Word › the tab on the right edge › Illuminated Search, at the top",
     "about.tourMaps": "Maps in context",
     "about.tourMapsDesc":
       "Where the chapter happened, and the places it names — tap one to find its verse.",
@@ -384,7 +386,7 @@ const dictionaries = {
     "about.how1":
       "Read daily — the verse of the day on Home and a reading plan in your Journal keep Scripture in your rhythm.",
     "about.how2":
-      "Read slowly — tap the star for study mode, and follow a word back to the Hebrew or Greek behind it.",
+      "Read slowly — tap a verse for its tools, and follow a word back to the Hebrew or Greek behind it.",
     "about.how3":
       "Keep what you find — bookmark a verse, write a note under it, and file it in a collection.",
     "about.how4":
@@ -393,9 +395,9 @@ const dictionaries = {
       "Let each plan remind you — a morning plan and an evening one can each ask at their own hour.",
     "about.how6":
       "Take it with you — download Scripture and the study tools in Settings, and read with no signal at all.",
-    "about.studyTitle": "Study mode, and what it opens",
+    "about.studyTitle": "Tap a verse, and what it opens",
     "about.studyIntro":
-      "Signed in, tap the star in the header while you are reading and the chapter opens out a verse at a time, each with its own row of tools. Tap it again and the reading closes back to plain text. Study mode needs an account because everything it keeps is saved to one.",
+      "Tap any verse while you are reading and a card opens for it: highlight it, share it, open its Hebrew or Greek, its context, commentary and cross-references. Tap more verses to add them. What you keep — highlights, notes, collections — is saved to your account, so those need you signed in.",
     "about.study1": "Underlined words — tap one and a sheet opens on the Hebrew or Greek behind it: the word itself, its grammar, the Strong's entry and its King James usage, with a second tab holding the fuller Brown-Driver-Briggs or Abbott-Smith entry.",
     "about.study2": "The concordance — the sheet says how many verses carry that original and opens them beside the text, each quoted with the word marked, and the Septuagint alongside where the word is Greek. The commonest words list the first 250 of them.",
     "about.study3": "Cross-references — the passages Scripture ties to this one. Tap one to go, and a pill waits to bring you back.",
@@ -415,11 +417,11 @@ const dictionaries = {
     "about.aiIntro":
       "Illumination is Communion’s AI study companion, powered by Claude, an AI made by Anthropic. Every signed-in account has 10 questions a day, shared between the three places it appears, and they come back at midnight UTC:",
     "about.ai1":
-      "Ask about a verse — in study mode, Compare carries a lamp, and under the translations is room to ask about the verse: what it means, its setting, why the translations differ.",
+      "Ask about a verse — on a verse’s card, Compare carries a lamp, and under the translations is room to ask about the verse: what it means, its setting, why the translations differ.",
     "about.ai2":
       "Ask the scholars — in Commentary, choose one of seven teachers of the church, from Augustine to Spurgeon, and ask him about the passage. The answers are Claude writing in his manner, never his own words. Where the app has his commentary on the passage — Henry on every book, Spurgeon on the Psalms — the answer is drawn from it; the others answer from what Claude learned of them. The About pill beside each name says who he was.",
     "about.ai3":
-      "Find verses by describing them — in study mode, in the search in The Word’s side panel, switch to Illuminated Search and describe what you are looking for, like “when I can’t sleep for worrying”. Claude names the passages; the words you see are the app’s own, in the translation you are reading.",
+      "Find verses by describing them — in the search in The Word’s side panel, switch to Illuminated Search and describe what you are looking for, like “when I can’t sleep for worrying”. Claude names the passages; the words you see are the app’s own, in the translation you are reading.",
     "about.aiHow":
       "Each answer is written fresh. With a question about a verse, Claude is given the question, the conversation so far and the verse’s reference — and its wording too, for translations in the public domain such as the King James — with instructions to stay with the passage, ground what it says in Scripture, keep it short, say so when something is uncertain, and never invent a quotation or a source. The wording of licensed translations such as the ESV and NIV is never sent.",
     "about.aiLimits":
@@ -792,7 +794,7 @@ const dictionaries = {
     "reader.bookmarkToggle": "Bookmark this verse",
     "reader.bmThrough": "Through",
     "reader.bmThisVerse": "This verse only",
-    "reader.bookmarksEmpty": "No bookmarks yet — in Study Mode, tap Journal under any verse and keep it with the bookmark at the top.",
+    "reader.bookmarksEmpty": "No highlights yet — tap any verse and choose a colour.",
     "reader.removeBookmark": "Remove bookmark",
     "reader.removeBookmarkConfirm": "Remove the bookmark on {ref}?",
     "reader.backTo": "Back to {ref}",
@@ -1047,9 +1049,9 @@ const dictionaries = {
     "common.loading": "Loading…",
     "admin.denied": "Nothing here.",
     "auth.signIn": "Sign in",
-    "study.gateTitle": "Study mode needs an account",
+    "study.gateTitle": "Keeping things needs an account",
     "study.gateBody":
-      "What you keep in study mode — bookmarks, notes, collections — is saved to your account, so it is on every device and is never lost with this browser. Sign in to open it.",
+      "What you keep — highlights, notes, collections — is saved to your account, so it is on every device and is never lost with this browser. Sign in to open it.",
     "study.gateHint": "Reading needs no account.",
     "account.deleteTitle": "Delete your account",
     "account.deleteLede": "This removes you and everything you have written here. It cannot be undone.",
@@ -1156,6 +1158,8 @@ const dictionaries = {
     "settings.previewRef": "Juan 1:1",
     "settings.you": "Tú",
     "settings.appearance": "Apariencia",
+    "settings.verseLines": "Un versículo por línea",
+    "settings.verseLinesHint": "Pone cada versículo en su propia línea en La Palabra, en lugar de párrafos.",
     "settings.offlineHint": "Descarga la Biblia y los libros a este dispositivo, para leer sin conexión.",
     "settings.offlineOpen": "Descargas",
     "settings.preferences": "Preferencias",
@@ -1438,8 +1442,8 @@ const dictionaries = {
     "about.tourTitle": "Un recorrido en trece pantallas",
     "about.tourReader": "La Palabra",
     "about.tourReaderDesc": "La Escritura compuesta como un libro: la lectura sigue de capítulo en capítulo.",
-    "about.tourStudy": "Modo estudio",
-    "about.tourStudyDesc": "Toca la estrella y cada versículo abre su propia fila de herramientas.",
+    "about.tourStudy": "La tarjeta del versículo",
+    "about.tourStudyDesc": "Toca cualquier versículo y se abre una tarjeta con sus herramientas.",
     "about.tourLexicon": "La palabra detrás de la palabra",
     "about.tourLexiconDesc": "Toca lo subrayado y verás el hebreo o el griego que hay detrás.",
     "about.tourConcordance": "La concordancia",
@@ -1456,9 +1460,9 @@ const dictionaries = {
     "about.tourAiSearch": "Búsqueda iluminada",
     "about.tourAiSearchDesc": "Busca por lo que llevas en el corazón, no solo por las palabras que recuerdas. Descríbelo —«cuando la preocupación no me deja dormir»— y los pasajes que le hablan llegan a ti, en tu propia traducción.",
     "about.tourPathLabel": "Dónde",
-    "about.tourScholarsPath": "La Palabra › toca ✦ › Comentario, bajo cualquier versículo › elige un erudito",
-    "about.tourAskVersePath": "La Palabra › toca ✦ › Comparar, bajo cualquier versículo › Pregunta sobre este versículo",
-    "about.tourAiSearchPath": "La Palabra › toca ✦ › la pestaña del borde derecho › Búsqueda iluminada, arriba del todo",
+    "about.tourScholarsPath": "La Palabra › toca un versículo › Comentario › elige un erudito",
+    "about.tourAskVersePath": "La Palabra › toca un versículo › Comparar › Pregunta sobre este versículo",
+    "about.tourAiSearchPath": "La Palabra › la pestaña del borde derecho › Búsqueda iluminada, arriba del todo",
     "about.tourMaps": "Mapas en contexto",
     "about.tourMapsDesc":
       "Dónde sucedió el capítulo y los lugares que nombra: toca uno para ir a su versículo.",
@@ -1476,7 +1480,7 @@ const dictionaries = {
     "about.how1":
       "Lee a diario: el versículo del día en Inicio y un plan de lectura en tu Diario mantienen la Escritura en tu ritmo.",
     "about.how2":
-      "Lee despacio: toca la estrella para el modo estudio y sigue una palabra hasta el hebreo o el griego que hay detrás.",
+      "Lee despacio: toca un versículo para abrir sus herramientas y sigue una palabra hasta el hebreo o el griego que hay detrás.",
     "about.how3":
       "Guarda lo que encuentras: marca un versículo, escribe una nota debajo y archívalo en una colección.",
     "about.how4":
@@ -1485,9 +1489,9 @@ const dictionaries = {
       "Deja que cada plan te lo recuerde: uno de la mañana y otro de la noche pueden pedírtelo cada uno a su hora.",
     "about.how6":
       "Llévala contigo: descarga la Escritura y las herramientas de estudio en Configuración, y lee sin ninguna señal.",
-    "about.studyTitle": "El modo estudio y lo que abre",
+    "about.studyTitle": "Toca un versículo, y lo que abre",
     "about.studyIntro":
-      "Con la sesión iniciada, toca la estrella en la cabecera mientras lees y el capítulo se abre versículo por versículo, cada uno con su propia fila de herramientas. Tócala otra vez y la lectura vuelve al texto sencillo. El modo estudio necesita una cuenta porque todo lo que guarda se guarda en ella.",
+      "Toca cualquier versículo mientras lees y se abre su tarjeta: resáltalo, compártelo, abre su hebreo o griego, su contexto, comentario y referencias cruzadas. Toca más versículos para añadirlos. Lo que guardas — resaltados, notas, colecciones — se guarda en tu cuenta, así que para eso necesitas iniciar sesión.",
     "about.study1": "Palabras subrayadas: toca una y se abre una ficha con el hebreo o el griego que hay detrás — la palabra misma, su gramática, la entrada de Strong y su uso en la King James, con una segunda pestaña que guarda la entrada ampliada de Brown-Driver-Briggs o Abbott-Smith.",
     "about.study2": "La concordancia: la ficha dice en cuántos versículos aparece ese original y los abre junto al texto, cada uno citado con la palabra resaltada, y la Septuaginta al lado cuando la palabra es griega. Las palabras más comunes muestran los primeros 250.",
     "about.study3": "Referencias cruzadas: los pasajes que la Escritura ata a este. Toca uno para ir, y un botón te espera para volver.",
@@ -1507,11 +1511,11 @@ const dictionaries = {
     "about.aiIntro":
       "Iluminación es el compañero de estudio con IA de Communion, impulsado por Claude, una IA creada por Anthropic. Cada cuenta con sesión iniciada tiene 10 preguntas al día, compartidas entre los tres lugares donde aparece, y se renuevan a medianoche UTC:",
     "about.ai1":
-      "Preguntar sobre un versículo — en el modo estudio, Comparar lleva una lámpara, y debajo de las traducciones hay lugar para preguntar sobre el versículo: qué significa, su contexto, por qué difieren las traducciones.",
+      "Preguntar sobre un versículo — en la tarjeta de un versículo, Comparar lleva una lámpara, y debajo de las traducciones hay lugar para preguntar sobre el versículo: qué significa, su contexto, por qué difieren las traducciones.",
     "about.ai2":
       "Preguntar a los eruditos — en Comentario, elige a uno de siete maestros de la iglesia, de Agustín a Spurgeon, y pregúntale sobre el pasaje. Las respuestas son de Claude, escritas a su manera, nunca palabras suyas. Cuando la app tiene su comentario del pasaje —Henry en todos los libros, Spurgeon en los Salmos—, la respuesta parte de él; los demás responden con lo que Claude aprendió de ellos. El botón Acerca de junto a cada nombre cuenta quién fue.",
     "about.ai3":
-      "Encontrar versículos describiéndolos — en el modo estudio, en la búsqueda del panel lateral de La Palabra, cambia a Búsqueda iluminada y describe lo que buscas, como «cuando la preocupación no me deja dormir». Claude indica los pasajes; las palabras que ves son las de la app, en la traducción que estás leyendo.",
+      "Encontrar versículos describiéndolos — en la búsqueda del panel lateral de La Palabra, cambia a Búsqueda iluminada y describe lo que buscas, como «cuando la preocupación no me deja dormir». Claude indica los pasajes; las palabras que ves son las de la app, en la traducción que estás leyendo.",
     "about.aiHow":
       "Cada respuesta se escribe de nuevo. Con una pregunta sobre un versículo, Claude recibe la pregunta, la conversación hasta ese momento y la referencia del versículo —y también su texto, en las traducciones de dominio público como la King James o la Reina Valera 1909—, con instrucciones de ceñirse al pasaje, fundar en la Escritura lo que dice, ser breve, decirlo cuando algo es incierto y no inventar nunca una cita ni una fuente. El texto de las traducciones con licencia, como la ESV y la NIV, nunca se envía.",
     "about.aiLimits":
@@ -1884,7 +1888,7 @@ const dictionaries = {
     "reader.bookmarkToggle": "Marcar este versículo",
     "reader.bmThrough": "Hasta",
     "reader.bmThisVerse": "Solo este versículo",
-    "reader.bookmarksEmpty": "Aún no hay marcadores — en modo estudio, toca Diario bajo cualquier versículo y guárdalo con el marcador de arriba.",
+    "reader.bookmarksEmpty": "Aún no hay resaltados — toca cualquier versículo y elige un color.",
     "reader.removeBookmark": "Quitar marcador",
     "reader.removeBookmarkConfirm": "¿Quitar el marcador de {ref}?",
     "reader.backTo": "Volver a {ref}",
@@ -2139,9 +2143,9 @@ const dictionaries = {
     "common.loading": "Cargando…",
     "admin.denied": "Aquí no hay nada.",
     "auth.signIn": "Iniciar sesión",
-    "study.gateTitle": "El modo estudio necesita una cuenta",
+    "study.gateTitle": "Para guardar hace falta una cuenta",
     "study.gateBody":
-      "Lo que guardas en el modo estudio — marcadores, notas, colecciones — se guarda en tu cuenta, así está en todos tus dispositivos y no se pierde con este navegador. Inicia sesión para abrirlo.",
+      "Lo que guardas — resaltados, notas, colecciones — se guarda en tu cuenta, así está en todos tus dispositivos y no se pierde con este navegador. Inicia sesión para abrirlo.",
     "study.gateHint": "Para leer no hace falta cuenta.",
     "account.deleteTitle": "Eliminar tu cuenta",
     "account.deleteLede": "Esto te elimina a ti y todo lo que has escrito aquí. No se puede deshacer.",
