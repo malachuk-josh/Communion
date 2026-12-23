@@ -9665,6 +9665,12 @@ button.compare-pick:last-child {
   background: color-mix(in srgb, var(--gold) 14%, transparent);
 }
 
+input.one-slider {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 .one-slider {
   -webkit-appearance: none;
   appearance: none;

@@ -142,7 +142,7 @@ export default function Atlas() {
         {atlas && tab === "timeline" && <Timeline atlas={atlas} open={open} />}
       </div>
 
-      {/* Preview of an idea: Maps is one map, with the ages and journeys as
+      {/* Maps is one map, with the ages and journeys as
           things laid over it. A journey or an age asked for opens on it; a
           place or a chapter still has its own map; the lists are behind
           ?list=1. */}

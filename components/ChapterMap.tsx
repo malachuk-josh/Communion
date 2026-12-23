@@ -212,6 +212,23 @@ export interface Base {
   }[];
 }
 
+/**
+ * A closer drawing of part of a base window, already in that window's units
+ * (components/OneMap): laid over the ground when the reader has come in far
+ * enough for the difference to show.
+ */
+export interface Patch {
+  id: string;
+  /** where it lies on the base: [x, y, w, h] */
+  rect: View;
+  land: string[];
+  lakes: string[];
+  rivers: string[];
+  sites: Base["sites"];
+  /** its own kinds of ground, drawn finer than the base's */
+  terrain: { n: string; k: string; d: string[] }[];
+}
+
 export interface Region {
   en: string;
   es: string;
@@ -517,8 +534,11 @@ function MapArt({
   modern = null,
   layer = null,
   onTrail,
+  patch = null,
 }: {
   base: Base;
+  /** the closer drawing under the reader's eye, on the one map */
+  patch?: Patch | null;
   data: ChapterMapData;
   /** an era's realms, journeys and story (components/AtlasMap) */
   layer?: EraLayer | null;
@@ -1027,6 +1047,20 @@ function MapArt({
     return { laid, named, grounds, sites, badges, countries, cities };
   }, [data.places, data.route, regions, base.terrain, base.sites, lang, vx, vy, vw, vh, px, spacing, crowd, cover, glance, modern]);
 
+  const realmPaths = (layer?.realms ?? []).map((r) => {
+    const glow = !!layer?.glow?.includes(r.id);
+    const dim = !glow && !!layer?.glow?.length;
+    return (
+      <path
+        key={r.id}
+        d={r.d}
+        className={`mp-realm t${r.tone}${r.sub ? " sub" : ""}${glow ? " glow" : ""}${dim ? " dim" : ""}`}
+        strokeWidth={px * (glow ? 1.8 : 1.1)}
+        strokeDasharray={glow ? undefined : `${px * 5} ${px * 3.5}`}
+      />
+    );
+  });
+
   return (
     <svg
       ref={svgRef}
@@ -1066,19 +1100,7 @@ function MapArt({
             </clipPath>
           </defs>
           <g clipPath={`url(#${uid}c)`} className="mp-realms" aria-hidden>
-            {layer.realms.map((r) => {
-              const glow = !!layer.glow?.includes(r.id);
-              const dim = !glow && !!layer.glow?.length;
-              return (
-                <path
-                  key={r.id}
-                  d={r.d}
-                  className={`mp-realm t${r.tone}${r.sub ? " sub" : ""}${glow ? " glow" : ""}${dim ? " dim" : ""}`}
-                  strokeWidth={px * (glow ? 1.8 : 1.1)}
-                  strokeDasharray={glow ? undefined : `${px * 5} ${px * 3.5}`}
-                />
-              );
-            })}
+            {realmPaths}
           </g>
         </>
       )}
@@ -1103,6 +1125,68 @@ function MapArt({
       {base.lakes.map((d, i) => (
         <path key={`w${i}`} d={d} className="mp-lake" />
       ))}
+      {/* The closer drawing, over the part of the ground it is of: its own
+          sea, coast, hills and rivers, cut a hair inside its edges so the
+          line where its land was cut off is not drawn as a coast. */}
+      {patch && (
+        <>
+          <defs>
+            <clipPath id={`${uid}pr`}>
+              <rect
+                x={patch.rect[0] + px}
+                y={patch.rect[1] + px}
+                width={Math.max(0, patch.rect[2] - px * 2)}
+                height={Math.max(0, patch.rect[3] - px * 2)}
+              />
+            </clipPath>
+            <clipPath id={`${uid}pl`}>
+              {patch.land.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${uid}pr)`} className="mp-patch">
+            <rect
+              x={patch.rect[0]}
+              y={patch.rect[1]}
+              width={patch.rect[2]}
+              height={patch.rect[3]}
+              className="mp-sea"
+            />
+            {patch.land.map((d, i) => (
+              <path key={`pl${i}`} d={d} className="mp-land" />
+            ))}
+            <g clipPath={`url(#${uid}pl)`}>
+              {patch.terrain.map((t) =>
+                t.d.map((d, i) => (
+                  <path key={`pt${t.n}${i}`} d={d} className={`mp-ground mp-${t.k}`} />
+                ))
+              )}
+              {layer && layer.realms.length > 0 && !modern && (
+                <g className="mp-realms" aria-hidden>
+                  {realmPaths}
+                </g>
+              )}
+            </g>
+            <image
+              href={`/maps/relief/${patch.id}.webp`}
+              x={patch.rect[0]}
+              y={patch.rect[1]}
+              width={patch.rect[2]}
+              height={patch.rect[3]}
+              preserveAspectRatio="none"
+              className="mp-relief"
+              aria-hidden
+            />
+            {patch.rivers.map((d, i) => (
+              <path key={`pv${i}`} d={d} className="mp-river" />
+            ))}
+            {patch.lakes.map((d, i) => (
+              <path key={`pw${i}`} d={d} className="mp-lake" />
+            ))}
+          </g>
+        </>
+      )}
 
       {/* today's borders, settled and dashed, under everything written */}
       {modern?.borders.map((b, i) => (
@@ -1501,7 +1585,7 @@ export function MapViewer({
    * reader may go further in; a flick carries on and a double tap goes in;
    * the note under the map is left off, and `exit` stands where ✕ does.
    */
-  one?: { maxZoom: number; exit: React.ReactNode } | null;
+  one?: { maxZoom: number; exit: React.ReactNode; patches?: Patch[] } | null;
   base: Base;
   data: ChapterMapData;
   /** already checked for four numbers — see viewOf */
@@ -1835,6 +1919,39 @@ export function MapViewer({
   if (view) viewRef.current = view;
 
   /*
+   * The closer drawing for where the reader is: the tightest one the middle
+   * of the glass is over, once the glass shows little more than it holds.
+   * Its places stand in for the base's own there — there are many more.
+   */
+  const patches = one?.patches;
+  const patchId = useMemo(() => {
+    if (!view || !patches) return null;
+    const cx = view[0] + view[2] / 2;
+    const cy = view[1] + view[3] / 2;
+    const found = patches.find(
+      (p) =>
+        cx >= p.rect[0] &&
+        cx <= p.rect[0] + p.rect[2] &&
+        cy >= p.rect[1] &&
+        cy <= p.rect[1] + p.rect[3] &&
+        view[2] <= p.rect[2] * 1.4
+    );
+    return found?.id ?? null;
+  }, [view, patches]);
+  const patch = useMemo(() => patches?.find((p) => p.id === patchId) ?? null, [patches, patchId]);
+  const ground = useMemo((): Base => {
+    if (!patch) return base;
+    const [x, y, w, h] = patch.rect;
+    const inside = (sx: number, sy: number) => sx >= x && sx <= x + w && sy >= y && sy <= y + h;
+    return {
+      ...base,
+      sites: [...patch.sites, ...base.sites.filter((s) => !inside(s[1], s[2]))].sort(
+        (a, b) => b[3] - a[3]
+      ),
+    };
+  }, [base, patch]);
+
+  /*
    * The glide to a frame: a second or so, eased at both ends, the middle
    * moving in a straight line and the zoom in equal ratios, so a long way out
    * and back in feels like one movement rather than a slide and a lurch. Any
@@ -1999,7 +2116,8 @@ export function MapViewer({
         <div className="map-full-stage" ref={boxRef}>
           {view && (
             <MapArt
-              base={base}
+              base={ground}
+              patch={patch}
               data={data}
               regions={regions}
               view={view}

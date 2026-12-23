@@ -23,6 +23,7 @@ import {
   type EraLayer,
   type Eras,
   type MapRegion,
+  type Patch,
   type Place,
   type Realm,
   type View,
@@ -69,11 +70,14 @@ function carrier(from: string): (x: number, y: number) => [number, number] {
     const lon = a[0] + x / (ka * sa);
     const lat = a[3] - y / sa;
     return [
-      Number(((lon - b[0]) * kb * sb).toFixed(1)),
-      Number(((b[3] - lat) * sb).toFixed(1)),
+      Number(((lon - b[0]) * kb * sb).toFixed(2)),
+      Number(((b[3] - lat) * sb).toFixed(2)),
     ];
   };
 }
+
+/** The closer drawings, tightest first: each laid over its part of the ground. */
+const CLOSER = ["levant", "asia-minor", "egypt-sinai", "near-east", "mediterranean"];
 
 /** An outline's points, carried across: "M1 2L3 4Z" stays that shape. */
 const carryPath = (d: string, to: (x: number, y: number) => [number, number]) =>
@@ -111,7 +115,7 @@ function frameOf(points: [number, number][], base: Base): View {
   const x1 = Math.max(...xs);
   const y0 = Math.min(...ys);
   const y1 = Math.max(...ys);
-  const least = base.width / 9;
+  const least = base.width / 40;
   const w = Math.max(least, (x1 - x0) * 1.3);
   const h = Math.max(least * 0.75, (y1 - y0) * 1.3);
   return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
@@ -157,6 +161,47 @@ export default function OneMap({ start }: { start?: OneStart }) {
   const [jstory, setJstory] = useState<JourneyStory | null>(null);
   const [card, setCard] = useState<TappedPlace | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [patches, setPatches] = useState<Patch[]>([]);
+
+  // The closer drawings, fetched once the map is up and put into the
+  // ground's units; until they come, and for any that does not, the ground
+  // is simply as coarse there as it was.
+  useEffect(() => {
+    let live = true;
+    Promise.all(
+      CLOSER.map((id) => load<Base | null>(`/maps/base/${id}.json`, null).then(checkedBase))
+    ).then((all) => {
+      if (!live) return;
+      const out: Patch[] = [];
+      all.forEach((b, i) => {
+        const id = CLOSER[i];
+        if (!b || !EDGES[id]) return;
+        const to = carrier(id);
+        const [x0, y0] = to(0, 0);
+        const [x1, y1] = to(b.width, b.height);
+        out.push({
+          id,
+          rect: [x0, y0, x1 - x0, y1 - y0],
+          land: b.land.map((d) => carryPath(d, to)),
+          lakes: b.lakes.map((d) => carryPath(d, to)),
+          rivers: b.rivers.map((d) => carryPath(d, to)),
+          terrain: (b.terrain ?? []).map((t) => ({
+            n: t.n,
+            k: t.k,
+            d: t.d.map((d) => carryPath(d, to)),
+          })),
+          sites: b.sites.map((s) => {
+            const [x, y] = to(s[1], s[2]);
+            return [s[0], x, y, s[3], s[4], s[5]];
+          }),
+        });
+      });
+      setPatches(out);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   // what is laid over the ground
   const [realmsOn, setRealmsOn] = useState(true);
@@ -600,7 +645,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
           layer={layer}
           onTrail={(id) => pickJourney(id)}
           frame={frame}
-          one={{ maxZoom: 24, exit: listsButton }}
+          one={{ maxZoom: 260, exit: listsButton, patches }}
         />,
         document.body
       )}
