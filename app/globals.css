@@ -5429,6 +5429,23 @@ button.compare-pick:last-child {
   min-height: 40px;
 }
 
+/* In study mode a word is a button of its own, so the verse's number is
+   where the card is asked for: given the size of a thing meant to be tapped. */
+.scripture.study .verse-num {
+  display: inline-block;
+  min-width: 1.9em;
+  padding: 0.35em 0.4em;
+  margin: -0.35em 0.2em -0.35em -0.4em;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  cursor: pointer;
+}
+
+.scripture [data-v] {
+  cursor: pointer;
+}
+
 /* a verse as a picture (components/VersePicture) */
 .vpic {
   text-align: center;

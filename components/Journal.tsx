@@ -470,6 +470,7 @@ export default function Journal() {
       l: entry.l,
       c: entry.c,
       o: entry.o,
+      h: entry.h,
       ts: Date.now(),
     });
     closeEdit();
@@ -500,6 +501,7 @@ export default function Journal() {
         l: entry.l,
         c: entry.c,
         o: at,
+        h: entry.h,
         ts: Date.now(),
       });
     });

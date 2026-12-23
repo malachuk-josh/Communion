@@ -24,6 +24,8 @@ export interface BmEntry {
   c?: string;
   /** where it sits when its collection has been put in an order by hand */
   o?: number;
+  /** the colour it is highlighted in; a bookmark from before colours has none, and is gold */
+  h?: string;
 }
 export interface BmCollection {
   name: string;

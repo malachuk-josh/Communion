@@ -84,7 +84,13 @@ import ReadingSliders from "@/components/ReadingSliders";
 import TypefacePicker from "@/components/TypefacePicker";
 import HangOnWall from "@/components/HangOnWall";
 import VerseSheet, { type StudyDoor } from "@/components/VerseSheet";
-import { HIGHLIGHT_PAINT, highlightKey, useHighlights } from "@/lib/highlights";
+import {
+  HIGHLIGHT_COLORS,
+  HIGHLIGHT_PAINT,
+  highlightKey,
+  useHighlights,
+  type HighlightColor,
+} from "@/lib/highlights";
 import { signInNeeded, useAccount } from "@/lib/account";
 import { markReadToday } from "@/lib/readingDays";
 import MenuMenu from "@/components/MenuMenu";
@@ -146,6 +152,8 @@ interface BmEntry {
   c?: string;
   /** position within a hand-sorted collection — set in the journal */
   o?: number;
+  /** the colour it is highlighted in; none is gold (lib/sync) */
+  h?: string;
 }
 
 interface BmCollection {
@@ -447,6 +455,16 @@ export default function Reader({
   useEffect(() => markReadToday(), []);
   // another book, another translation, or the star: what was picked is gone
   useEffect(() => setPicked(null), [bookNr, translation, study]);
+  /*
+   * The context, the commentaries and the Hebrew and Greek used to load with
+   * study mode alone. The card offers them out of study mode as well, so they
+   * load the first time a verse is picked, and stay.
+   */
+  const [deepOn, setDeepOn] = useState(false);
+  useEffect(() => {
+    if (picked) setDeepOn(true);
+  }, [picked]);
+  const deepData = study || deepOn;
   const sheetRef = useRef<HTMLDivElement>(null);
   /** the "Found in N verses" pill, so closing the concordance returns here */
   const concBtnRef = useRef<HTMLButtonElement>(null);
@@ -1130,7 +1148,7 @@ export default function Reader({
   useEffect(() => {
     setStrongsTokens(null);
     alignCache.current.clear();
-    if (!study) return;
+    if (!deepData) return;
     let cancelled = false;
     fetch(`/strongs/${bookNr}.json`)
       .then((res) => (res.ok ? res.json() : {}))
@@ -1145,7 +1163,7 @@ export default function Reader({
     return () => {
       cancelled = true;
     };
-  }, [study, bookNr]);
+  }, [deepData, bookNr]);
 
   // the setting itself, read after mount and again whenever it is changed on
   // the settings screen — which is a different route, but the reader is often
@@ -1246,7 +1264,7 @@ export default function Reader({
 
   // chapter context (practical + spiritual), one static file per book
   useEffect(() => {
-    if (!study) return;
+    if (!deepData) return;
     let cancelled = false;
     setContext(null);
     fetch(`/context/${bookNr}.json`)
@@ -1264,12 +1282,12 @@ export default function Reader({
     return () => {
       cancelled = true;
     };
-  }, [study, bookNr]);
+  }, [deepData, bookNr]);
 
   // Matthew Henry's commentary, one static file per book — same shape and the
   // same reason as the context above it, and only fetched in study mode
   useEffect(() => {
-    if (!study) return;
+    if (!deepData) return;
     let cancelled = false;
     setCommentary(null);
     fetch(`/commentary/${bookNr}.json`)
@@ -1293,7 +1311,7 @@ export default function Reader({
     // no chip ever survived long enough to appear. The context effect above
     // omits it for the same reason.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [study, bookNr]);
+  }, [deepData, bookNr]);
 
   /**
    * Spurgeon's Treasury of David, which is the Psalms and nothing else.
@@ -1312,7 +1330,7 @@ export default function Reader({
 
   // Only ever fetched in the Psalms — there is no Treasury of anything else.
   useEffect(() => {
-    if (!study || bookNr !== 19) {
+    if (!deepData || bookNr !== 19) {
       setTreasury(null);
       return;
     }
@@ -1332,7 +1350,7 @@ export default function Reader({
     };
     // holdVerse is redeclared every render; see the note on the effect above
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [study, bookNr]);
+  }, [deepData, bookNr]);
 
   /** What Spurgeon has on this verse: his exposition, and any outlines. */
   const spurgeonFor = useCallback(
@@ -2029,6 +2047,7 @@ export default function Reader({
       l: entry.l,
       c: entry.c,
       o: entry.o,
+      h: entry.h,
       ts: Date.now(),
     });
     setBmSheet({ c: ch, v: verse, end });
@@ -2111,6 +2130,7 @@ export default function Reader({
       t: entry.t,
       l: entry.l,
       c: entry.c,
+      h: entry.h,
       ts: Date.now(),
     });
   };
@@ -2310,10 +2330,72 @@ export default function Reader({
    * adds that one. In study mode a tap already means a word, and every verse
    * carries its own chips, so this stays out of the way there.
    */
+  /*
+   * A highlight is a bookmark with a colour. What a reader kept before there
+   * were colours is gold, so nothing kept is lost: every bookmark is a
+   * highlight. A reader with no account has nowhere to keep one but this
+   * device (lib/highlights), and those are painted alongside.
+   */
+  const paints: Record<string, HighlightColor> = {};
+  for (const [key, color] of Object.entries(marks)) {
+    const [b, c, v] = key.split(":");
+    if (Number(b) === bookNr) paints[`${Number(c)}:${Number(v)}`] = color;
+  }
+  for (const [key, entry] of Object.entries(bookmarks)) {
+    const ref = parseBmKey(key);
+    if (!ref || ref.b !== bookNr) continue;
+    const color = (HIGHLIGHT_COLORS as readonly string[]).includes(entry.h ?? "")
+      ? (entry.h as HighlightColor)
+      : "gold";
+    for (let v = ref.v; v <= ref.end; v++) paints[`${ref.c}:${v}`] = color;
+  }
+
+  /** Lay a colour over the picked verses, or lift it. */
+  const paintVerses = (ch: number, nums: number[], color: HighlightColor | null) => {
+    const local = nums.map((v) => highlightKey(bookNr, ch, v));
+    if (signInNeeded(account)) {
+      paintMarks(local, color);
+      return;
+    }
+    const next = { ...bookmarks };
+    const index = bmIndex(Object.keys(next));
+    const done = new Set<string>();
+    const ops: Parameters<typeof enqueue>[0][] = [];
+    for (const v of nums) {
+      const held = index.get(`${bookNr}:${ch}:${v}`);
+      const key = held ?? bmKeyOf(bookNr, ch, v);
+      if (done.has(key)) continue; // a run is one bookmark, painted once
+      done.add(key);
+      if (color) {
+        const entry: BmEntry = { ...(next[key] ?? { t: Date.now() }), h: color };
+        next[key] = entry;
+        ops.push({
+          kind: "bookmark.set",
+          key,
+          t: entry.t,
+          l: entry.l,
+          c: entry.c,
+          o: entry.o,
+          h: entry.h,
+          ts: Date.now(),
+        });
+      } else if (held) {
+        delete next[held];
+        ops.push({ kind: "bookmark.del", key: held, ts: Date.now() });
+      }
+    }
+    setBookmarks(next);
+    void writeLocalState({ bookmarks: next });
+    for (const op of ops) void enqueue(op);
+    // anything painted here before there was an account is the account's now
+    paintMarks(local, null);
+  };
+
   const pickVerse = (e: React.MouseEvent<HTMLElement>, ch: number) => {
     const target = e.target as HTMLElement;
     // a link, a button, a picture: those are their own taps
-    if (target.closest("a, button, img, figure, input, textarea")) return;
+    // (in study mode a word is a button, so a tap on one is still a word)
+    if (target.closest("a, button, img, figure, input, textarea, .verse-note, .note-edit")) return;
     // dragging over words to select them is not a tap
     if (window.getSelection()?.toString()) return;
     const at = target.closest<HTMLElement>("[data-v]")?.dataset.v;
@@ -2877,7 +2959,7 @@ export default function Reader({
           <article
             key={`${bookNr}-${ch}`}
             className={`scripture${study ? " study" : ""}`}
-            onClick={study ? undefined : (e) => pickVerse(e, ch)}
+            onClick={(e) => pickVerse(e, ch)}
             style={{
               fontSize: `${pt}pt`,
               WebkitTextStrokeWidth: strokeOf(weight),
@@ -2983,95 +3065,10 @@ export default function Reader({
                             })
                           : paintRed(v.text, red, cur)}
                       </p>
-                      <span className="xref-chips">
-                        {ctxOf(ch) && (
-                          <button
-                            type="button"
-                            className="xref-chip ctx-chip"
-                            onClick={() => {
-                              setPanelOpen(false);
-                              setContextOpen(ch);
-                            }}
-                            aria-label={t("reader.context")}
-                            title={t("reader.context")}
-                          >
-                            <Icon name="pin" /> {t("reader.context")}
-                          </button>
-                        )}
-                        {/* Second, straight after Context, out of the way of
-                            a right thumb starting a swipe. Journal, not
-                            Bookmark: it opens the verse's page of the journal
-                            — the bookmark, the note, the collection, the wall
-                            — and changes nothing by being pressed. Lit when
-                            the verse is kept or written on. */}
-                        <button
-                          type="button"
-                          className={`xref-chip note-chip${
-                            bmKeyAt(ch, v.verse) || notes[`${ch}:${v.verse}`]
-                              ? " has-note"
-                              : ""
-                          }`}
-                          onClick={() => openJournal(ch, v.verse)}
-                          aria-haspopup="dialog"
-                          aria-label={t("reader.journal")}
-                          title={t("reader.journal")}
-                        >
-                          <Icon name="scroll" /> {t("reader.journal")}
-                        </button>
-                        {/* Context is the chapter; this is the passage —
-                            what is going on here, then what somebody made of
-                            it. */}
-                        {(henryFor(ch, v.verse) ||
-                          spurgeonFor(ch, v.verse)) && (
-                          <button
-                            type="button"
-                            className="xref-chip mh-chip"
-                            onClick={() => {
-                              setPanelOpen(false);
-                              setHenryOn([ch, v.verse]);
-                            }}
-                            aria-label={t("reader.commentary")}
-                            title={t("reader.commentary")}
-                          >
-                            <Icon name="quote" /> {t("reader.commentary")}
-                          </button>
-                        )}
-                        {/* Normally the underlined words are the way in, so
-                            there is no chip. Where nothing could be matched
-                            — the Spanish, or a verse worded far from the
-                            evidence — the chip is what is left.
-
-                            Two ways to have no words to tap, and they must
-                            both count. A translation that is never aligned
-                            has no tokens at all, and asking only whether the
-                            tokens are empty would silently withhold the chip
-                            from the one language that has nothing else. */}
-                        {(!aligned ||
-                          (tokens !== null &&
-                            !tokens.some((tok) => tok[1]))) &&
-                          originalsAt(ch, v.verse).length > 0 && (
-                            <button
-                              type="button"
-                              className="xref-chip"
-                              onClick={() => openVerseRefs(ch, v.verse)}
-                              aria-label={t("reader.originals")}
-                              title={t("reader.originals")}
-                            >
-                              <Icon name="letters" /> {t("reader.originals")}
-                            </button>
-                          )}
-                        <button
-                          type="button"
-                          className="xref-chip"
-                          onClick={() => openCompare(ch, v.verse)}
-                          aria-label={t("reader.compare")}
-                          title={t("reader.compare")}
-                        >
-                          {/* the lamp says Ask is inside, without a word */}
-                          <Icon name={askStatus.allowed ? "lamp" : "books"} />{" "}
-                          {t("reader.compare")}
-                        </button>
-                      </span>
+                      {/* The chips that sat here — Context, Journal, Commentary,
+                          the originals, Compare — are on the card a tap on the
+                          verse raises (components/VerseSheet), the same card in
+                          study mode and out of it. */}
                       {note && editingNote !== key && (
                         <div
                           className="verse-note"
@@ -3838,12 +3835,11 @@ export default function Reader({
           class: the verse is set three ways (lines, prose, study), and all
           three carry data-v, so one rule reaches whichever is on the page. */}
       <style>
-        {Object.entries(marks)
-          .filter(([key]) => key.startsWith(`${bookNr}:`))
-          .map(([key, color]) => {
-            const [, c, v] = key.split(":");
-            return `.scripture [data-v="${Number(c)}:${Number(v)}"]{background:${HIGHLIGHT_PAINT[color]};border-radius:4px}`;
-          })
+        {Object.entries(paints)
+          .map(
+            ([at, color]) =>
+              `.scripture [data-v="${at}"]{background:${HIGHLIGHT_PAINT[color]};border-radius:4px}`
+          )
           .join("")}
         {picked &&
           picked.verses
@@ -3870,8 +3866,7 @@ export default function Reader({
           }
           const title = `${bookName} ${ch}:${runs.join(", ")}`;
           const first = nums[0];
-          const keys = nums.map((v) => highlightKey(bookNr, ch, v));
-          const shared = marks[keys[0]];
+          const shared = paints[`${ch}:${first}`];
           const doors: StudyDoor[] = [];
           const done = (open: () => void) => () => {
             setPicked(null);
@@ -3903,26 +3898,13 @@ export default function Reader({
             label: t("reader.compare"),
             open: done(() => openCompare(ch, first)),
           });
-          // The Hebrew and Greek, the commentaries and the context load with
-          // study mode, so the way to them from here is to turn it on, at
-          // this verse. It needs an account, as the star does.
-          if (!signInNeeded(account)) {
-            doors.push({
-              icon: "letters",
-              label: t("vsheet.study"),
-              open: done(() => {
-                setHighlightVerse(first);
-                setStudyMode(true);
-              }),
-            });
-          }
           return (
             <VerseSheet
               title={title}
               where={`${title} · ${transAbbrev}`}
               text={rows.map((v) => v.text).join(" ")}
-              color={shared && keys.every((k) => marks[k] === shared) ? shared : null}
-              onColor={(color) => paintMarks(keys, color)}
+              color={shared && nums.every((v) => paints[`${ch}:${v}`] === shared) ? shared : null}
+              onColor={(color) => paintVerses(ch, nums, color)}
               onJournal={
                 signInNeeded(account) ? undefined : done(() => openJournal(ch, first))
               }

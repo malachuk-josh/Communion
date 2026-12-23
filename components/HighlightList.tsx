@@ -18,6 +18,11 @@ export default function HighlightList() {
     })
     .sort((x, y) => x.b - y.b || x.c - y.c || x.v - y.v);
 
+  // Highlights are kept on the account now, as bookmarks were, and listed on
+  // the Journal's first tab. These are the ones made on this device without
+  // an account, which have nowhere else to be listed.
+  if (rows.length === 0) return null;
+
   return (
     <>
       <div className="section-head">

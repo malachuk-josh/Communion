@@ -17,7 +17,7 @@ const MAX_BOOKMARKS = 200;
 const MAX_COLLECTIONS = 40;
 
 type Op =
-  | { kind: "bookmark.set"; key: string; t: number; l?: string; c?: string; o?: number }
+  | { kind: "bookmark.set"; key: string; t: number; l?: string; c?: string; o?: number; h?: string }
   | { kind: "bookmark.del"; key: string }
   | { kind: "collection.set"; id: string; name: string }
   | { kind: "collection.del"; id: string }
@@ -181,9 +181,13 @@ export async function POST(req: Request) {
               delete marks[oldest[0]];
             }
           }
-          const entry: { t: number; l?: string; c?: string; o?: number } = {
+          const entry: { t: number; l?: string; c?: string; o?: number; h?: string } = {
             t: Number(op.t) || Date.now(),
           };
+          // the highlight's colour: one of the four, or none (which is gold)
+          if (op.h === "gold" || op.h === "blue" || op.h === "rose" || op.h === "green") {
+            entry.h = op.h;
+          }
           const label = op.l?.trim().slice(0, 120);
           if (label) entry.l = label;
           // where a hand-sorted collection puts it. Absent means "not sorted
