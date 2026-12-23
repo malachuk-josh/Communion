@@ -33,7 +33,7 @@ export default function VerseSheet({
   onColor,
   onJournal,
   doors,
-  concordance,
+  crossRefs,
   onClose,
 }: {
   /** "John 1:4" */
@@ -47,14 +47,14 @@ export default function VerseSheet({
   /** the verse's page of the journal; absent where there is no account */
   onJournal?: () => void;
   doors: StudyDoor[];
-  /** the verse's Hebrew or Greek words, each a way into the concordance */
-  concordance?: { words: { num: string; word: string }[]; open: (num: string) => void };
+  /** the passages Scripture ties to this verse, by label; open takes the place in the list */
+  crossRefs?: { refs: string[]; open: (at: number) => void };
   onClose: () => void;
 }) {
   const { t } = useI18n();
   const [copied, setCopied] = useState(false);
   const [picture, setPicture] = useState(false);
-  // the concordance is of a word, so its pill first asks which
+  // the cross-references open under their pill, as a row to choose from
   const [choosing, setChoosing] = useState(false);
 
   const copy = async () => {
@@ -118,42 +118,32 @@ export default function VerseSheet({
           )}
         </div>
 
-        {(doors.length > 0 || concordance) && (
+        {(doors.length > 0 || crossRefs) && (
           <div className="vsheet-doors">
             {doors.map((door) => (
               <button key={door.label} type="button" className="xref-chip" onClick={door.open}>
                 <Icon name={door.icon} /> {door.label}
               </button>
             ))}
-            {concordance && (
+            {crossRefs && (
               <button
                 type="button"
                 className={`xref-chip${choosing ? " active" : ""}`}
                 aria-expanded={choosing}
                 onClick={() => setChoosing(!choosing)}
               >
-                <Icon name="search" /> {t("reader.concPanel")}
+                <Icon name="link" /> {t("reader.crossRefs")}
               </button>
             )}
           </div>
         )}
-        {concordance && choosing && (
-          <div className="vsheet-words">
-            <span className="cal-label">{t("vsheet.whichWord")}</span>
-            <div className="vsheet-doors">
-              {concordance.words.map((w) => (
-                <button
-                  key={w.num}
-                  type="button"
-                  className="xref-chip"
-                  onClick={() => concordance.open(w.num)}
-                >
-                  {/* the word alone: the text it was cut from can bring its
-                      punctuation with it ("; and") */}
-                  {w.word.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "") || w.num}
-                </button>
-              ))}
-            </div>
+        {crossRefs && choosing && (
+          <div className="vsheet-doors vsheet-refs">
+            {crossRefs.refs.map((label, at) => (
+              <button key={at} type="button" className="xref-chip" onClick={() => crossRefs.open(at)}>
+                {label}
+              </button>
+            ))}
           </div>
         )}
       </section>

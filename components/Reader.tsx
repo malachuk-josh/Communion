@@ -1076,7 +1076,7 @@ export default function Reader({
   // study mode: load the KJV-keyed cross-reference set for the open book.
   // The same keys apply to every translation sharing KJV versification.
   useEffect(() => {
-    if (!study) return;
+    if (!deepData) return;
     let cancelled = false;
     setXrefs(null);
     fetch(`/xref/${bookNr}.json`)
@@ -1092,7 +1092,7 @@ export default function Reader({
     return () => {
       cancelled = true;
     };
-  }, [study, bookNr]);
+  }, [deepData, bookNr]);
 
   // this user's notes for the open book. Loaded in plain mode as well as
   // study mode: a verse you have written on is marked in both.
@@ -3340,9 +3340,21 @@ export default function Reader({
                 ? `${bookName} ${wordSel.ch}:${wordSel.verse}`
                 : (lexFor(wordSel.nums[0])?.lemma ?? wordSel.text)}
             </span>
-            {/* The way to the concordance was here, as a count beside the
-                word. It is a pill of its own on the verse's card now
-                (components/VerseSheet), which asks which word. */}
+            {wordSel.nums.length > 0 &&
+              lexCounts?.[wordSel.nums[0]] !== undefined && (
+              <button
+                type="button"
+                ref={concBtnRef}
+                className="lex-count lex-count-btn"
+                onClick={() => setConcFor(wordSel.nums[0])}
+                title={t("reader.concOpen")}
+              >
+                {t("reader.foundVerses", {
+                  count: String(lexCounts[wordSel.nums[0]]),
+                })}{" "}
+                →
+              </button>
+              )}
             <button
               type="button"
               className="lex-close"
@@ -3388,31 +3400,8 @@ export default function Reader({
               {t("reader.approxNote")}
             </p>
           )}
-          {/* the verse's cross-references */}
-          {refsAt(wordSel.ch, wordSel.verse).length > 0 && (
-            <div className="lex-xrefs">
-              <p className="lex-meta">
-                <Icon name="link" /> {t("reader.crossRefs")}
-                {wordSel.nums.length > 0 &&
-                  ` · ${bookName} ${wordSel.ch}:${wordSel.verse}`}
-              </p>
-              <div className="xref-chips">
-                {refsAt(wordSel.ch, wordSel.verse).map((ref, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    className="xref-chip"
-                    onClick={() => {
-                      setWordSel(null);
-                      jumpToRef(wordSel.ch, ref, wordSel.verse);
-                    }}
-                  >
-                    {refChipLabel(ref)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          {/* The verse's cross-references were listed here. They are a pill of
+              their own on the verse's card now (components/VerseSheet). */}
           {wordSel.nums.length > 0 && (
           <>
           <div className="plan-filters lex-tabs">
@@ -3886,21 +3875,19 @@ export default function Reader({
             label: t("reader.compare"),
             open: done(() => openCompare(ch, first)),
           });
-          // every verse that carries one of this verse's Hebrew or Greek
-          // words: the card asks which word, then the concordance opens on it
-          const words = originalsAt(ch, first);
+          // the passages Scripture ties to this verse, each a tap away
+          const refs = refsAt(ch, first);
           return (
             <VerseSheet
               title={title}
-              concordance={
-                words.length > 0
+              crossRefs={
+                refs.length > 0
                   ? {
-                      words,
-                      open: (num) => {
+                      refs: refs.map((ref) => refChipLabel(ref)),
+                      open: (at) => {
                         setPicked(null);
                         setPanelOpen(false);
-                        loadLexicons();
-                        setConcFor(num);
+                        jumpToRef(ch, refs[at], first);
                       },
                     }
                   : undefined
