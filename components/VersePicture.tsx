@@ -63,10 +63,13 @@ function draw(canvas: HTMLCanvasElement, text: string, where: string, style: Sty
   ctx.lineCap = "round";
   const top = h * 0.105;
   ctx.beginPath();
+  // a Latin cross, not a plus: the bar is narrower than the upright is tall
+  // and sits a third of the way down. The same 104 tall, so the words below
+  // keep their room.
   ctx.moveTo(w / 2, top);
   ctx.lineTo(w / 2, top + 104);
-  ctx.moveTo(w / 2 - 52, top + 52);
-  ctx.lineTo(w / 2 + 52, top + 52);
+  ctx.moveTo(w / 2 - 31, top + 33);
+  ctx.lineTo(w / 2 + 31, top + 33);
   ctx.stroke();
   ctx.strokeStyle = look.faint;
   ctx.lineWidth = 3;
