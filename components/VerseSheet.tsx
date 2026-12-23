@@ -32,6 +32,7 @@ export default function VerseSheet({
   color,
   onColor,
   onJournal,
+  onOriginals,
   doors,
   crossRefs,
   onClose,
@@ -46,6 +47,8 @@ export default function VerseSheet({
   onColor: (color: HighlightColor | null) => void;
   /** the verse's page of the journal; absent where there is no account */
   onJournal?: () => void;
+  /** the verse's Hebrew or Greek; absent where the verse has none to show */
+  onOriginals?: () => void;
   doors: StudyDoor[];
   /** the passages Scripture ties to this verse, by label; open takes the place in the list */
   crossRefs?: { refs: string[]; open: (at: number) => void };
@@ -99,6 +102,12 @@ export default function VerseSheet({
             <button type="button" className="vsheet-act" onClick={onJournal}>
               <Icon name="scroll" />
               {t("reader.journal")}
+            </button>
+          )}
+          {onOriginals && (
+            <button type="button" className="vsheet-act" onClick={onOriginals}>
+              <Icon name="letters" />
+              {t("reader.originals")}
             </button>
           )}
         </div>

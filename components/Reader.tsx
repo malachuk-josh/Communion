@@ -3863,13 +3863,6 @@ export default function Reader({
               open: done(() => setHenryOn([ch, first])),
             });
           }
-          if (originalsAt(ch, first).length > 0) {
-            doors.push({
-              icon: "letters",
-              label: t("reader.originals"),
-              open: done(() => openVerseRefs(ch, first)),
-            });
-          }
           doors.push({
             icon: "books",
             label: t("reader.compare"),
@@ -3898,6 +3891,11 @@ export default function Reader({
               onColor={(color) => paintVerses(ch, nums, color)}
               onJournal={
                 signInNeeded(account) ? undefined : done(() => openJournal(ch, first))
+              }
+              onOriginals={
+                originalsAt(ch, first).length > 0
+                  ? done(() => openVerseRefs(ch, first))
+                  : undefined
               }
               doors={doors}
               onClose={() => setPicked(null)}
