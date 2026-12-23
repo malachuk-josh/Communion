@@ -9450,3 +9450,60 @@ button.compare-pick:last-child {
 .get-links a {
   color: var(--gold);
 }
+
+/* a verse as a picture (components/VersePicture) */
+.vpic {
+  text-align: center;
+}
+
+.vpic-canvas {
+  display: block;
+  margin: 4px auto 14px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  max-width: 100%;
+}
+
+.vpic-square {
+  width: 280px;
+  height: 280px;
+}
+
+.vpic-story {
+  width: 180px;
+  height: 320px;
+}
+
+.vpic-styles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vpic-style {
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vpic-style.active {
+  border: 3px solid var(--gold);
+}
+
+.vpic-shapes {
+  margin: 0 auto 12px;
+}
+
+.vpic-note {
+  margin: 0 0 10px;
+}
+
+.vpic-text {
+  display: block;
+  margin: 12px auto 0;
+}

@@ -38,6 +38,7 @@ import Settings from "@/components/Settings";
 import { HOME_TAB_EVENT, HOME_TABS } from "@/lib/menuItems";
 import { jumpToTop, scrollToY } from "@/lib/scroller";
 import SharePill from "@/components/SharePill";
+import VersePicture from "@/components/VersePicture";
 import {
   isCustomPlanId,
   type CustomPlanRow,
@@ -223,6 +224,8 @@ function VerseOfDay() {
       });
   }, [lang, ref]);
 
+  // Share makes a picture of the verse; the words alone are a button inside it
+  const [picture, setPicture] = useState(false);
   const share = async () => {
     const payload = `"${text}" — ${label}`;
     try {
@@ -256,10 +259,21 @@ function VerseOfDay() {
             >
               <Icon name="book" /> {t("discover.openReader")}
             </Link>
-            <button className="btn btn-sm" onClick={share}>
+            <button className="btn btn-sm" onClick={() => setPicture(true)}>
               <Icon name="share" /> {copied ? t("common.copied") : t("discover.share")}
             </button>
           </div>
+          {picture && (
+            <VersePicture
+              text={text}
+              where={label}
+              onText={() => {
+                setPicture(false);
+                void share();
+              }}
+              onClose={() => setPicture(false)}
+            />
+          )}
         </>
       )}
     </div>

@@ -88,6 +88,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { readLocal, writeLocal } from "@/lib/storage";
 import { intoParagraphs } from "@/lib/paragraphs";
 import { faceReady, faceStack } from "@/lib/typefaces";
+import VersePicture from "@/components/VersePicture";
 import {
   PT_DEFAULT,
   PT_MAX,
@@ -2042,6 +2043,8 @@ export default function Reader({
     return id;
   };
 
+  // Share makes a picture of the verse; the words and the link are a button inside it
+  const [pictureOf, setPictureOf] = useState<{ c: number; v: number; end: number } | null>(null);
   const shareVerse = async (ch: number, verse: number, end = verse) => {
     // a run shares as a run: every verse in it, and the reference that says so
     const text = (chDataOf(ch)?.verses ?? [])
@@ -3697,7 +3700,7 @@ export default function Reader({
               className="btn btn-sm"
               onClick={() => {
                 saveSheetNote();
-                shareVerse(bmSheet.c, bmSheet.v, bmSheet.end);
+                setPictureOf({ c: bmSheet.c, v: bmSheet.v, end: bmSheet.end ?? bmSheet.v });
               }}
             >
               <Icon name="share" /> {t("discover.share")}
@@ -3796,6 +3799,21 @@ export default function Reader({
         </div>
       )}
 
+      {pictureOf && (
+        <VersePicture
+          text={(chDataOf(pictureOf.c)?.verses ?? [])
+            .filter((v) => v.verse >= pictureOf.v && v.verse <= pictureOf.end)
+            .map((v) => v.text.trim())
+            .join(" ")}
+          where={`${bmRefLabel(bookName, { b: bookNr, c: pictureOf.c, v: pictureOf.v, end: pictureOf.end })} · ${transAbbrev}`}
+          onText={() => {
+            const at = pictureOf;
+            setPictureOf(null);
+            void shareVerse(at.c, at.v, at.end);
+          }}
+          onClose={() => setPictureOf(null)}
+        />
+      )}
       {backStack.length > 0 ? (
         <button type="button" className="glass back-pill" onClick={goBack}>
           <Icon name="back" />
