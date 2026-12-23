@@ -5446,6 +5446,17 @@ button.compare-pick:last-child {
   cursor: pointer;
 }
 
+.vsheet-words {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vsheet-doors .xref-chip.active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
 /* a verse as a picture (components/VersePicture) */
 .vpic {
   text-align: center;

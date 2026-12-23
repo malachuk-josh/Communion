@@ -3340,21 +3340,9 @@ export default function Reader({
                 ? `${bookName} ${wordSel.ch}:${wordSel.verse}`
                 : (lexFor(wordSel.nums[0])?.lemma ?? wordSel.text)}
             </span>
-            {wordSel.nums.length > 0 &&
-              lexCounts?.[wordSel.nums[0]] !== undefined && (
-              <button
-                type="button"
-                ref={concBtnRef}
-                className="lex-count lex-count-btn"
-                onClick={() => setConcFor(wordSel.nums[0])}
-                title={t("reader.concOpen")}
-              >
-                {t("reader.foundVerses", {
-                  count: String(lexCounts[wordSel.nums[0]]),
-                })}{" "}
-                →
-              </button>
-              )}
+            {/* The way to the concordance was here, as a count beside the
+                word. It is a pill of its own on the verse's card now
+                (components/VerseSheet), which asks which word. */}
             <button
               type="button"
               className="lex-close"
@@ -3898,9 +3886,25 @@ export default function Reader({
             label: t("reader.compare"),
             open: done(() => openCompare(ch, first)),
           });
+          // every verse that carries one of this verse's Hebrew or Greek
+          // words: the card asks which word, then the concordance opens on it
+          const words = originalsAt(ch, first);
           return (
             <VerseSheet
               title={title}
+              concordance={
+                words.length > 0
+                  ? {
+                      words,
+                      open: (num) => {
+                        setPicked(null);
+                        setPanelOpen(false);
+                        loadLexicons();
+                        setConcFor(num);
+                      },
+                    }
+                  : undefined
+              }
               where={`${title} · ${transAbbrev}`}
               text={rows.map((v) => v.text).join(" ")}
               color={shared && nums.every((v) => paints[`${ch}:${v}`] === shared) ? shared : null}
