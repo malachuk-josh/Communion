@@ -47,12 +47,15 @@ mkdirSync(OUT, { recursive: true });
  * steepness; the Levant's are not, and are left nearer the truth.
  */
 const SETTINGS = {
-  levant: { zoom: 10, width: 1800, exaggerate: 1.6 },
-  "asia-minor": { zoom: 9, width: 1600, exaggerate: 2.2 },
-  "egypt-sinai": { zoom: 9, width: 1600, exaggerate: 2.2 },
-  "near-east": { zoom: 7, width: 1600, exaggerate: 4.5 },
-  mediterranean: { zoom: 7, width: 1600, exaggerate: 6 },
-  world: { zoom: 5, width: 1600, exaggerate: 10 },
+  // Drawn about as fine as the heights themselves are known: on the one map
+  // (components/OneMap) each of these is laid over the world's and looked at
+  // far closer than its own window ever was.
+  levant: { zoom: 11, width: 3600, exaggerate: 1.6 },
+  "asia-minor": { zoom: 10, width: 3000, exaggerate: 2.2 },
+  "egypt-sinai": { zoom: 10, width: 3000, exaggerate: 2.2 },
+  "near-east": { zoom: 8, width: 2800, exaggerate: 4.5 },
+  mediterranean: { zoom: 8, width: 2800, exaggerate: 6 },
+  world: { zoom: 6, width: 2400, exaggerate: 10 },
 };
 
 // ---- the tiles ----------------------------------------------------------------

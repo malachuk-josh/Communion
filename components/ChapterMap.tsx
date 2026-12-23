@@ -525,6 +525,8 @@ function spotsFor(area: boolean, first: 1 | -1): Spot[] {
  * stay the same size under the thumb, and names that were stacked because they
  * overlapped come apart again as the ground between them opens up.
  */
+const NO_PATCHES: Patch[] = [];
+
 function MapArt({
   base,
   data,
@@ -539,11 +541,11 @@ function MapArt({
   modern = null,
   layer = null,
   onTrail,
-  patch = null,
+  patches = NO_PATCHES,
 }: {
   base: Base;
-  /** the closer drawing under the reader's eye, on the one map */
-  patch?: Patch | null;
+  /** the closer drawings under the reader's eye, on the one map: widest first */
+  patches?: Patch[];
   data: ChapterMapData;
   /** an era's realms, journeys and story (components/AtlasMap) */
   layer?: EraLayer | null;
@@ -1132,11 +1134,14 @@ function MapArt({
       ))}
       {/* The closer drawing, over the part of the ground it is of: its own
           sea, coast, hills and rivers, cut a hair inside its edges so the
-          line where its land was cut off is not drawn as a coast. */}
-      {patch && (
-        <>
+          line where its land was cut off is not drawn as a coast. Every one
+          the glass reaches is drawn, the widest first and the tightest over
+          it, so past the edge of the closest there is the next closest and
+          not the coarse ground of the whole world. */}
+      {patches.map((patch, n) => (
+        <React.Fragment key={patch.id}>
           <defs>
-            <clipPath id={`${uid}pr`}>
+            <clipPath id={`${uid}pr${n}`}>
               <rect
                 x={patch.rect[0] + px}
                 y={patch.rect[1] + px}
@@ -1144,13 +1149,13 @@ function MapArt({
                 height={Math.max(0, patch.rect[3] - px * 2)}
               />
             </clipPath>
-            <clipPath id={`${uid}pl`}>
+            <clipPath id={`${uid}pl${n}`}>
               {patch.land.map((d, i) => (
                 <path key={i} d={d} />
               ))}
             </clipPath>
           </defs>
-          <g clipPath={`url(#${uid}pr)`} className="mp-patch">
+          <g clipPath={`url(#${uid}pr${n})`} className="mp-patch">
             <rect
               x={patch.rect[0]}
               y={patch.rect[1]}
@@ -1161,12 +1166,18 @@ function MapArt({
             {patch.land.map((d, i) => (
               <path key={`pl${i}`} d={d} className="mp-land" />
             ))}
-            <g clipPath={`url(#${uid}pl)`}>
-              {patch.terrain.map((t) =>
-                t.d.map((d, i) => (
-                  <path key={`pt${t.n}${i}`} d={d} className={`mp-ground mp-${t.k}`} />
-                ))
-              )}
+            <g clipPath={`url(#${uid}pl${n})`}>
+              {/* its kinds of ground are broad washes drawn by hand: right
+                  from afar, and straight-edged up close, where the hills
+                  themselves say it better — so they fade as the reader
+                  comes in */}
+              <g opacity={Math.min(1, Math.max(0, (vw / patch.rect[2] - 0.3) / 0.5))}>
+                {patch.terrain.map((t) =>
+                  t.d.map((d, i) => (
+                    <path key={`pt${t.n}${i}`} d={d} className={`mp-ground mp-${t.k}`} />
+                  ))
+                )}
+              </g>
               {layer && layer.realms.length > 0 && !modern && (
                 <g className="mp-realms" aria-hidden>
                   {realmPaths}
@@ -1190,8 +1201,8 @@ function MapArt({
               <path key={`pw${i}`} d={d} className="mp-lake" />
             ))}
           </g>
-        </>
-      )}
+        </React.Fragment>
+      ))}
 
       {/* today's borders, settled and dashed, under everything written */}
       {modern?.borders.map((b, i) => (
@@ -1929,32 +1940,45 @@ export function MapViewer({
    * Its places stand in for the base's own there — there are many more.
    */
   const patches = one?.patches;
-  const patchId = useMemo(() => {
-    if (!view || !patches) return null;
-    const cx = view[0] + view[2] / 2;
-    const cy = view[1] + view[3] / 2;
-    const found = patches.find(
-      (p) =>
-        cx >= p.rect[0] &&
-        cx <= p.rect[0] + p.rect[2] &&
-        cy >= p.rect[1] &&
-        cy <= p.rect[1] + p.rect[3] &&
-        view[2] <= p.rect[2] * 1.4
-    );
-    return found?.id ?? null;
+  const activeIds = useMemo(() => {
+    if (!view || !patches) return "";
+    const [vx0, vy0, vw0, vh0] = view;
+    return patches
+      .filter(
+        (p) =>
+          vx0 < p.rect[0] + p.rect[2] &&
+          vx0 + vw0 > p.rect[0] &&
+          vy0 < p.rect[1] + p.rect[3] &&
+          vy0 + vh0 > p.rect[1] &&
+          vw0 <= p.rect[2] * 1.6
+      )
+      .map((p) => p.id)
+      .join(",");
   }, [view, patches]);
-  const patch = useMemo(() => patches?.find((p) => p.id === patchId) ?? null, [patches, patchId]);
+  /** the closer drawings in reach, widest first: the order they are laid down in */
+  const active = useMemo(() => {
+    const ids = activeIds ? activeIds.split(",") : [];
+    return (patches ?? [])
+      .filter((p) => ids.includes(p.id))
+      .sort((a, b) => b.rect[2] * b.rect[3] - a.rect[2] * a.rect[3]);
+  }, [patches, activeIds]);
   const ground = useMemo((): Base => {
-    if (!patch) return base;
-    const [x, y, w, h] = patch.rect;
-    const inside = (sx: number, sy: number) => sx >= x && sx <= x + w && sy >= y && sy <= y + h;
-    return {
-      ...base,
-      sites: [...patch.sites, ...base.sites.filter((s) => !inside(s[1], s[2]))].sort(
-        (a, b) => b[3] - a[3]
-      ),
-    };
-  }, [base, patch]);
+    if (active.length === 0) return base;
+    const within = (p: Patch, sx: number, sy: number) =>
+      sx >= p.rect[0] && sx <= p.rect[0] + p.rect[2] && sy >= p.rect[1] && sy <= p.rect[1] + p.rect[3];
+    // a place is named by the tightest drawing that holds it
+    const tight = [...active].reverse();
+    const sites: Base["sites"] = [];
+    tight.forEach((p, n) => {
+      for (const st of p.sites) {
+        if (!tight.slice(0, n).some((q) => within(q, st[1], st[2]))) sites.push(st);
+      }
+    });
+    for (const st of base.sites) {
+      if (!tight.some((q) => within(q, st[1], st[2]))) sites.push(st);
+    }
+    return { ...base, sites: sites.sort((a, b) => b[3] - a[3]) };
+  }, [base, active]);
 
   /*
    * The glide to a frame: a second or so, eased at both ends, the middle
@@ -2122,7 +2146,7 @@ export function MapViewer({
           {view && (
             <MapArt
               base={ground}
-              patch={patch}
+              patches={active}
               data={data}
               regions={regions}
               view={view}

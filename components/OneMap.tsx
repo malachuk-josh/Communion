@@ -221,6 +221,18 @@ export default function OneMap({
         });
       });
       setPatches(out);
+      // their hills, asked for ahead of need, one after another, so that
+      // coming in close finds them there rather than waiting on them
+      (async () => {
+        for (const p of out) {
+          if (!live) return;
+          await new Promise<void>((done) => {
+            const img = new Image();
+            img.onload = img.onerror = () => done();
+            img.src = `/maps/relief/${p.id}.webp`;
+          });
+        }
+      })();
     });
     return () => {
       live = false;
@@ -757,7 +769,7 @@ export default function OneMap({
           layer={layer}
           onTrail={(id) => pickJourney(id)}
           frame={frame}
-          one={{ maxZoom: 260, exit: listsButton, patches, over: !!onClose }}
+          one={{ maxZoom: 170, exit: listsButton, patches, over: !!onClose }}
         />,
         document.body
       )}
