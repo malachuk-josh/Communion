@@ -10,6 +10,7 @@
 // build scripts use: components/ChapterMap, project).
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -22,19 +23,27 @@ import {
   type EraLayer,
   type Eras,
   type MapRegion,
+  type Place,
   type Realm,
   type View,
   type Way,
 } from "@/components/ChapterMap";
 import Icon from "@/components/Icon";
 import PlaceCard, { type TappedPlace } from "@/components/PlaceCard";
-import { loadAtlas, mapHref, type Atlas } from "@/lib/atlas";
-import { loadEraStory, type EraStory } from "@/lib/eraStory";
+import { PassageWords, usePassage } from "@/components/VersePop";
+import { loadAtlas, type Atlas } from "@/lib/atlas";
+import {
+  loadEraStory,
+  loadJourneyStory,
+  stepWays,
+  type EraStory,
+  type JourneyStory,
+} from "@/lib/eraStory";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { load } from "@/lib/mapData";
 
-/** The one ground: Rome to Persia, the Black Sea to the Nile. */
-const GROUND = "mediterranean";
+/** The one ground: Spain to India, Ethiopia to the Black Sea — the widest drawn. */
+const GROUND = "world";
 const JERUSALEM = "a15257a";
 
 /** Each window's edges [west, south, east, north]; every one is 1000 wide. */
@@ -108,24 +117,56 @@ function frameOf(points: [number, number][], base: Base): View {
   return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
 }
 
-export default function OneMap({ onClose }: { onClose: () => void }) {
+/** A stop's verse, in the small card the story is told in. */
+function StopVerse({ at }: { at: [number, number, number] }) {
+  const { t } = useI18n();
+  const verse = useMemo(() => ({ text: "", b: at[0], c: at[1], v: at[2] }), [at[0], at[1], at[2]]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { text, missing, label, translation } = usePassage(verse);
+  return (
+    <>
+      {missing ? (
+        <p className="cal-hint">{t("shelf.verseOffline")}</p>
+      ) : text ? (
+        <p>
+          <PassageWords text={text} />
+        </p>
+      ) : (
+        <div className="skeleton bk-pop-wait" />
+      )}
+      <Link className="one-ref" href={`/?b=${at[0]}&c=${at[1]}&v=${at[2]}`}>
+        <Icon name="book" /> {label} <span className="bk-pop-tr">{translation}</span>
+      </Link>
+    </>
+  );
+}
+
+export interface OneStart {
+  era?: string;
+  journey?: string;
+  step?: number;
+}
+
+export default function OneMap({ start }: { start?: OneStart }) {
   const { lang, t } = useI18n();
+  const router = useRouter();
   const [base, setBase] = useState<Base | null | undefined>(undefined);
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [names, setNames] = useState<Eras>({});
   const [ages, setAges] = useState<Age[]>([]);
   const [story, setStory] = useState<EraStory | null>(null);
+  const [jstory, setJstory] = useState<JourneyStory | null>(null);
   const [card, setCard] = useState<TappedPlace | null>(null);
   const [mounted, setMounted] = useState(false);
 
-  // the switches
-  const [open, setOpen] = useState(true);
-  const [timeline, setTimeline] = useState(true);
+  // what is laid over the ground
   const [realmsOn, setRealmsOn] = useState(true);
-  const [journeysOn, setJourneysOn] = useState(false);
-  const [age, setAge] = useState<string | null>(null);
-  const [journey, setJourney] = useState<string | null>(null);
-  const [trip, setTrip] = useState(0);
+  const [journeysOn, setJourneysOn] = useState(true);
+  const [age, setAge] = useState<string | null>(start?.era ?? null);
+  const [journey, setJourney] = useState<string | null>(start?.journey ?? null);
+  /** the story being told, a step at a time: the journey's if one is chosen, else the age's */
+  const [step, setStep] = useState<number | null>(start?.step ?? null);
+  const [playing, setPlaying] = useState(false);
+  const [trip, setTrip] = useState(start?.era || start?.journey ? 1 : 0);
 
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -142,13 +183,16 @@ export default function OneMap({ onClose }: { onClose: () => void }) {
       setNames(e && typeof e === "object" ? e : {});
       const known = new Set((a?.eras ?? []).map((x) => x.id));
       setAges((tl?.eras ?? []).filter((x) => x && known.has(x.id)));
+      // a journey asked for by name brings its age with it
+      const j = start?.journey ? a?.journeys.find((x) => x.id === start.journey) : undefined;
+      if (j && !start?.era) setAge(j.era);
     });
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // the realms of the chosen age come with its story
   useEffect(() => {
     let live = true;
     setStory(null);
@@ -158,15 +202,25 @@ export default function OneMap({ onClose }: { onClose: () => void }) {
     };
   }, [age]);
 
+  const road = atlas?.journeys.find((j) => j.id === journey);
+  useEffect(() => {
+    let live = true;
+    setJstory(null);
+    if (journey) loadJourneyStory(journey).then((s) => live && setJstory(s));
+    return () => {
+      live = false;
+    };
+  }, [journey]);
+
   const { now, toggleNow, modern } = useMapNow(base ?? null);
 
   /** opened on Jerusalem: the land about it, not the whole of the ground */
   const home = useMemo((): View | null => {
     if (!base) return null;
     const site = base.sites.find((s) => s[5] === JERUSALEM);
-    const [cx, cy] = site ? [site[1], site[2]] : [base.width * 0.64, base.height * 0.72];
-    const w = base.width / 4.2;
-    const h = w * 1.25;
+    const [cx, cy] = site ? [site[1], site[2]] : [513, 222];
+    const w = base.width / 5;
+    const h = w * 1.3;
     return [cx - w / 2, cy - h / 2, w, h];
   }, [base]);
 
@@ -177,44 +231,111 @@ export default function OneMap({ onClose }: { onClose: () => void }) {
     () =>
       (atlas?.journeys ?? []).map((j) => {
         const to = carrier(j.base);
-        return { id: j.id, era: j.era, legs: j.legs.map((l) => carryWay(l, to)) };
+        return {
+          id: j.id,
+          era: j.era,
+          legs: j.legs.map((l) => carryWay(l, to)),
+          stops: j.stops.map((s) => {
+            const [x, y] = to(s.x, s.y);
+            return { ...s, x, y };
+          }),
+        };
       }),
     [atlas]
   );
   const listed = useMemo(() => (age ? roads.filter((r) => r.era === age) : roads), [roads, age]);
+  const chosen = roads.find((r) => r.id === journey);
+
+  /** the steps of whatever is being told: a journey's stops, or the age's story */
+  const jsteps = jstory && road && jstory.stops.length === road.visits.length ? jstory.stops : null;
+  const steps = journey ? (jsteps?.length ?? 0) : (story?.steps.length ?? 0);
+  const at = step !== null && step < steps ? step : null;
+  const eraStep = !journey && at !== null ? story?.steps[at] : undefined;
+  const stop = journey && at !== null ? jsteps?.[at] : undefined;
 
   const realms = useMemo((): Realm[] => {
     if (!story || !eraBase || !realmsOn) return [];
     const to = carrier(eraBase);
+    const shown = eraStep?.lands ?? story.show;
     return story.lands
-      .filter((l) => story.show.includes(l.id))
+      .filter((l) => shown.includes(l.id))
       .map((l) => {
-        const at =
+        const xy =
           Number.isFinite(l.x) && Number.isFinite(l.y) ? to(l.x as number, l.y as number) : null;
-        return { ...l, d: carryPath(l.d, to), ...(at ? { x: at[0], y: at[1] } : {}) };
+        return { ...l, d: carryPath(l.d, to), ...(xy ? { x: xy[0], y: xy[1] } : {}) };
       });
-  }, [story, eraBase, realmsOn]);
+  }, [story, eraBase, realmsOn, eraStep]);
+
+  /** the places this step lights, and the way anyone went at it */
+  const told = useMemo(() => {
+    let places: Place[] = [];
+    let ways: Way[] = [];
+    if (stop && road) {
+      const to = carrier(road.base);
+      const [x, y] = to(stop.x, stop.y);
+      places = [{ ...stop, x, y }];
+      const leg = at !== null && at > 0 ? chosen?.legs[at - 1] : undefined;
+      if (leg) ways = [leg];
+    } else if (eraStep && story && eraBase) {
+      const to = carrier(eraBase);
+      places = eraStep.places.map((p) => {
+        const [x, y] = to(p.x, p.y);
+        return { ...p, x, y };
+      });
+      ways = stepWays(story, eraStep).map((w) => carryWay(w, to));
+    }
+    return { places, ways };
+  }, [stop, road, at, chosen, eraStep, story, eraBase]);
+
+  const key = `${age ?? "all"}:${journey ?? ""}:${at ?? "-"}:${trip}`;
 
   const layer = useMemo((): EraLayer => {
-    // an age's journeys are few enough to show faint and choose from; all
-    // twenty-two at once would be a knot over Galilee, so with no age chosen
-    // only the one picked is drawn
-    const shown = journeysOn ? (age ? listed : listed.filter((r) => r.id === journey)) : [];
+    // the journeys of an age, faint, to be noticed and chosen; one chosen is
+    // drawn as its own road, with its stops, so the others step back. With no
+    // age chosen all twenty-two would be a knot over Galilee: none are drawn.
+    const faint = journeysOn && age && !journey && at === null ? listed : [];
     return {
       realms,
-      trails: shown,
-      trail: journeysOn ? journey : null,
-      ways: [],
-      key: `${age ?? "all"}:${journey ?? ""}:${trip}`,
-      lit: false,
+      glow: eraStep?.glow,
+      trails: faint,
+      trail: null,
+      ways: told.ways,
+      key,
+      lit: told.places.length > 0,
+      ...(journey ? { tone: "wj" as const } : {}),
     };
-  }, [realms, journeysOn, listed, journey, age, trip]);
+  }, [realms, journeysOn, age, journey, at, listed, eraStep, told, key]);
 
-  const data = useMemo(
-    (): ChapterMapData | null =>
-      base && home ? { base: GROUND, era: age ?? "", focus: home, places: [] } : null,
-    [base, home, age]
-  );
+  const data = useMemo((): ChapterMapData | null => {
+    if (!base || !home) return null;
+    /** a stop badge's visits, from its numbers: "1·15", "11–13" */
+    const visits = (n: string) =>
+      n.split("·").flatMap((part) => {
+        const [a, b] = part.split("–").map(Number);
+        return b ? Array.from({ length: b - a + 1 }, (_, k) => a + k) : [a];
+      });
+    const route =
+      chosen && journeysOn
+        ? {
+            j: chosen.id,
+            legs: chosen.legs.map((l, i) => ({
+              ...l,
+              s: (at === null || i < at - 1 ? 1 : 0) as 0 | 1,
+            })),
+            stops: chosen.stops.map((s) => ({
+              ...s,
+              s: (at === null || visits(s.n).some((v) => v <= at + 1) ? 1 : 0) as 0 | 1,
+            })),
+          }
+        : undefined;
+    return {
+      base: GROUND,
+      era: age ?? "",
+      focus: home,
+      places: told.places,
+      ...(route ? { route } : {}),
+    };
+  }, [base, home, age, chosen, journeysOn, at, told]);
 
   const regions = useMemo((): MapRegion[] => {
     if (!base || !data) return [];
@@ -227,148 +348,232 @@ export default function OneMap({ onClose }: { onClose: () => void }) {
     return [...own.filter((r) => !taken.has(r.en)), ...named];
   }, [base, data, names, lang, realms]);
 
-  /** where the map goes when a switch is thrown */
+  /** where the map goes when something is chosen */
   const frame = useMemo(() => {
     if (!base || !home || trip === 0) return null;
-    const key = `${age ?? "all"}:${journey ?? ""}:${trip}`;
-    const road = journeysOn ? roads.find((r) => r.id === journey) : undefined;
-    if (road) {
-      return { focus: frameOf(road.legs.flatMap((l) => l.p), base), above: true, key };
+    const points = [
+      ...told.places.map((p): [number, number] => [p.x, p.y]),
+      ...told.ways.flatMap((w) => w.p),
+    ];
+    if (points.length) return { focus: frameOf(points, base), above: true, key };
+    if (chosen && journeysOn) {
+      return { focus: frameOf(chosen.legs.flatMap((l) => l.p), base), above: true, key };
     }
     if (age && eraBase) {
       // the window the age was drawn on is where it happened
+      const e = EDGES[eraBase];
       const to = carrier(eraBase);
-      const h = (1000 * (EDGES[eraBase][3] - EDGES[eraBase][1])) /
-        ((EDGES[eraBase][2] - EDGES[eraBase][0]) *
-          Math.cos((((EDGES[eraBase][1] + EDGES[eraBase][3]) / 2) * Math.PI) / 180));
+      const h =
+        (1000 * (e[3] - e[1])) / ((e[2] - e[0]) * Math.cos((((e[1] + e[3]) / 2) * Math.PI) / 180));
       return { focus: frameOf([to(0, 0), to(1000, h)], base), above: true, key };
     }
     return { focus: home, above: true, key };
-  }, [base, home, trip, age, eraBase, journey, journeysOn, roads]);
+  }, [base, home, trip, age, eraBase, chosen, journeysOn, told, key]);
+
+  // Playing, the story moves on by itself, and stops at its end
+  useEffect(() => {
+    if (!playing || at === null) return;
+    if (at >= steps - 1) {
+      setPlaying(false);
+      return;
+    }
+    const id = window.setTimeout(() => {
+      setStep(at + 1);
+      setTrip((n) => n + 1);
+    }, journey ? 4200 : 6500);
+    return () => window.clearTimeout(id);
+  }, [playing, at, steps, journey]);
 
   if (!mounted) return null;
+  const es = lang === "es";
+  const listsButton = (
+    <button
+      type="button"
+      className="lex-close"
+      onClick={() => router.push("/maps?list=1", { scroll: false })}
+      aria-label={t("one.lists")}
+      title={t("one.lists")}
+    >
+      <Icon name="search" />
+    </button>
+  );
   if (base === undefined || !data || !home) {
     return createPortal(
-      <div className="map-full" role="dialog" aria-modal="true" aria-label={t("maps.title")}>
+      <div className="map-full one-map" role="dialog" aria-label={t("maps.title")}>
         <div className="map-full-bar">
           <div className="map-full-title">
             <p className="mp-era">{base === undefined ? t("common.loading") : t("maps.failed")}</p>
           </div>
-          <div className="map-full-tools">
-            <button type="button" className="lex-close" onClick={onClose} aria-label={t("search.close")}>
-              ✕
-            </button>
-          </div>
+          <div className="map-full-tools">{listsButton}</div>
         </div>
       </div>,
       document.body
     );
   }
 
-  const es = lang === "es";
-  const chosen = ages.find((a) => a.id === age);
-  const pickAge = (id: string | null) => {
-    setAge(id);
+  const index = age ? ages.findIndex((a) => a.id === age) + 1 : 0;
+  const current = ages[index - 1];
+  const go = (n: number | null) => {
+    setStep(n);
+    setTrip((k) => k + 1);
+  };
+  const pickAge = (i: number) => {
+    setAge(i > 0 ? (ages[i - 1]?.id ?? null) : null);
     setJourney(null);
-    setTrip((n) => n + 1);
+    setPlaying(false);
+    go(null);
   };
   const pickJourney = (id: string | null) => {
     setJourney(id);
-    if (id) setJourneysOn(true);
-    setTrip((n) => n + 1);
+    if (id) {
+      setJourneysOn(true);
+      const j = roads.find((r) => r.id === id);
+      if (j && j.era !== age) setAge(j.era);
+    }
+    setPlaying(false);
+    go(null);
+  };
+  const play = () => {
+    if (steps === 0) return;
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (at === null || at >= steps - 1) go(0);
+    setPlaying(true);
   };
 
-  const panel = (
-    <div className={`glass map-about one-panel${open ? " open" : ""}`}>
-      <button type="button" className="map-about-head" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <Icon name="globe" /> {t("one.layers")}
-        <span className={`bn-caret${open ? " open" : ""}`} aria-hidden>
-          ⌃
-        </span>
-      </button>
-      {open && (
-        <div className="map-about-body one-body">
-          {/* the switches: what is laid over the ground */}
-          <div className="one-row" role="group" aria-label={t("one.layers")}>
+  const dock = (
+    <div className="one-dock">
+      {/* the story, a step at a time, told here and shown on the map */}
+      {at !== null && (
+        <div className="glass one-story">
+          <div className="one-story-head">
+            <span className="one-count">
+              {at + 1} / {steps}
+            </span>
+            <strong>
+              {stop ? stop.n : eraStep?.date ? eraStep.date[es ? 1 : 0] : t(`one.age.${age}` as MessageKey)}
+            </strong>
+            <button
+              type="button"
+              className="one-x"
+              onClick={() => {
+                setPlaying(false);
+                go(null);
+              }}
+              aria-label={t("search.close")}
+            >
+              ✕
+            </button>
+          </div>
+          <div className="one-story-body">
+            {stop ? (
+              <StopVerse at={es && stop.refEs ? stop.refEs : stop.ref} />
+            ) : eraStep ? (
+              <p>{es ? eraStep.es : eraStep.en}</p>
+            ) : null}
+          </div>
+        </div>
+      )}
+
+      <div className="glass one-bar">
+        {/* the journeys of the age, each a tap away; one chosen, its steps */}
+        {journeysOn && listed.length > 0 && (
+          <div className="one-strip" role="group" aria-label={t("one.journeys")}>
+            {listed.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                className={`chip${journey === r.id ? " chip-active" : ""}`}
+                aria-pressed={journey === r.id}
+                onClick={() => pickJourney(journey === r.id ? null : r.id)}
+              >
+                {t(`map.journey.${r.id}` as MessageKey)}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="one-line">
+          <div className="one-when">
+            <strong>{current ? t(`one.age.${current.id}` as MessageKey) : t("one.allTime")}</strong>
+            <span>{current ? years(current, es) : t("one.allTimeYears")}</span>
+          </div>
+          {steps > 0 && (
+            <div className="one-steps">
+              <button
+                type="button"
+                className="one-btn"
+                disabled={at === null || at === 0}
+                onClick={() => {
+                  setPlaying(false);
+                  go((at ?? 1) - 1);
+                }}
+                aria-label={t("one.prev")}
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="one-btn one-play"
+                onClick={play}
+                aria-label={playing ? t("one.pause") : journey ? t("maps.playJourney") : t("one.playAge")}
+              >
+                <Icon name={playing ? "pause" : "play"} />
+              </button>
+              <button
+                type="button"
+                className="one-btn"
+                disabled={at !== null && at >= steps - 1}
+                onClick={() => {
+                  setPlaying(false);
+                  go(at === null ? 0 : at + 1);
+                }}
+                aria-label={t("one.next")}
+              >
+                ›
+              </button>
+            </div>
+          )}
+          <div className="one-layers" role="group" aria-label={t("one.layers")}>
             {(
               [
-                ["timeline", timeline, () => setTimeline(!timeline), "clock"],
-                ["journeys", journeysOn, () => { setJourneysOn(!journeysOn); setTrip((n) => n + 1); }, "runner"],
-                ["realms", realmsOn, () => setRealmsOn(!realmsOn), "crown"],
+                ["journeys", journeysOn, () => setJourneysOn(!journeysOn), "runner"],
+                ["realms", realmsOn, () => setRealmsOn(!realmsOn), "shield"],
                 ["today", now, toggleNow, "globe"],
               ] as const
-            ).map(([id, on, flip]) => (
+            ).map(([id, on, flip, icon]) => (
               <button
                 key={id}
                 type="button"
                 role="switch"
                 aria-checked={on}
-                className={`chip one-switch${on ? " chip-active" : ""}`}
+                className={`one-btn one-layer${on ? " on" : ""}`}
                 onClick={flip}
+                aria-label={t(`one.${id}` as MessageKey)}
+                title={t(`one.${id}` as MessageKey)}
               >
-                {t(`one.${id}` as MessageKey)}
+                <Icon name={icon} />
               </button>
             ))}
           </div>
-
-          {timeline && (
-            <div className="one-strip" role="group" aria-label={t("one.timeline")}>
-              <button
-                type="button"
-                className={`one-age${age === null ? " on" : ""}`}
-                onClick={() => pickAge(null)}
-              >
-                <span className="one-age-name">{t("one.allTime")}</span>
-                <span className="one-age-years">{t("one.allTimeYears")}</span>
-              </button>
-              {ages.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  className={`one-age${age === a.id ? " on" : ""}`}
-                  onClick={() => pickAge(a.id)}
-                >
-                  <span className="one-age-name">{t(`one.age.${a.id}` as MessageKey)}</span>
-                  <span className="one-age-years">{years(a, es)}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          {journeysOn && (
-            <div className="one-strip one-roads" role="group" aria-label={t("one.journeys")}>
-              {listed.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className={`chip${journey === r.id ? " chip-active" : ""}`}
-                  onClick={() => pickJourney(journey === r.id ? null : r.id)}
-                >
-                  {t(`map.journey.${r.id}` as MessageKey)}
-                </button>
-              ))}
-              {listed.length === 0 && <span className="cal-hint">{t("one.noJourneys")}</span>}
-            </div>
-          )}
-
-          {/* what is chosen, and the way into its telling */}
-          {journeysOn && journey ? (
-            <div className="one-told">
-              <p>{t(`map.journeyAbout.${journey}` as MessageKey)}</p>
-              <Link className="btn btn-sm btn-primary" href={mapHref({ kind: "journey", id: journey })}>
-                <Icon name="runner" /> {t("maps.playJourney")}
-              </Link>
-            </div>
-          ) : chosen ? (
-            <div className="one-told">
-              <p>{t(`map.eraAbout.${chosen.id}` as MessageKey)}</p>
-              <Link className="btn btn-sm btn-primary" href={mapHref({ kind: "era", id: chosen.id })}>
-                {t("one.playAge")}
-              </Link>
-            </div>
-          ) : null}
         </div>
-      )}
+
+        {/* the timeline: drag through the ages, and the map follows */}
+        <input
+          className="one-slider"
+          type="range"
+          min={0}
+          max={ages.length}
+          step={1}
+          value={index}
+          onChange={(e) => pickAge(Number(e.target.value))}
+          aria-label={t("one.timeline")}
+          aria-valuetext={current ? t(`one.age.${current.id}` as MessageKey) : t("one.allTime")}
+          style={{ ["--at" as string]: `${(index / Math.max(1, ages.length)) * 100}%` }}
+        />
+      </div>
     </div>
   );
 
@@ -380,30 +585,22 @@ export default function OneMap({ onClose }: { onClose: () => void }) {
           data={data}
           focus={home}
           regions={regions}
-          onClose={onClose}
+          onClose={() => {}}
           onPlace={setCard}
           modern={modern}
           now={now}
           onNow={toggleNow}
-          title={chosen ? t(`map.era.${chosen.id}` as MessageKey) : t("one.title")}
+          title={current ? t(`map.era.${current.id}` as MessageKey) : t("one.title")}
           subtitle={
-            journeysOn && journey
-              ? t(`map.journey.${journey}` as MessageKey)
-              : chosen
-                ? years(chosen, es)
-                : t("one.subtitle")
+            journey ? t(`map.journey.${journey}` as MessageKey) : current ? years(current, es) : t("one.subtitle")
           }
           resetLabel={t("maps.reset")}
-          actions={
-            <Link className="chip" href="/maps?list=1">
-              <Icon name="book" /> {t("one.lists")}
-            </Link>
-          }
-          about={panel}
+          about={dock}
           fitAbove
           layer={layer}
           onTrail={(id) => pickJourney(id)}
           frame={frame}
+          one={{ maxZoom: 24, exit: listsButton }}
         />,
         document.body
       )}

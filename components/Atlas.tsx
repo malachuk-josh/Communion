@@ -71,6 +71,7 @@ export default function Atlas() {
   // the map the address names, if it names one
   const query = params.toString();
   const target = useMemo(() => mapTargetOf(new URLSearchParams(query)), [query]);
+  const listing = new URLSearchParams(query).has("list");
 
   /*
    * A map opens at its own address, and closes by going back to the one
@@ -100,6 +101,15 @@ export default function Atlas() {
     <div>
       <h1 className="page-title">{t("maps.title")}</h1>
       <p className="subtitle">{t("maps.subtitle")}</p>
+      <p>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => router.push("/maps", { scroll: false })}
+        >
+          <Icon name="globe" /> {t("one.back")}
+        </button>
+      </p>
 
       {/* the Journal's switch, and Home's: one segment for each way in */}
       <div className="lang-toggle discover-tabs jr-tabs atlas-tabs" role="group">
@@ -132,12 +142,18 @@ export default function Atlas() {
         {atlas && tab === "timeline" && <Timeline atlas={atlas} open={open} />}
       </div>
 
-      {target && <AtlasMap target={target} onClose={close} />}
-      {/* Preview of an idea: Maps opens on one map, with everything else as
-          switches over it. The lists are still here, behind ?list=1. */}
-      {!target && !new URLSearchParams(query).has("list") && (
-        <OneMap onClose={() => router.replace("/maps?list=1", { scroll: false })} />
+      {/* Preview of an idea: Maps is one map, with the ages and journeys as
+          things laid over it. A journey or an age asked for opens on it; a
+          place or a chapter still has its own map; the lists are behind
+          ?list=1. */}
+      {target && (target.kind === "place" || target.kind === "chapter") && (
+        <AtlasMap target={target} onClose={close} />
       )}
+      {target?.kind === "journey" && <OneMap key={`j${target.id}`} start={{ journey: target.id }} />}
+      {target?.kind === "era" && (
+        <OneMap key={`e${target.id}${target.step ?? ""}`} start={{ era: target.id, step: target.step }} />
+      )}
+      {!target && !listing && <OneMap key="home" />}
     </div>
   );
 }

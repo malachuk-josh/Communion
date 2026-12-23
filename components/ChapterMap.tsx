@@ -1493,7 +1493,15 @@ export function MapViewer({
   layer = null,
   onTrail,
   frame = null,
+  one = null,
 }: {
+  /**
+   * The one map (components/OneMap): the ground always fills the glass, so
+   * zoomed all the way out there is no empty sea above and below it; the
+   * reader may go further in; a flick carries on and a double tap goes in;
+   * the note under the map is left off, and `exit` stands where ✕ does.
+   */
+  one?: { maxZoom: number; exit: React.ReactNode } | null;
   base: Base;
   data: ChapterMapData;
   /** already checked for four numbers — see viewOf */
@@ -1550,7 +1558,7 @@ export function MapViewer({
    * sixteenth of the window a pinch buys nothing but a wider grey. The line is
    * drawn where the data stops rather than where the gesture does.
    */
-  const MAX_ZOOM = 16;
+  const MAX_ZOOM = one?.maxZoom ?? 16;
   /** the smallest and largest the view may be, in window units */
   const limits = useRef({ min: base.width / MAX_ZOOM, max: base.width });
 
@@ -1606,7 +1614,11 @@ export function MapViewer({
     const aspect = rect.width / Math.max(1, rect.height);
     limits.current = {
       min: base.width / MAX_ZOOM,
-      max: Math.max(base.width, base.height * aspect),
+      // the one map is never smaller than the glass: as far out as the
+      // shorter of its sides allows, and no further
+      max: one
+        ? Math.min(base.width, base.height * aspect)
+        : Math.max(base.width, base.height * aspect),
     };
     setView(opening(el));
     // opening measurement only — the view is the reader's from here on
@@ -1642,8 +1654,14 @@ export function MapViewer({
     const el = boxRef.current;
     if (!el || !view) return;
 
+    // the one map: where the finger has lately been, for the flick it may
+    // end in, and when and where it last tapped, for a double tap
+    let trail: { x: number; y: number; t: number }[] = [];
+    let tap = { x: 0, y: 0, t: 0 };
+
     const onStart = (e: TouchEvent) => {
       stopGlide();
+      trail = [];
       settling.current = null;
       const rect = el.getBoundingClientRect();
       travelled.current = 0;
@@ -1702,6 +1720,10 @@ export function MapViewer({
         const dx = e.touches[0].clientX - d.x;
         const dy = e.touches[0].clientY - d.y;
         travelled.current = Math.max(travelled.current, Math.hypot(dx, dy));
+        if (one) {
+          trail.push({ x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now() });
+          if (trail.length > 6) trail.shift();
+        }
         const [ox, oy, ow, oh] = d.view;
         setView(
           clamp(
@@ -1720,8 +1742,59 @@ export function MapViewer({
 
     const onEnd = (e: TouchEvent) => {
       if (e.touches.length === 0) {
+        const d = drag.current;
         gesture.current = null;
         drag.current = null;
+        if (one && d) {
+          const now = performance.now();
+          const end = e.changedTouches[0];
+          if (travelled.current <= 10 && end) {
+            // a second tap soon after the first, in the same place: go in
+            // there, the ground under the finger staying under it
+            if (now - tap.t < 320 && Math.hypot(end.clientX - tap.x, end.clientY - tap.y) < 32) {
+              const [ox, oy, ow, oh] = viewRef.current;
+              const w = Math.max(limits.current.min, ow / 2.2);
+              const h = (w * oh) / ow;
+              const fx = (end.clientX - d.rect.left) / d.rect.width;
+              const fy = (end.clientY - d.rect.top) / d.rect.height;
+              glideTo(
+                clamp([ox + fx * ow - fx * w, oy + fy * oh - fy * h, w, h], base, limits.current),
+                280
+              );
+              tap = { x: 0, y: 0, t: 0 };
+            } else {
+              tap = { x: end.clientX, y: end.clientY, t: now };
+            }
+          } else if (trail.length >= 2) {
+            // a flick: the map carries on the way it was going, and slows
+            const a = trail[0];
+            const b = trail[trail.length - 1];
+            const dt = Math.max(1, b.t - a.t);
+            let vx = (b.x - a.x) / dt;
+            let vy = (b.y - a.y) / dt;
+            const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+            if (!still && now - b.t < 80 && Math.hypot(vx, vy) > 0.25) {
+              let last = now;
+              const coast = (at: number) => {
+                const step = Math.min(40, at - last);
+                last = at;
+                const [x, y, w, h] = viewRef.current;
+                setView(
+                  clamp(
+                    [x - ((vx * step) / d.rect.width) * w, y - ((vy * step) / d.rect.height) * h, w, h],
+                    base,
+                    limits.current
+                  )
+                );
+                const k = 0.95 ** (step / 16.7);
+                vx *= k;
+                vy *= k;
+                glideRef.current = Math.hypot(vx, vy) > 0.02 ? requestAnimationFrame(coast) : 0;
+              };
+              glideRef.current = requestAnimationFrame(coast);
+            }
+          }
+        }
       } else if (e.touches.length === 1) {
         // a pinch that lost a finger becomes a drag from where that one is
         gesture.current = null;
@@ -1814,7 +1887,7 @@ export function MapViewer({
     settling.current = frame.above
       ? { focus: frame.focus, above: frame.above, until: performance.now() + 6000 }
       : null;
-    glideTo(opening(el, frame.focus, frame.above), 1100);
+    glideTo(opening(el, frame.focus, frame.above), one ? 650 : 1100);
     return stopGlide;
     // a frame is a trip, taken once, when its key is new
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1867,7 +1940,7 @@ export function MapViewer({
   };
 
   return (
-    <div className="map-full">
+    <div className={`map-full${one ? " one-map" : ""}`}>
       {picture && <MapPicture ask={picture} onClose={() => setPicture(null)} />}
       <div className="map-full-bar">
         <div className="map-full-title">
@@ -1908,14 +1981,18 @@ export function MapViewer({
           >
             <Icon name="share" />
           </button>
-          <button
-            type="button"
-            className="lex-close"
-            onClick={onClose}
-            aria-label={t("search.close")}
-          >
-            ✕
-          </button>
+          {one ? (
+            one.exit
+          ) : (
+            <button
+              type="button"
+              className="lex-close"
+              onClick={onClose}
+              aria-label={t("search.close")}
+            >
+              ✕
+            </button>
+          )}
         </div>
       </div>
       <div className="map-full-body">
@@ -1950,11 +2027,13 @@ export function MapViewer({
         </div>
         {about}
       </div>
-      <div className="map-full-note">
-        {actions}
-        <NowToggle now={now} onNow={onNow} />
-        <span>{t("map.pinchHint")}</span>
-      </div>
+      {!one && (
+        <div className="map-full-note">
+          {actions}
+          <NowToggle now={now} onNow={onNow} />
+          <span>{t("map.pinchHint")}</span>
+        </div>
+      )}
     </div>
   );
 }
