@@ -30,9 +30,10 @@ import {
   type Way,
 } from "@/components/ChapterMap";
 import Icon from "@/components/Icon";
-import PlaceCard, { type TappedPlace } from "@/components/PlaceCard";
+import PlaceCard, { type Places, type TappedPlace } from "@/components/PlaceCard";
 import { PassageWords, usePassage } from "@/components/VersePop";
 import { loadAtlas, type Atlas } from "@/lib/atlas";
+import { BOOKS } from "@/lib/bible";
 import {
   loadEraStory,
   loadJourneyStory,
@@ -148,9 +149,31 @@ export interface OneStart {
   era?: string;
   journey?: string;
   step?: number;
+  /** a place asked for by its id: lit, framed, its card open */
+  place?: string;
+  /** a chapter's own map: its places, and its part of a journey */
+  chapter?: [number, number];
 }
 
-export default function OneMap({ start }: { start?: OneStart }) {
+/** What a place or a chapter asked for puts on the ground, until the reader moves on. */
+interface Subject {
+  title: string;
+  places: Place[];
+  route?: ChapterMapData["route"];
+  focus: View;
+}
+
+export default function OneMap({
+  start,
+  onClose,
+  onVerse,
+}: {
+  start?: OneStart;
+  /** opened over a page (the reader's Context): ✕ closes it, and it covers the tab bar */
+  onClose?: () => void;
+  /** a verse of the chapter it was opened from, chosen on a place's card */
+  onVerse?: (verse: number) => void;
+}) {
   const { lang, t } = useI18n();
   const router = useRouter();
   const [base, setBase] = useState<Base | null | undefined>(undefined);
@@ -161,6 +184,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
   const [jstory, setJstory] = useState<JourneyStory | null>(null);
   const [card, setCard] = useState<TappedPlace | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [subject, setSubject] = useState<Subject | null>(null);
   const [patches, setPatches] = useState<Patch[]>([]);
 
   // The closer drawings, fetched once the map is up and put into the
@@ -237,6 +261,75 @@ export default function OneMap({ start }: { start?: OneStart }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // A place or a chapter asked for: found on the window it was drawn on, and
+  // brought across to the ground.
+  const wantPlace = start?.place;
+  const wantBook = start?.chapter?.[0];
+  const wantChapter = start?.chapter?.[1];
+  useEffect(() => {
+    let live = true;
+    const es = lang === "es";
+    (async () => {
+      if (wantBook && wantChapter) {
+        const book = await load<Record<string, ChapterMapData>>(`/maps/${wantBook}.json`, {});
+        const row = book?.[String(wantChapter)];
+        if (!live || !row || !Array.isArray(row.places) || !EDGES[row.base]) return;
+        const to = carrier(row.base);
+        const [fx, fy, fw, fh] = row.focus;
+        const [x0, y0] = to(fx, fy);
+        const [x1, y1] = to(fx + fw, fy + fh);
+        setSubject({
+          title: `${BOOKS[wantBook - 1]?.[es ? "es" : "en"] ?? ""} ${wantChapter}`,
+          places: row.places.map((p) => {
+            const [x, y] = to(p.x, p.y);
+            return { ...p, x, y };
+          }),
+          route: row.route
+            ? {
+                ...row.route,
+                legs: row.route.legs.map((l) => ({ ...l, p: l.p.map(([x, y]) => to(x, y)) })),
+                stops: row.route.stops.map((st) => {
+                  const [x, y] = to(st.x, st.y);
+                  return { ...st, x, y };
+                }),
+              }
+            : undefined,
+          focus: [x0, y0, x1 - x0, y1 - y0],
+        });
+        if (row.era) setAge(row.era);
+        setTrip((n) => n + 1);
+      } else if (wantPlace) {
+        const [a, places] = await Promise.all([
+          loadAtlas(),
+          load<Places | null>("/maps/places.json", null),
+        ]);
+        if (!live || !a) return;
+        const id = places?.same?.[wantPlace] ?? wantPlace;
+        const at = a.where[id] ?? a.where[wantPlace];
+        const windowId = a.windows[at] ?? a.windows[a.windows.length - 1];
+        if (!windowId || !EDGES[windowId]) return;
+        const win = checkedBase(await load<Base | null>(`/maps/base/${windowId}.json`, null));
+        const site = win?.sites.find((x) => x[5] === id) ?? win?.sites.find((x) => x[5] === wantPlace);
+        if (!live || !win || !site) return;
+        const record = places?.places?.[id];
+        const name = record?.[0] ?? site[0];
+        const [x, y] = carrier(windowId)(site[1], site[2]);
+        // the country about the place: a few days' walk each way
+        const w = 26;
+        setSubject({
+          title: name,
+          places: [{ n: name, x, y, t: record?.[1] ?? "settlement", id }],
+          focus: [x - w / 2, y - w / 2, w, w],
+        });
+        setCard({ id, n: name });
+        setTrip((n) => n + 1);
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [wantPlace, wantBook, wantChapter, lang]);
 
   useEffect(() => {
     let live = true;
@@ -329,8 +422,10 @@ export default function OneMap({ start }: { start?: OneStart }) {
       });
       ways = stepWays(story, eraStep).map((w) => carryWay(w, to));
     }
+    // nothing being told: what was asked for stays lit
+    if (!stop && !eraStep && subject && !journey) places = subject.places;
     return { places, ways };
-  }, [stop, road, at, chosen, eraStep, story, eraBase]);
+  }, [stop, road, at, chosen, eraStep, story, eraBase, subject, journey]);
 
   const key = `${age ?? "all"}:${journey ?? ""}:${at ?? "-"}:${trip}`;
 
@@ -338,7 +433,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
     // the journeys of an age, faint, to be noticed and chosen; one chosen is
     // drawn as its own road, with its stops, so the others step back. With no
     // age chosen all twenty-two would be a knot over Galilee: none are drawn.
-    const faint = journeysOn && age && !journey && at === null ? listed : [];
+    const faint = journeysOn && age && !journey && at === null && !subject ? listed : [];
     return {
       realms,
       glow: eraStep?.glow,
@@ -349,7 +444,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
       lit: told.places.length > 0,
       ...(journey ? { tone: "wj" as const } : {}),
     };
-  }, [realms, journeysOn, age, journey, at, listed, eraStep, told, key]);
+  }, [realms, journeysOn, age, journey, at, listed, eraStep, told, key, subject]);
 
   const data = useMemo((): ChapterMapData | null => {
     if (!base || !home) return null;
@@ -372,7 +467,9 @@ export default function OneMap({ start }: { start?: OneStart }) {
               s: (at === null || visits(s.n).some((v) => v <= at + 1) ? 1 : 0) as 0 | 1,
             })),
           }
-        : undefined;
+        : !journey && at === null
+          ? subject?.route
+          : undefined;
     return {
       base: GROUND,
       era: age ?? "",
@@ -380,7 +477,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
       places: told.places,
       ...(route ? { route } : {}),
     };
-  }, [base, home, age, chosen, journeysOn, at, told]);
+  }, [base, home, age, chosen, journeysOn, at, told, subject, journey]);
 
   const regions = useMemo((): MapRegion[] => {
     if (!base || !data) return [];
@@ -400,6 +497,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
       ...told.places.map((p): [number, number] => [p.x, p.y]),
       ...told.ways.flatMap((w) => w.p),
     ];
+    if (subject && !journey && at === null) return { focus: subject.focus, above: true, key };
     if (points.length) return { focus: frameOf(points, base), above: true, key };
     if (chosen && journeysOn) {
       return { focus: frameOf(chosen.legs.flatMap((l) => l.p), base), above: true, key };
@@ -413,7 +511,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
       return { focus: frameOf([to(0, 0), to(1000, h)], base), above: true, key };
     }
     return { focus: home, above: true, key };
-  }, [base, home, trip, age, eraBase, chosen, journeysOn, told, key]);
+  }, [base, home, trip, age, eraBase, chosen, journeysOn, told, key, subject, journey, at]);
 
   // Playing, the story moves on by itself, and stops at its end
   useEffect(() => {
@@ -431,7 +529,11 @@ export default function OneMap({ start }: { start?: OneStart }) {
 
   if (!mounted) return null;
   const es = lang === "es";
-  const listsButton = (
+  const listsButton = onClose ? (
+    <button type="button" className="lex-close" onClick={onClose} aria-label={t("search.close")}>
+      ✕
+    </button>
+  ) : (
     <button
       type="button"
       className="lex-close"
@@ -444,7 +546,7 @@ export default function OneMap({ start }: { start?: OneStart }) {
   );
   if (base === undefined || !data || !home) {
     return createPortal(
-      <div className="map-full one-map" role="dialog" aria-label={t("maps.title")}>
+      <div className={`map-full one-map${onClose ? " over" : ""}`} role="dialog" aria-label={t("maps.title")}>
         <div className="map-full-bar">
           <div className="map-full-title">
             <p className="mp-era">{base === undefined ? t("common.loading") : t("maps.failed")}</p>
@@ -463,12 +565,14 @@ export default function OneMap({ start }: { start?: OneStart }) {
     setTrip((k) => k + 1);
   };
   const pickAge = (i: number) => {
+    setSubject(null);
     setAge(i > 0 ? (ages[i - 1]?.id ?? null) : null);
     setJourney(null);
     setPlaying(false);
     go(null);
   };
   const pickJourney = (id: string | null) => {
+    if (id) setSubject(null);
     setJourney(id);
     if (id) {
       setJourneysOn(true);
@@ -630,14 +734,22 @@ export default function OneMap({ start }: { start?: OneStart }) {
           data={data}
           focus={home}
           regions={regions}
-          onClose={() => {}}
+          onClose={onClose ?? (() => {})}
           onPlace={setCard}
           modern={modern}
           now={now}
           onNow={toggleNow}
-          title={current ? t(`map.era.${current.id}` as MessageKey) : t("one.title")}
+          title={
+            subject && !journey
+              ? subject.title
+              : current
+                ? t(`map.era.${current.id}` as MessageKey)
+                : t("one.title")
+          }
           subtitle={
-            journey ? t(`map.journey.${journey}` as MessageKey) : current ? years(current, es) : t("one.subtitle")
+            subject && !journey && current
+              ? t(`map.era.${current.id}` as MessageKey)
+              : journey ? t(`map.journey.${journey}` as MessageKey) : current ? years(current, es) : t("one.subtitle")
           }
           resetLabel={t("maps.reset")}
           about={dock}
@@ -645,18 +757,30 @@ export default function OneMap({ start }: { start?: OneStart }) {
           layer={layer}
           onTrail={(id) => pickJourney(id)}
           frame={frame}
-          one={{ maxZoom: 260, exit: listsButton, patches }}
+          one={{ maxZoom: 260, exit: listsButton, patches, over: !!onClose }}
         />,
         document.body
       )}
       {card && (
         <PlaceCard
           place={card}
-          bookNr={0}
-          chapter={0}
+          bookNr={start?.chapter?.[0] ?? 0}
+          chapter={start?.chapter?.[1] ?? 0}
           onClose={() => setCard(null)}
-          onGoToVerse={() => {}}
-          onGoToRef={() => {}}
+          onGoToVerse={(verse) => {
+            setCard(null);
+            if (onVerse) {
+              onClose?.();
+              onVerse(verse);
+            } else if (start?.chapter) {
+              router.push(`/?b=${start.chapter[0]}&c=${start.chapter[1]}&v=${verse}`);
+            }
+          }}
+          onGoToRef={([b, c, v]) => {
+            setCard(null);
+            onClose?.();
+            router.push(v ? `/?b=${b}&c=${c}&v=${v}` : `/?b=${b}&c=${c}`);
+          }}
         />
       )}
     </>

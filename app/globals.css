@@ -9542,6 +9542,15 @@ button.compare-pick:last-child {
   animation: none;
 }
 
+/* opened over a page (the reader's Context): above it, tab bar and all */
+.map-full.one-map.over {
+  z-index: 70;
+}
+
+.one-map.over .one-dock {
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
 .one-map .map-full-stage {
   border-bottom: 0;
 }

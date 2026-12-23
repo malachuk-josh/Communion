@@ -22,6 +22,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import Icon from "@/components/Icon";
 import PlaceCard, { type TappedPlace } from "@/components/PlaceCard";
@@ -29,6 +30,10 @@ import { useI18n, type MessageKey } from "@/lib/i18n";
 import { load } from "@/lib/mapData";
 import MapPicture from "@/components/MapPicture";
 import type { MapPictureAsk } from "@/lib/mapPicture";
+
+// The one map draws with this file's viewer, so it is fetched when asked for
+// rather than imported in a circle.
+const OneMap = dynamic(() => import("@/components/OneMap"), { ssr: false });
 
 export interface Place {
   /** the name as the reader knows it */
@@ -1585,7 +1590,7 @@ export function MapViewer({
    * reader may go further in; a flick carries on and a double tap goes in;
    * the note under the map is left off, and `exit` stands where ✕ does.
    */
-  one?: { maxZoom: number; exit: React.ReactNode; patches?: Patch[] } | null;
+  one?: { maxZoom: number; exit: React.ReactNode; patches?: Patch[]; over?: boolean } | null;
   base: Base;
   data: ChapterMapData;
   /** already checked for four numbers — see viewOf */
@@ -2057,7 +2062,7 @@ export function MapViewer({
   };
 
   return (
-    <div className={`map-full${one ? " one-map" : ""}`}>
+    <div className={`map-full${one ? " one-map" : ""}${one?.over ? " over" : ""}`}>
       {picture && <MapPicture ask={picture} onClose={() => setPicture(null)} />}
       <div className="map-full-bar">
         <div className="map-full-title">
@@ -2507,16 +2512,13 @@ export default function ChapterMap({
       {full &&
         mounted &&
         createPortal(
-          <MapViewer
-            base={base}
-            data={data}
-            focus={focus}
-            regions={regions}
+          // the one map (components/OneMap), opened on this chapter: the
+          // same ground as the Maps tab, with its closer drawings, the ages
+          // and the journeys
+          <OneMap
+            start={{ chapter: [bookNr, chapter] }}
             onClose={() => setFull(false)}
-            onPlace={setCard}
-            modern={modern}
-            now={now}
-            onNow={toggleNow}
+            onVerse={onGoToVerse}
           />,
           document.body
         )}

@@ -21,7 +21,6 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import AtlasMap from "@/components/AtlasMap";
 import OneMap from "@/components/OneMap";
 import Icon, { type IconName } from "@/components/Icon";
 import { AREA, bare, placeKindKey, type Places } from "@/components/PlaceCard";
@@ -88,15 +87,6 @@ export default function Atlas() {
     openedHere.current = true;
     router.push(mapHref(next), { scroll: false });
   };
-  const close = () => {
-    if (openedHere.current) {
-      openedHere.current = false;
-      router.back();
-    } else {
-      router.replace("/maps", { scroll: false });
-    }
-  };
-
   return (
     <div>
       <h1 className="page-title">{t("maps.title")}</h1>
@@ -143,11 +133,14 @@ export default function Atlas() {
       </div>
 
       {/* Maps is one map, with the ages and journeys as
-          things laid over it. A journey or an age asked for opens on it; a
-          place or a chapter still has its own map; the lists are behind
-          ?list=1. */}
-      {target && (target.kind === "place" || target.kind === "chapter") && (
-        <AtlasMap target={target} onClose={close} />
+          things laid over it. A journey, an age, a place or a chapter asked for
+          opens on it; the lists are behind ?list=1. */}
+      {target?.kind === "place" && <OneMap key={`p${target.id}`} start={{ place: target.id }} />}
+      {target?.kind === "chapter" && (
+        <OneMap
+          key={`c${target.book}.${target.chapter}`}
+          start={{ chapter: [target.book, target.chapter] }}
+        />
       )}
       {target?.kind === "journey" && <OneMap key={`j${target.id}`} start={{ journey: target.id }} />}
       {target?.kind === "era" && (
