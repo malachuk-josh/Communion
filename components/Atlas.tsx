@@ -22,6 +22,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import AtlasMap from "@/components/AtlasMap";
+import OneMap from "@/components/OneMap";
 import Icon, { type IconName } from "@/components/Icon";
 import { AREA, bare, placeKindKey, type Places } from "@/components/PlaceCard";
 import {
@@ -132,6 +133,11 @@ export default function Atlas() {
       </div>
 
       {target && <AtlasMap target={target} onClose={close} />}
+      {/* Preview of an idea: Maps opens on one map, with everything else as
+          switches over it. The lists are still here, behind ?list=1. */}
+      {!target && !new URLSearchParams(query).has("list") && (
+        <OneMap onClose={() => router.replace("/maps?list=1", { scroll: false })} />
+      )}
     </div>
   );
 }

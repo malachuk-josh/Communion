@@ -9533,3 +9533,100 @@ button.compare-pick:last-child {
   max-width: 100%;
   max-height: 52vh;
 }
+
+/* One map (components/OneMap): the switches and the timeline over its foot */
+.one-panel.open {
+  max-height: 58%;
+}
+
+/* a column that scrolls, so nothing in it is squeezed to make room */
+.one-body > * {
+  flex: 0 0 auto;
+}
+
+.one-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.one-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.one-switch {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+}
+
+.one-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin: 0 -14px;
+  padding: 2px 14px;
+  align-items: center;
+}
+
+.one-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.one-strip > * {
+  flex: 0 0 auto;
+}
+
+.one-age {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--glass-border);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.one-age.on {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+}
+
+.one-age-name {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.one-age-years {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.one-told {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.one-told p {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
