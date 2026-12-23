@@ -52,20 +52,9 @@ export default function VerseSheet({
   onClose: () => void;
 }) {
   const { t } = useI18n();
-  const [copied, setCopied] = useState(false);
   const [picture, setPicture] = useState(false);
   // the cross-references open under their pill, as a row to choose from
   const [choosing, setChoosing] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`“${text}” — ${where}`);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // no clipboard here: nothing to say that would help
-    }
-  };
 
   return createPortal(
     <>
@@ -103,12 +92,8 @@ export default function VerseSheet({
 
         <div className="vsheet-acts">
           <button type="button" className="vsheet-act vsheet-main" onClick={() => setPicture(true)}>
-            <Icon name="picture" />
-            {t("vsheet.picture")}
-          </button>
-          <button type="button" className="vsheet-act" onClick={copy}>
-            <Icon name={copied ? "check" : "link"} />
-            {copied ? t("vsheet.copied") : t("vsheet.copy")}
+            <Icon name="share" />
+            {t("discover.share")}
           </button>
           {onJournal && (
             <button type="button" className="vsheet-act" onClick={onJournal}>
