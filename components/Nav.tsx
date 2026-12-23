@@ -21,7 +21,7 @@ import ThemeToggle from "@/components/ThemeToggle";
  * and the desktop row are written from the same order by hand — if they ever
  * disagree, a swipe would go somewhere the reader cannot see it went.
  */
-const TAB_ORDER = ["/discover", "/library", "/menu/journal", "/maps", "/"] as const;
+const TAB_ORDER = ["/discover", "/menu/journal", "/maps", "/"] as const;
 
 /*
  * What counts as a swipe across the tabs.
@@ -370,7 +370,6 @@ export default function Nav() {
   const isDiscover = pathname.startsWith("/discover") || pathname.startsWith("/bookshelf");
   const isJournal = pathname.startsWith("/menu/journal");
   const isMaps = pathname.startsWith("/maps");
-  const isLibrary = pathname.startsWith("/library");
 
   // The Home button always means the top of the Discover tab. From anywhere
   // else it opens there, whichever tab Home was left on (the new screen starts
@@ -405,12 +404,6 @@ export default function Nav() {
               scroll={false}
             >
               {t("nav.discover")}
-            </Link>
-            <Link
-              href="/library"
-              className={`nav-link${isLibrary ? " active" : ""}`}
-            >
-              {t("nav.library")}
             </Link>
             <Link
               href="/menu/journal"
@@ -467,8 +460,26 @@ export default function Nav() {
               that one the theme moved into the navigator, beside the menu. */}
           {!isWord && <ThemeToggle />}
           {!isWord && <AuthControls />}
-          {/* The star that turned study mode on was here. Its tools are on
-              the card a tap on a verse raises, so there is nothing to turn on. */}
+          {showPassage && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={study}
+              className={`theme-toggle study-toggle${study ? " on" : ""}`}
+              onClick={pressStudy}
+              aria-label={t("reader.study")}
+              title={t("reader.study")}
+            >
+              {/* drawn rather than typed: the ✦ glyph sits off-centre in its
+                  em box, and by a different amount in every fallback font */}
+              <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 1.4c.62 5.98 4.6 9.96 10.6 10.6-6 .62-9.98 4.6-10.6 10.6-.62-6-4.6-9.98-10.6-10.6C7.4 11.36 11.38 7.38 12 1.4Z"
+                />
+              </svg>
+            </button>
+          )}
           </div>
         </div>
       </nav>
@@ -489,12 +500,8 @@ export default function Nav() {
           onClick={homeClick}
           scroll={false}
         >
-          <span className="bn-icon"><Icon name="sun" /></span>
+          <span className="bn-icon"><Icon name="globe" /></span>
           <span>{t("nav.discover")}</span>
-        </Link>
-        <Link href="/library" className={isLibrary ? "active" : ""}>
-          <span className="bn-icon"><Icon name="books" /></span>
-          <span>{t("nav.library")}</span>
         </Link>
         <Link
           href="/menu/journal"

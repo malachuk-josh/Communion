@@ -52,13 +52,31 @@ export function ReadingProvider({ children }: { children: React.ReactNode }) {
   /** the same answer, readable from a callback without a stale closure */
   const studyRef = useRef(false);
 
-  // Study mode is gone: its tools are on the card a tap on a verse raises
-  // (components/VerseSheet), in the one way of reading there is now. The
-  // switch stays in the shape of things so nothing that asks falls over, and
-  // a reader who left it on last time is simply reading.
+  // read after mount: the server has no idea which mode this reader left in
+  useEffect(() => {
+    try {
+      if (readLocal("communion.studyMode") === "1") {
+        studyRef.current = true;
+        setStudy(true);
+      }
+    } catch {
+      // storage blocked — study mode simply starts off
+    }
+  }, []);
 
   const setStudyMode = useCallback((on: boolean) => {
-    void on; // nothing to turn on
+    if (studyRef.current === on) return;
+    // Study mode changes the height of every verse in the book, so the reader
+    // has to note where they are BEFORE the switch — once React has committed
+    // it, the old layout is gone and there is nothing left to measure against.
+    window.dispatchEvent(new Event(STUDY_WILL_CHANGE));
+    studyRef.current = on;
+    try {
+      writeLocal("communion.studyMode", on ? "1" : "0");
+    } catch {
+      // storage blocked — the choice just won't outlive this visit
+    }
+    setStudy(on);
   }, []);
 
   const toggleStudy = useCallback(

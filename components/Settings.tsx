@@ -36,7 +36,6 @@ import { faceStack } from "@/lib/typefaces";
 import ReadingSliders from "@/components/ReadingSliders";
 import TypefacePicker from "@/components/TypefacePicker";
 import SharePill from "@/components/SharePill";
-import { readVerseLines, writeVerseLines } from "@/lib/verseLines";
 
 
 const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
@@ -91,7 +90,6 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
   const [nameError, setNameError] = useState("");
   const [offlineOpen, setOfflineOpen] = useState(false);
   const [redLetter, setRedLetter] = useState(false);
-  const [verseLines, setVerseLines] = useState(false);
   const [textPics, setTextPics] = useTextPictures();
   const [bookPics, setBookPics] = useBookPictures();
   // how Scripture is set in The Word; see lib/readingText
@@ -101,7 +99,6 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
 
   useEffect(() => {
     setRedLetter(readRedLetter());
-    setVerseLines(readVerseLines());
     setPt(readTextPt());
     setWeight(readTextWeight());
     setFace(readTextFace());
@@ -313,19 +310,6 @@ export default function Settings({ embedded = false }: { embedded?: boolean }) {
           <span className="wj">{t("settings.redLetter")}</span>
         </label>
         <p className="cal-hint">{t("settings.redLetterHint")}</p>
-        {/* what study mode's layout was, now a choice of its own */}
-        <label className="toggle-row">
-          <input
-            type="checkbox"
-            checked={verseLines}
-            onChange={(e) => {
-              setVerseLines(e.target.checked);
-              writeVerseLines(e.target.checked);
-            }}
-          />
-          <span>{t("settings.verseLines")}</span>
-        </label>
-        <p className="cal-hint">{t("settings.verseLinesHint")}</p>
         {/* the illustrated Bible in the text: the one setting the reading
             controls also hold, kept in step with them (lib/bibleArt) */}
         <label className="toggle-row">
