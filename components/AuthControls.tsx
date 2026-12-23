@@ -2,6 +2,7 @@
 
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import { useI18n } from "@/lib/i18n";
+import Icon from "@/components/Icon";
 
 // Renders nothing until Clerk keys are configured; then shows the real
 // sign-in button / user avatar in the nav.
@@ -16,7 +17,16 @@ export default function AuthControls() {
         </SignInButton>
       </SignedOut>
       <SignedIn>
-        <UserButton />
+        {/* the picture's own menu knows the way to settings too */}
+        <UserButton>
+          <UserButton.MenuItems>
+            <UserButton.Link
+              label={t("settings.title")}
+              labelIcon={<Icon name="gear" />}
+              href="/settings"
+            />
+          </UserButton.MenuItems>
+        </UserButton>
       </SignedIn>
     </>
   );

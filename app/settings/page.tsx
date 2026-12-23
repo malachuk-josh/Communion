@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import Settings from "@/components/Settings";
 
-// Settings lives in Home now, as its third tab; keep old links working.
-export default function SettingsRedirect() {
-  redirect("/discover?tab=settings");
+// Settings is a page of its own: a list of rows, each opening its screen.
+export default function SettingsPage() {
+  return <Settings />;
 }

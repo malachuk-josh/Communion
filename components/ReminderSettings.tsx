@@ -31,7 +31,8 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
   return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
 }
 
-export default function ReminderSettings() {
+/** `plain` leaves the heading off, for a screen that already has one. */
+export default function ReminderSettings({ plain = false }: { plain?: boolean }) {
   const { t, lang } = useI18n();
   const [push, setPush] = useState<PushState>("loading");
   // The verse of the day is a choice kept on the account, unlike the switch
@@ -165,15 +166,15 @@ export default function ReminderSettings() {
 
   return (
     <>
-      <div className="section-head">
-        <h2>{t("settings.notifications")}</h2>
-      </div>
+      {!plain && (
+        <div className="section-head">
+          <h2>{t("settings.notifications")}</h2>
+        </div>
+      )}
       <div className="glass card">
         <div className="pref-row">
           <span>
             <Icon name="bell" /> {t("settings.pushLabel")}
-            <br />
-            <small className="cal-hint">{t("settings.pushHint")}</small>
           </span>
           {push === "on" ? (
             <button className="btn btn-sm" onClick={disablePush}>
@@ -199,8 +200,6 @@ export default function ReminderSettings() {
         <div className="pref-row">
           <span>
             <Icon name="book" /> {t("discover.votd")}
-            <br />
-            <small className="cal-hint">{t("settings.votdHint")}</small>
           </span>
           {verse === "on" ? (
             <button className="btn btn-sm" onClick={verseOff}>

@@ -19,7 +19,7 @@ export interface MenuItem {
 }
 
 /** Home's tabs, the Journal's and Maps', in the order their rows show them. */
-export const HOME_TABS = ["scripture", "wall", "settings"] as const;
+export const HOME_TABS = ["scripture", "wall"] as const;
 export const JOURNAL_TABS = ["bookmarks", "notes", "plans"] as const;
 export const MAP_TABS = ["journeys", "places", "eras", "timeline"] as const;
 
@@ -35,8 +35,7 @@ export const TABS_AT: Record<string, { page: string; tabs: readonly string[] }> 
 };
 
 export const MENU_ITEMS: MenuItem[] = [
-  // Settings lives in Home now; the menu still knows the way there
-  { href: "/discover?tab=settings", icon: "gear", key: "settings" },
+  { href: "/settings", icon: "gear", key: "settings" },
   { href: "/menu/about", icon: "dove", key: "about" },
 ];
 

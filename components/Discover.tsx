@@ -34,7 +34,6 @@ import PictureShelf from "@/components/PictureShelf";
 import { WallSignIn } from "@/components/SignInNeeded";
 import { signInNeeded, useAccount } from "@/lib/account";
 import PlanBuilder from "@/components/PlanBuilder";
-import Settings from "@/components/Settings";
 import { HOME_TAB_EVENT, HOME_TABS } from "@/lib/menuItems";
 import { jumpToTop, scrollToY } from "@/lib/scroller";
 import SharePill from "@/components/SharePill";
@@ -89,14 +88,13 @@ export default function Discover() {
       // the link outranks what the page would otherwise remember.
       setTab("scripture");
     }
-    // Settings used to be a page of its own, and the links that went there —
-    // the menu's, the concordance's "download for offline" — now come here
-    // and say which tab they mean. #offline opens the download screen inside.
+    // Settings was a tab here for a while; a link that still says so is
+    // sent on to the page it has now, with the screen it asked for.
     if (
       new URLSearchParams(window.location.search).get("tab") === "settings" ||
       window.location.hash === "#offline"
     ) {
-      setTab("settings");
+      window.location.replace(`/settings${window.location.hash}`);
     }
     // setTab is stable, and listing it would re-run this on every render
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -145,28 +143,15 @@ export default function Discover() {
         >
           <Icon name="wall" /> {t("wall.mine")}
         </button>
-        <button
-          className={tab === "settings" ? "active" : ""}
-          onClick={() => setTab("settings")}
-          aria-pressed={tab === "settings"}
-        >
-          <Icon name="gear" /> {t("settings.title")}
-        </button>
       </div>
       {/* everything under the tab row, which is what moves when a swipe
           changes the tab (components/Nav) */}
       <div className="tab-pane">
       <p className="subtitle">
-        {tab === "scripture"
-          ? t("discover.subtitleScripture")
-          : tab === "wall"
-            ? t("wall.mineLead")
-            : t("settings.subtitle")}
+        {tab === "scripture" ? t("discover.subtitleScripture") : t("wall.mineLead")}
       </p>
 
-      {tab === "settings" ? (
-        <Settings embedded />
-      ) : tab === "wall" ? (
+      {tab === "wall" ? (
         // Both live on the account. Signed out, the server has nowhere to
         // keep a verse or a prayer, so this asks for one rather than offer
         // an empty wall and an Add button that cannot save.

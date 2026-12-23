@@ -13,6 +13,11 @@ const dictionaries = {
     "settings.title": "Settings",
     "settings.subtitle": "How Communion looks and reads, your account, and your reminders.",
     "settings.reading": "Reading",
+    "settings.rowLook": "Theme and language",
+    "settings.rowReading": "Typeface, size, red letters, pictures",
+    "settings.rowNotify": "Verse of the day and notifications",
+    "settings.rowOffline": "Download to read without a connection",
+    "settings.rowAccount": "Your name and sign-in",
     "settings.readingHint": "How Scripture is set in The Word. You can also pinch the text there to change its size.",
     "settings.typeface":
       "Typeface",
@@ -1095,6 +1100,11 @@ const dictionaries = {
     "settings.title": "Ajustes",
     "settings.subtitle": "Cómo se ve y se lee Communion, tu cuenta y tus recordatorios.",
     "settings.reading": "Lectura",
+    "settings.rowLook": "Tema e idioma",
+    "settings.rowReading": "Letra, tamaño, letras rojas, imágenes",
+    "settings.rowNotify": "Versículo del día y notificaciones",
+    "settings.rowOffline": "Descarga para leer sin conexión",
+    "settings.rowAccount": "Tu nombre e inicio de sesión",
     "settings.readingHint": "Cómo se compone la Escritura en La Palabra. También puedes pellizcar el texto allí para cambiar su tamaño.",
     "settings.typeface":
       "Tipo de letra",
