@@ -33,7 +33,6 @@ export default function PictureShelf() {
           {t("pics.seeAll")}
         </Link>
       </div>
-      <p className="subtitle plans-lead">{t("pics.lead")}</p>
       <div className="shelf-row">
         {(bible?.stories ?? []).map((s) => {
           const c = artOf(bible!, s.cover);

@@ -193,7 +193,7 @@ writeFileSync(
   INDEX,
   JSON.stringify({
     // what a reader is told every one of these is
-    note: "Study reconstructions: AI-generated from the sources listed, not recovered originals.",
+    note: "Study reconstructions from the sources listed, not recovered originals.",
     items: Object.fromEntries(items.map(({ id, ...rest }) => [id, rest])),
     chapters: Object.fromEntries(
       Object.entries(chapters).sort(([a], [b]) => {

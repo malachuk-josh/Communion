@@ -149,7 +149,7 @@ const storyList = Object.keys(stories)
 writeFileSync(
   INDEX,
   JSON.stringify({
-    note: "AI-generated illustrations, made to follow the King James text; artistic interpretations, not historical records.",
+    note: "Illustrations made to follow the King James text; artistic interpretations, not historical records.",
     items,
     chapters,
     stories: storyList,
