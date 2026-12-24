@@ -332,6 +332,7 @@ export async function deleteAccount(userId: string): Promise<Erasure> {
     keys.userNotifs(userId),
     keys.userWall(userId),
     keys.userPrayers(userId),
+    keys.userDays(userId),
     keys.prayerRate(userId),
     keys.messageRate(userId),
     keys.inviteRate(userId),

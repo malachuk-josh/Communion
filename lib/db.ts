@@ -227,6 +227,8 @@ export const keys = {
    * single delete by the reference itself.
    */
   userWall: (userId: string) => `user:${userId}:wall`,
+  /** the days the reader read and prayed (lib/tracker.ts) */
+  userDays: (userId: string) => `user:${userId}:days`,
   /** the reader's own prayer list, beside the wall (lib/prayers.ts) */
   userPrayers: (userId: string) => `user:${userId}:prayers`,
   /** Whom the owner has handed the dashboard to, beyond the owner. */

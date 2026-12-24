@@ -35,6 +35,7 @@ import { WallSignIn } from "@/components/SignInNeeded";
 import { signInNeeded, useAccount } from "@/lib/account";
 import PlanBuilder from "@/components/PlanBuilder";
 import { HOME_TAB_EVENT, HOME_TABS } from "@/lib/menuItems";
+import Trackers from "@/components/Trackers";
 import { jumpToTop, scrollToY } from "@/lib/scroller";
 import SharePill from "@/components/SharePill";
 import VersePicture from "@/components/VersePicture";
@@ -159,6 +160,8 @@ export default function Discover() {
           <WallSignIn />
         ) : (
           <>
+            {/* first: whether today has been read in and prayed in */}
+            <Trackers />
             <MyWall />
             {/* under the verses: what the reader is praying about, which is
                 theirs alone in the same way the wall is */}

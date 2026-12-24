@@ -39,6 +39,7 @@ import {
   parseBmKey,
 } from "@/lib/bookmarkKey";
 import { HL_COLORS, HL_SWATCH, hlColor, type HlColor } from "@/lib/highlight";
+import { markRead } from "@/lib/tracker";
 import { api, guestId } from "@/lib/client";
 import BookNav from "@/components/BookNav";
 import Icon from "@/components/Icon";
@@ -472,6 +473,32 @@ export default function Reader({
     // and the panel clears it from CSS
     return () => window.removeEventListener("keydown", onKey);
   }, [panelOpen, setPanelOpen]);
+
+  /*
+   * Reading in The Word counts for the day's reading (lib/tracker). What
+   * counts is the reader moving the page themselves: the page also scrolls
+   * on its own, to the verse a link asked for, and opening a link is not
+   * reading. So a scroll counts only just after a touch, a wheel or a key.
+   */
+  useEffect(() => {
+    let moved = 0;
+    const touch = () => {
+      moved = Date.now();
+    };
+    const scrolled = () => {
+      if (Date.now() - moved < 1500) markRead();
+    };
+    const off = onPageScroll(scrolled);
+    window.addEventListener("touchmove", touch, { passive: true });
+    window.addEventListener("wheel", touch, { passive: true });
+    window.addEventListener("keydown", touch);
+    return () => {
+      off();
+      window.removeEventListener("touchmove", touch);
+      window.removeEventListener("wheel", touch);
+      window.removeEventListener("keydown", touch);
+    };
+  }, []);
 
   // bookmarks sync across devices per user (guests: per browser)
   useEffect(() => {
