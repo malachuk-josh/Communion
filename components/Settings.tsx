@@ -179,7 +179,13 @@ export default function Settings() {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute(
         "content",
-        next === "light" ? "#f3e8cf" : next === "grey" ? "#000000" : "#0b0d1a"
+        next === "light"
+          ? "#f3e8cf"
+          : next === "white"
+            ? "#ffffff"
+            : next === "grey"
+              ? "#000000"
+              : "#0b0d1a"
       );
   };
 
@@ -191,7 +197,9 @@ export default function Settings() {
   const themeName =
     theme === "light"
       ? t("settings.themeLight")
-      : theme === "grey"
+      : theme === "white"
+        ? t("settings.themeWhite")
+        : theme === "grey"
         ? t("settings.themeGrey")
         : t("settings.themeDark");
 
@@ -281,7 +289,7 @@ export default function Settings() {
         <div className="glass card">
           <div className="set-field">
             <span>{t("settings.theme")}</span>
-            <div className="lang-toggle set-seg" role="group">
+            <div className="lang-toggle set-seg set-seg-four" role="group">
               <button
                 className={theme === "dark" ? "active" : ""}
                 onClick={() => applyTheme("dark")}
@@ -299,6 +307,12 @@ export default function Settings() {
                 onClick={() => applyTheme("light")}
               >
                 <Icon name="parchment" /> {t("settings.themeLight")}
+              </button>
+              <button
+                className={theme === "white" ? "active" : ""}
+                onClick={() => applyTheme("white")}
+              >
+                <Icon name="sun" /> {t("settings.themeWhite")}
               </button>
             </div>
           </div>

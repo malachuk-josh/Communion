@@ -40,7 +40,7 @@ html {
   touch-action: pan-x pan-y;
 }
 
-:root[data-theme="light"] {
+:root:is([data-theme="light"], [data-theme="white"]) {
   background: #f3e8cf;
 }
 
@@ -66,7 +66,7 @@ html {
  * (app/textures/parchment-mottle.png) that the browser simply enlarges — it
  * is all soft gradient, and comes out of the enlargement unchanged.
  */
-:root[data-theme="light"] {
+:root:is([data-theme="light"], [data-theme="white"]) {
   --bg-0: #e9d9b8;
   --bg-1: #f3e7cc;
   --ink: #2e2316;
@@ -84,13 +84,13 @@ html {
   --paper-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxODAnIGhlaWdodD0nMTgwJz48ZmlsdGVyIGlkPSdkJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9J3NSR0InPjxmZVR1cmJ1bGVuY2UgdHlwZT0nZnJhY3RhbE5vaXNlJyBiYXNlRnJlcXVlbmN5PScuOScgbnVtT2N0YXZlcz0nMycgc2VlZD0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAuMjkgIDAgMCAwIDAgLjE5ICAwIDAgMCAwIC4wOCAgMC44MDAgMCAwIDAgLTAuNDQ4Jy8+PC9maWx0ZXI+PGZpbHRlciBpZD0nbCcgeD0nMCcgeT0nMCcgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSdzUkdCJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjknIG51bU9jdGF2ZXM9JzMnIHNlZWQ9JzknIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9JzAgMCAwIDAgMSAgMCAwIDAgMCAuOTggIDAgMCAwIDAgLjkyICAtMC43MjAgMCAwIDAgMC4zMDInLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjZCknLz48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbCknLz48L3N2Zz4=");
 }
 
-:root[data-theme="light"] {
+:root:is([data-theme="light"], [data-theme="white"]) {
   color-scheme: light;
 }
 
 /* the page: edges darkened by handling, the tooth, the mottling of age, a
    little more light where the eye rests, and the parchment under all of it */
-:root[data-theme="light"] .bg-scene {
+:root:is([data-theme="light"], [data-theme="white"]) .bg-scene {
   background:
     radial-gradient(135% 100% at 50% 40%, transparent 58%, rgba(120, 80, 32, 0.1) 82%, rgba(96, 62, 22, 0.2) 100%),
     var(--paper-grain) 0 0 / 180px 180px,
@@ -108,7 +108,7 @@ html {
  * until the body stood aside. Only here, for now — the other two themes look
  * the way their readers know them, and showing their scenes would change that.
  */
-:root[data-theme="light"] body {
+:root:is([data-theme="light"], [data-theme="white"]) body {
   background: transparent;
 }
 
@@ -120,9 +120,9 @@ html {
  * nothing here touches the backgrounds those rules were careful about. The
  * chapter arrows beside the bar are painted like it, and take its grain too.
  */
-:root[data-theme="light"] .nav::before,
-:root[data-theme="light"] .bottom-nav::before,
-:root[data-theme="light"] .chap-arrow::before {
+:root:is([data-theme="light"], [data-theme="white"]) .nav::before,
+:root:is([data-theme="light"], [data-theme="white"]) .bottom-nav::before,
+:root:is([data-theme="light"], [data-theme="white"]) .chap-arrow::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -136,7 +136,7 @@ html {
 /* installed app, light theme: the transparent status bar shows white text,
    so paint a warm dark band exactly under it to keep the clock readable */
 @media (display-mode: standalone) {
-  :root[data-theme="light"] .nav {
+  :root:is([data-theme="light"], [data-theme="white"]) .nav {
     background: linear-gradient(
       180deg,
       rgba(43, 33, 18, 0.88) 0,
@@ -148,7 +148,7 @@ html {
 
 /* a fresher leaf laid on the old one: the same tooth through it, softened by
    the blur, and its own edges a shade darker than its middle */
-:root[data-theme="light"] .glass {
+:root:is([data-theme="light"], [data-theme="white"]) .glass {
   box-shadow:
     0 12px 30px rgba(92, 64, 26, 0.14),
     inset 0 0 22px rgba(150, 108, 48, 0.09),
@@ -160,31 +160,31 @@ html {
    through the scrim behind them that came out a muddy beige — on the very
    surfaces where commentary and the devotional are read. Nearly opaque, and
    the lightest parchment in the app. */
-:root[data-theme="light"] .glass.modal,
-:root[data-theme="light"] .glass.side-panel,
-:root[data-theme="light"] .glass.lex-sheet {
+:root:is([data-theme="light"], [data-theme="white"]) .glass.modal,
+:root:is([data-theme="light"], [data-theme="white"]) .glass.side-panel,
+:root:is([data-theme="light"], [data-theme="white"]) .glass.lex-sheet {
   background: rgba(249, 242, 224, 0.9);
 }
 
-:root[data-theme="light"] input,
-:root[data-theme="light"] select,
-:root[data-theme="light"] textarea {
+:root:is([data-theme="light"], [data-theme="white"]) input,
+:root:is([data-theme="light"], [data-theme="white"]) select,
+:root:is([data-theme="light"], [data-theme="white"]) textarea {
   background: rgba(252, 247, 233, 0.7);
 }
 
-:root[data-theme="light"] select option {
+:root:is([data-theme="light"], [data-theme="white"]) select option {
   background: var(--bg-1);
 }
 
-:root[data-theme="light"] .btn:hover {
+:root:is([data-theme="light"], [data-theme="white"]) .btn:hover {
   background: rgba(255, 253, 246, 0.9);
 }
 
-:root[data-theme="light"] .modal-overlay {
+:root:is([data-theme="light"], [data-theme="white"]) .modal-overlay {
   background: rgba(74, 58, 30, 0.35);
 }
 
-:root[data-theme="light"] .error-text {
+:root:is([data-theme="light"], [data-theme="white"]) .error-text {
   color: #a33d33;
 }
 
@@ -1278,12 +1278,12 @@ html.welcoming {
   display: none;
 }
 
-:root[data-theme="light"] .tour-slide img.tour-dark,
+:root:is([data-theme="light"], [data-theme="white"]) .tour-slide img.tour-dark,
 :root[data-theme="grey"] .tour-slide img.tour-dark {
   display: none;
 }
 
-:root[data-theme="light"] .tour-slide img.tour-light {
+:root:is([data-theme="light"], [data-theme="white"]) .tour-slide img.tour-light {
   display: block;
 }
 
@@ -1768,7 +1768,7 @@ mark {
   animation: fade-in 0.2s ease;
 }
 
-:root[data-theme="light"] .panel-scrim {
+:root:is([data-theme="light"], [data-theme="white"]) .panel-scrim {
   background: rgba(74, 58, 30, 0.35);
 }
 
@@ -2758,8 +2758,8 @@ mark {
   margin-bottom: 16px;
 }
 
-:root[data-theme="light"] .ctx-map,
-:root[data-theme="light"] .map-full {
+:root:is([data-theme="light"], [data-theme="white"]) .ctx-map,
+:root:is([data-theme="light"], [data-theme="white"]) .map-full {
   /* an old map's water and ground: a greyed sea, land the colour of the page */
   --map-now: rgba(84, 62, 150, 0.85);
   --map-sea: #bfcdcc;
@@ -3017,7 +3017,7 @@ mark {
   pointer-events: none;
 }
 
-:root[data-theme="light"] .mp-relief {
+:root:is([data-theme="light"], [data-theme="white"]) .mp-relief {
   mix-blend-mode: hard-light;
   opacity: 0.55;
 }
@@ -3106,8 +3106,8 @@ mark {
   --realm-fill: 0.17;
 }
 
-:root[data-theme="light"] .map-full,
-:root[data-theme="light"] .timeline {
+:root:is([data-theme="light"], [data-theme="white"]) .map-full,
+:root:is([data-theme="light"], [data-theme="white"]) .timeline {
   --realm-0: 176, 128, 16;
   --realm-1: 181, 71, 106;
   --realm-2: 36, 132, 118;
@@ -9224,7 +9224,7 @@ button.compare-pick:last-child {
   color: #0a84ff;
 }
 
-:root[data-theme="light"] .install-key {
+:root:is([data-theme="light"], [data-theme="white"]) .install-key {
   background: rgba(0, 122, 255, 0.1);
   color: #007aff;
 }
@@ -10216,4 +10216,101 @@ input.one-slider {
 
 .trk-pair .glass.card {
   margin: 0;
+}
+
+/*
+ * ---- white: black on white, and nothing else ----
+ *
+ * The plain card of the share sheet, made a theme. It is a light theme, so
+ * everything Parchment needed because it is light (the rules above written
+ * for both) holds here too; what follows takes the parchment back out of
+ * them: no tooth, no mottling, no warm edges, and ink where the gold was.
+ */
+:root[data-theme="white"] {
+  background: #fff;
+  --bg-0: #ffffff;
+  --bg-1: #ffffff;
+  --ink: #16171c;
+  --ink-dim: rgba(22, 23, 28, 0.68);
+  --ink-faint: rgba(22, 23, 28, 0.5);
+  --glass: rgba(22, 23, 28, 0.025);
+  --glass-strong: rgba(22, 23, 28, 0.055);
+  --glass-border: rgba(22, 23, 28, 0.14);
+  --glass-border-bright: rgba(22, 23, 28, 0.32);
+  --gold: #16171c;
+  --gold-soft: rgba(22, 23, 28, 0.08);
+  --violet: #55565c;
+  --wj: #b3261e;
+  --bar: rgb(255, 255, 255);
+  --paper-grain: none;
+  color-scheme: light;
+}
+
+:root[data-theme="white"] .bg-scene {
+  background: #fff;
+}
+
+:root[data-theme="white"] .nav::before,
+:root[data-theme="white"] .bottom-nav::before,
+:root[data-theme="white"] .chap-arrow::before {
+  display: none;
+}
+
+@media (display-mode: standalone) {
+  :root[data-theme="white"] .nav {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 23, 28, 0.9) 0,
+      rgba(22, 23, 28, 0.9) env(safe-area-inset-top, 0px),
+      #fff env(safe-area-inset-top, 0px)
+    );
+  }
+}
+
+:root[data-theme="white"] .glass {
+  box-shadow: 0 1px 3px rgba(22, 23, 28, 0.06);
+}
+
+:root[data-theme="white"] .glass.modal,
+:root[data-theme="white"] .glass.side-panel,
+:root[data-theme="white"] .glass.lex-sheet {
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(22, 23, 28, 0.18);
+}
+
+:root[data-theme="white"] input,
+:root[data-theme="white"] select,
+:root[data-theme="white"] textarea {
+  background: #fff;
+}
+
+:root[data-theme="white"] .btn:hover {
+  background: #f2f2f3;
+}
+
+:root[data-theme="white"] .modal-overlay {
+  background: rgba(22, 23, 28, 0.32);
+}
+
+/* a plain map: pale water, white ground, ink for the coast */
+:root[data-theme="white"] .ctx-map,
+:root[data-theme="white"] .map-full {
+  --map-now: rgba(22, 23, 28, 0.85);
+  --map-sea: #e6eaed;
+  --map-land: #ffffff;
+  --map-coast: rgba(22, 23, 28, 0.5);
+  --map-river: rgba(62, 98, 140, 0.72);
+  --map-desert: rgba(22, 23, 28, 0.045);
+  --map-range: rgba(22, 23, 28, 0.07);
+  --map-plain: rgba(22, 23, 28, 0.03);
+}
+
+/* four themes do not fit one row of a phone: two rows of two */
+.set-seg.set-seg-four {
+  flex-wrap: wrap;
+  border-radius: 18px;
+}
+
+.set-seg.set-seg-four button {
+  flex: 1 1 50%;
 }

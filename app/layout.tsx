@@ -75,7 +75,7 @@ export default function RootLayout({
               // storage access itself can throw where it is blocked by
               // policy, so the read sits inside its own try and the theme
               // falls back to the default rather than taking the page down
-              'var t;try{t=localStorage.getItem("communion.theme")}catch(e){t=null}try{if(t!=="dark"&&t!=="light")t="grey";if(t!=="dark")document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="light"?"#f3e8cf":t==="grey"?"#000000":"#0b0d1a")}catch(e){}',
+              'var t;try{t=localStorage.getItem("communion.theme")}catch(e){t=null}try{if(t!=="dark"&&t!=="light"&&t!=="white")t="grey";if(t!=="dark")document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="light"?"#f3e8cf":t==="white"?"#ffffff":t==="grey"?"#000000":"#0b0d1a")}catch(e){}',
           }}
         />
         <LanguageProvider>

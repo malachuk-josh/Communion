@@ -21,18 +21,21 @@ import { useDocumentTheme, type Theme } from "@/lib/theme";
 const NEXT: Record<Theme, Theme> = {
   dark: "grey",
   grey: "light",
-  light: "dark",
+  light: "white",
+  white: "dark",
 };
 
 const BAR: Record<Theme, string> = {
   dark: "#0b0d1a",
   grey: "#000000",
   light: "#f3e8cf",
+  white: "#ffffff",
 };
 
 const LABEL: Record<Theme, string> = {
   grey: "Switch to grey scale",
   light: "Switch to Parchment",
+  white: "Switch to White",
   dark: "Switch to Illuminated",
 };
 
@@ -64,7 +67,15 @@ export default function ThemeToggle({
       title={LABEL[NEXT[theme]]}
     >
       <Icon
-        name={theme === "dark" ? "news" : theme === "grey" ? "parchment" : "candle"}
+        name={
+          theme === "dark"
+            ? "news"
+            : theme === "grey"
+              ? "parchment"
+              : theme === "light"
+                ? "sun"
+                : "candle"
+        }
       />
     </button>
   );
