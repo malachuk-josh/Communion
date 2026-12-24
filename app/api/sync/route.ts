@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getUserId } from "@/lib/auth";
 import { NOTE_MAX, getBook } from "@/lib/bible";
 import { BM_KEY, parseBmKey } from "@/lib/bookmarkKey";
+import { isHlColor } from "@/lib/highlight";
 import { db, keys } from "@/lib/db";
 import { resolvePlan } from "@/lib/customPlans";
 import type { Plan } from "@/lib/plans";
@@ -17,7 +18,7 @@ const MAX_BOOKMARKS = 200;
 const MAX_COLLECTIONS = 40;
 
 type Op =
-  | { kind: "bookmark.set"; key: string; t: number; l?: string; c?: string; o?: number }
+  | { kind: "bookmark.set"; key: string; t: number; l?: string; c?: string; o?: number; h?: string }
   | { kind: "bookmark.del"; key: string }
   | { kind: "collection.set"; id: string; name: string }
   | { kind: "collection.del"; id: string }
@@ -181,9 +182,11 @@ export async function POST(req: Request) {
               delete marks[oldest[0]];
             }
           }
-          const entry: { t: number; l?: string; c?: string; o?: number } = {
+          const entry: { t: number; l?: string; c?: string; o?: number; h?: string } = {
             t: Number(op.t) || Date.now(),
           };
+          // the highlight's colour; anything else is dropped and reads as gold
+          if (isHlColor(op.h)) entry.h = op.h;
           const label = op.l?.trim().slice(0, 120);
           if (label) entry.l = label;
           // where a hand-sorted collection puts it. Absent means "not sorted

@@ -26,6 +26,7 @@ import {
   parseBmKey,
   type BmRef,
 } from "@/lib/bookmarkKey";
+import { HL_COLORS, HL_SWATCH, hlColor, type HlColor } from "@/lib/highlight";
 import { useI18n, type Lang, type MessageKey } from "@/lib/i18n";
 import { useStickyTab } from "@/lib/stickyTab";
 import { PLANS, readingHref, readingLabel } from "@/lib/plans";
@@ -120,6 +121,8 @@ export default function Journal() {
   const [tab, setTab] = useStickyTab<Tab>("journal", "bookmarks", JOURNAL_TABS);
   const [notes, setNotes] = useState<NoteRow[]>([]);
   const [bookmarks, setBookmarks] = useState<Record<string, BmEntry>>({});
+  /** the one highlight colour being shown, or all of them */
+  const [hue, setHue] = useState<HlColor | null>(null);
   const [collections, setCollections] = useState<Record<string, BmCollection>>(
     {}
   );
@@ -468,6 +471,7 @@ export default function Journal() {
       l: entry.l,
       c: entry.c,
       o: entry.o,
+      h: entry.h,
       ts: Date.now(),
     });
     closeEdit();
@@ -498,6 +502,7 @@ export default function Journal() {
         l: entry.l,
         c: entry.c,
         o: at,
+        h: entry.h,
         ts: Date.now(),
       });
     });
@@ -852,6 +857,8 @@ export default function Journal() {
         return ref ? { key, ...ref, entry } : null;
       })
       .filter((row): row is NonNullable<typeof row> => row !== null)
+      // only one colour, if the reader asked for one
+      .filter((row) => !hue || hlColor(row.entry) === hue)
       .sort(
         (a, b) =>
           (a.entry.o ?? Infinity) - (b.entry.o ?? Infinity) || byRef(a, b)
@@ -870,7 +877,7 @@ export default function Journal() {
       groups.push({ id: "", name: t("journal.unfiled"), rows: loose });
     }
     return groups.filter((group) => group.rows.length > 0);
-  }, [bookmarks, collections, t]);
+  }, [bookmarks, collections, t, hue]);
 
   const planRows = useMemo(() => {
     // Having the plan is what makes it yours, not having read a day of it.
@@ -1128,10 +1135,34 @@ export default function Journal() {
           ))
         ))}
 
+      {/* one colour at a time, for a reader who gave the colours meanings */}
+      {tab === "bookmarks" && Object.keys(bookmarks).length > 0 && (
+        <div className="hl-filter" role="group" aria-label={t("journal.hlFilter")}>
+          <button
+            type="button"
+            className={`hl-all${hue === null ? " on" : ""}`}
+            aria-pressed={hue === null}
+            onClick={() => setHue(null)}
+          >
+            {t("journal.hlAll")}
+          </button>
+          {HL_COLORS.map((color) => (
+            <button
+              key={color}
+              type="button"
+              className={`hl-swatch${hue === color ? " on" : ""}`}
+              style={{ background: HL_SWATCH[color] }}
+              aria-pressed={hue === color}
+              aria-label={t(`reader.hl.${color}` as MessageKey)}
+              onClick={() => setHue(hue === color ? null : color)}
+            />
+          ))}
+        </div>
+      )}
       {tab === "bookmarks" &&
         (bookmarkGroups.length === 0 ? (
           <Empty
-            message={t("journal.noBookmarks")}
+            message={t(hue ? "journal.hlNone" : "journal.noBookmarks")}
             href="/"
             cta={t("journal.openWord")}
           />
@@ -1247,7 +1278,14 @@ export default function Journal() {
                         className="glass card jr-row jr-editing"
                       >
                         <div className="jr-go">
-                          <span className="jr-ref">{ref}</span>
+                          <span className="jr-ref">
+                          <span
+                            className="hl-dot"
+                            style={{ background: HL_SWATCH[hlColor(row.entry)] }}
+                            aria-hidden
+                          />
+                          {ref}
+                        </span>
                           {scripture && <p className="jr-verse">{scripture}</p>}
                           <input
                             className="jr-edit-field"
@@ -1361,7 +1399,14 @@ export default function Journal() {
                         href={`/?b=${row.b}&c=${row.c}&v=${row.v}`}
                         className="jr-go"
                       >
-                        <span className="jr-ref">{ref}</span>
+                        <span className="jr-ref">
+                          <span
+                            className="hl-dot"
+                            style={{ background: HL_SWATCH[hlColor(row.entry)] }}
+                            aria-hidden
+                          />
+                          {ref}
+                        </span>
                         {scripture ? (
                           <p className="jr-verse">{scripture}</p>
                         ) : (

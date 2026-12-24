@@ -245,6 +245,8 @@ export default function SharedCollection({
         const entry: BmEntry = {
           // a verse already kept keeps the day you kept it, not today
           t: bookmarks[key]?.t ?? now,
+          // and the colour you gave it
+          ...(bookmarks[key]?.h ? { h: bookmarks[key].h } : {}),
           ...(x.label ? { l: x.label.slice(0, 80) } : {}),
           ...(collectionId ? { c: collectionId } : {}),
         };
@@ -255,6 +257,7 @@ export default function SharedCollection({
           t: entry.t,
           l: entry.l,
           c: entry.c,
+          h: entry.h,
           ts: Date.now(),
         });
       }

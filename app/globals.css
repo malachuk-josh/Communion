@@ -10006,3 +10006,91 @@ input.one-slider {
   font-size: 0.86rem;
   color: var(--ink-dim);
 }
+
+/* ---- highlights: a colour laid over a kept verse ---- */
+.hl-gold { --hl: rgba(229, 180, 91, 0.36); }
+.hl-blue { --hl: rgba(111, 168, 232, 0.36); }
+.hl-rose { --hl: rgba(232, 143, 160, 0.36); }
+.hl-green { --hl: rgba(143, 207, 156, 0.36); }
+
+/* painted on the words, line by line, as a pen would — not as a box round
+   the paragraph */
+.verse-block.hl > p > span,
+.verse-line.hl > .hl-t,
+.prose-v.hl {
+  background: var(--hl);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.12em 0;
+  border-radius: 3px;
+}
+
+.hl-row,
+.hl-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hl-row {
+  padding: 10px 0 6px;
+}
+
+.hl-filter {
+  margin: 4px 0 14px;
+}
+
+.hl-row-label {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  margin-right: 2px;
+}
+
+.hl-swatch {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--glass-border);
+}
+
+.hl-swatch.on {
+  border-color: var(--bg, #0b0d1a);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.hl-clear,
+.hl-all {
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.84rem;
+  min-height: 34px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+
+.hl-clear {
+  margin-left: auto;
+}
+
+.hl-all.on {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.hl-dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  vertical-align: baseline;
+}

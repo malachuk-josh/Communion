@@ -22,6 +22,8 @@ export interface BmEntry {
   t: number;
   l?: string;
   c?: string;
+  /** the colour it is highlighted in; none reads as gold (lib/highlight) */
+  h?: string;
   /** where it sits when its collection has been put in an order by hand */
   o?: number;
 }

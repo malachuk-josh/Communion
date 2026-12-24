@@ -38,6 +38,7 @@ import {
   bmRefLabel,
   parseBmKey,
 } from "@/lib/bookmarkKey";
+import { HL_COLORS, HL_SWATCH, hlColor, type HlColor } from "@/lib/highlight";
 import { api, guestId } from "@/lib/client";
 import BookNav from "@/components/BookNav";
 import Icon from "@/components/Icon";
@@ -45,7 +46,7 @@ import ChapterMap from "@/components/ChapterMap";
 import StudyPictures from "@/components/StudyPictures";
 import TextPictures from "@/components/TextPictures";
 import { artOf, loadBibleArt, useTextPictures, type BibleArt } from "@/lib/bibleArt";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type MessageKey } from "@/lib/i18n";
 import {
   onScroll as onPageScroll,
   scrollByY,
@@ -143,6 +144,8 @@ interface BmEntry {
   c?: string;
   /** position within a hand-sorted collection — set in the journal */
   o?: number;
+  /** highlight colour; none reads as gold (lib/highlight) */
+  h?: string;
 }
 
 interface BmCollection {
@@ -1445,13 +1448,18 @@ export default function Reader({
     bmAt.get(`${bookNr}:${ch}:${verse}`);
 
   /**
-   * What this verse is marked with, if anything — the note's own text, or
-   * "Bookmark". Used to put a small star where an asterisk would go, so a
-   * verse you have written on is findable without turning study mode on.
+   * The note on this verse, if it has one. Used to put a small star where an
+   * asterisk would go, so a verse you have written on is findable without
+   * turning study mode on. A kept verse needs no star: it is painted.
    */
   const markOf = (ch: number, verse: number): string | null =>
-    notes[`${ch}:${verse}`] ||
-    (bmKeyAt(ch, verse) ? t("reader.bookmark") : null);
+    notes[`${ch}:${verse}`] || null;
+
+  /** The class that paints this verse in its highlight's colour, if kept. */
+  const hlAt = (ch: number, verse: number): string => {
+    const key = bmKeyAt(ch, verse);
+    return key ? ` hl hl-${hlColor(bookmarks[key])}` : "";
+  };
 
   /** Section title opening at this verse, if any. */
   /**
@@ -1977,6 +1985,28 @@ export default function Reader({
   };
 
   /**
+   * Lay a colour over a verse, keeping it if it was not kept. A verse inside
+   * a kept run recolours the run, as removing it removes the run.
+   */
+  const paintVerse = (ch: number, verse: number, end: number, color: HlColor) => {
+    const key = bmKeyAt(ch, verse) ?? bmKeyOf(bookNr, ch, verse, end);
+    const entry: BmEntry = { ...(bookmarks[key] ?? { t: Date.now() }), h: color };
+    const next = { ...bookmarks, [key]: entry };
+    setBookmarks(next);
+    void writeLocalState({ bookmarks: next });
+    void enqueue({
+      kind: "bookmark.set",
+      key,
+      t: entry.t,
+      l: entry.l,
+      c: entry.c,
+      o: entry.o,
+      h: entry.h,
+      ts: Date.now(),
+    });
+  };
+
+  /**
    * Stretch or shrink the run this bookmark holds.
    *
    * The range lives in the key, so changing it is a different bookmark: the
@@ -2018,6 +2048,7 @@ export default function Reader({
       l: entry.l,
       c: entry.c,
       o: entry.o,
+      h: entry.h,
       ts: Date.now(),
     });
     setBmSheet({ c: ch, v: verse, end });
@@ -2102,6 +2133,8 @@ export default function Reader({
       t: entry.t,
       l: entry.l,
       c: entry.c,
+      o: entry.o,
+      h: entry.h,
       ts: Date.now(),
     });
   };
@@ -2891,7 +2924,7 @@ export default function Reader({
                       key={v.verse}
                       id={ch === chapter ? `v-${v.verse}` : undefined}
                       data-v={`${ch}:${v.verse}`}
-                      className={`verse-block${
+                      className={`verse-block${hlAt(ch, v.verse)}${
                         ch === chapter && highlightVerse === v.verse
                           ? " verse-highlight"
                           : ""
@@ -3119,7 +3152,7 @@ export default function Reader({
                             <p
                               id={ch === chapter ? `v-${v.verse}` : undefined}
                               data-v={`${ch}:${v.verse}`}
-                              className={`verse-line${
+                              className={`verse-line${hlAt(ch, v.verse)}${
                                 opener ? " chapter-opener" : ""
                               }${
                                 ch === chapter && highlightVerse === v.verse
@@ -3134,7 +3167,9 @@ export default function Reader({
                               )}
                               <sup className="verse-num">{v.verse}</sup>
                               {lineMark(ch, v.verse)}
-                              {paintRed(v.text, redAt(ch, v.verse), { word: 0 })}
+                              <span className="hl-t">
+                                {paintRed(v.text, redAt(ch, v.verse), { word: 0 })}
+                              </span>
                               {mark && (
                                 <sup className="verse-mark" title={mark}>
                                   <StudyStar />
@@ -3160,7 +3195,7 @@ export default function Reader({
                               <span
                                 id={ch === chapter ? `v-${v.verse}` : undefined}
                                 data-v={`${ch}:${v.verse}`}
-                                className={`prose-v${
+                                className={`prose-v${hlAt(ch, v.verse)}${
                                   ch === chapter && highlightVerse === v.verse
                                     ? " verse-highlight"
                                     : ""
@@ -3198,7 +3233,7 @@ export default function Reader({
                       <p
                         id={ch === chapter ? `v-${v.verse}` : undefined}
                         data-v={`${ch}:${v.verse}`}
-                        className={`verse-line${
+                        className={`verse-line${hlAt(ch, v.verse)}${
                           ch === chapter && highlightVerse === v.verse
                             ? " verse-highlight"
                             : ""
@@ -3206,7 +3241,9 @@ export default function Reader({
                       >
                         <sup className="verse-num">{v.verse}</sup>
                         {lineMark(ch, v.verse)}
-                        {paintRed(v.text, redAt(ch, v.verse), { word: 0 })}
+                        <span className="hl-t">
+                          {paintRed(v.text, redAt(ch, v.verse), { word: 0 })}
+                        </span>
                         {mark && (
                           <sup className="verse-mark" title={mark}>
                             <StudyStar />
@@ -3552,22 +3589,6 @@ export default function Reader({
                 end: bmSheet.end,
               })}
             </span>
-            {/* Keeping the verse: a toggle in plain sight at the top of the
-                sheet, filled when it is kept, beside the way out. */}
-            <button
-              type="button"
-              className={`lex-close bm-toggle${sheetKept ? " on" : ""}`}
-              onClick={() => toggleBookmark(bmSheet.c, bmSheet.v, bmSheet.end)}
-              aria-pressed={sheetKept}
-              aria-label={t(
-                sheetKept ? "reader.removeBookmark" : "reader.bookmarkToggle"
-              )}
-              title={t(
-                sheetKept ? "reader.removeBookmark" : "reader.bookmarkToggle"
-              )}
-            >
-              <Icon name="bookmark" filled={sheetKept} />
-            </button>
             <button
               type="button"
               className="lex-close"
@@ -3579,6 +3600,37 @@ export default function Reader({
             >
               ✕
             </button>
+          </div>
+          {/* Highlighting the verse: four colours in plain sight at the top of
+              the sheet, the one it wears ringed, and a way to take it off. */}
+          <div className="hl-row" role="group" aria-label={t("reader.highlight")}>
+            <span className="hl-row-label">{t("reader.highlight")}</span>
+            {HL_COLORS.map((color) => {
+              const worn =
+                sheetKept &&
+                hlColor(bookmarks[bmKeyAt(bmSheet.c, bmSheet.v) ?? ""]) === color;
+              return (
+                <button
+                  key={color}
+                  type="button"
+                  className={`hl-swatch${worn ? " on" : ""}`}
+                  style={{ background: HL_SWATCH[color] }}
+                  aria-pressed={worn}
+                  aria-label={t(`reader.hl.${color}` as MessageKey)}
+                  title={t(`reader.hl.${color}` as MessageKey)}
+                  onClick={() => paintVerse(bmSheet.c, bmSheet.v, bmSheet.end, color)}
+                />
+              );
+            })}
+            {sheetKept && (
+              <button
+                type="button"
+                className="hl-clear"
+                onClick={() => toggleBookmark(bmSheet.c, bmSheet.v, bmSheet.end)}
+              >
+                {t("reader.removeBookmark")}
+              </button>
+            )}
           </div>
           {/* A sentence rarely ends where a verse does. The run starts at the
               verse that was pressed and can be drawn out to the end of the

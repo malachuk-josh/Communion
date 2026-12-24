@@ -18,6 +18,8 @@ export interface BookmarkEntry {
   c?: string;
   /** position within a hand-sorted collection */
   o?: number;
+  /** highlight colour */
+  h?: string;
 }
 
 function parseEntry(raw: string): BookmarkEntry {

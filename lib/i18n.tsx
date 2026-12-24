@@ -70,7 +70,7 @@ const dictionaries = {
     "menu.offline": "Offline",
     "offline.title": "Read offline",
     "offline.subtitle":
-      "Keep Scripture on this device. Once downloaded, reading, notes and bookmarks all work with no signal.",
+      "Keep Scripture on this device. Once downloaded, reading, notes and highlights all work with no signal.",
     "offline.reading": "Scripture & reading tools",
     "offline.readingDesc":
       "The King James text, section headings, chapter context and cross-references.",
@@ -83,7 +83,7 @@ const dictionaries = {
       "{names} cannot be downloaded. They are read a chapter at a time from their publishers, who allow only a few chapters to be held on a device, so they need a connection.",
     "offline.waiting": "{n} changes waiting to sync",
     "offline.waitingDesc":
-      "Notes and bookmarks you saved without a connection. They'll go up on their own the next time you're online.",
+      "Notes and highlights you saved without a connection. They'll go up on their own the next time you're online.",
     "offline.syncNow": "Sync now",
     "offline.saved": "On this device",
     "offline.finish": "Finish — {n} left",
@@ -95,17 +95,20 @@ const dictionaries = {
       "Your device may clear this if storage runs low. Downloading again restores it.",
     "offline.clear": "Remove downloads",
     "offline.clearConfirm":
-      "Remove everything downloaded for offline use? Notes and bookmarks are not affected.",
+      "Remove everything downloaded for offline use? Notes and highlights are not affected.",
     "offline.failed": "Some files could not be downloaded. Try again on a better connection.",
     "offline.unavailable": "This browser can't store Scripture for offline use.",
     "offline.note":
-      "Your wall and prayer list can be read offline, but changing them needs a connection, as does turning reminders on. Everything else — reading, search, notes, bookmarks and reading plans — works offline and syncs when you're back.",
+      "Your wall and prayer list can be read offline, but changing them needs a connection, as does turning reminders on. Everything else — reading, search, notes, highlights and reading plans — works offline and syncs when you're back.",
     "menu.about": "About Communion",
     "menu.aboutDesc": "What this app is for and how to use it",
     "journal.title": "Journal",
     "journal.subtitle": "Everything you have marked, written and read.",
     "journal.notes": "Notes",
-    "journal.bookmarks": "Bookmarks",
+    "journal.bookmarks": "Highlights",
+    "journal.hlFilter": "Show one colour",
+    "journal.hlAll": "All",
+    "journal.hlNone": "No highlights in this colour.",
     "journal.plans": "Plans",
     "journal.unfiled": "Unfiled",
     "journal.underway": "Under way",
@@ -205,7 +208,7 @@ const dictionaries = {
     "journal.noNotes":
       "Nothing written down yet. Open a verse in The Word and add a note — it will keep here.",
     "journal.noBookmarks":
-      "No bookmarks yet. Keep a verse in The Word and it will appear here.",
+      "No highlights yet. Highlight a verse in The Word and it will appear here.",
     "journal.noPlans":
       "No reading plan under way. Pick one on Home and your progress shows up here.",
     "journal.deleteNote": "Delete note",
@@ -279,7 +282,7 @@ const dictionaries = {
     "profile.account": "Account",
     "profile.signedInAs": "Signed in as",
     "profile.accountHint": "Manage your email, password, and sign-in options from the account button.",
-    "profile.signedOutHint": "Sign in to keep your bookmarks, notes, and plans across devices.",
+    "profile.signedOutHint": "Sign in to keep your highlights, notes, and plans across devices.",
     "profile.guestHint": "You're in guest mode — everything is saved to this browser only.",
     "push.promptTitle": "Reminders to read",
     "push.promptBody":
@@ -364,7 +367,7 @@ const dictionaries = {
     "about.how2":
       "Read slowly — tap the star for study mode, and follow a word back to the Hebrew or Greek behind it.",
     "about.how3":
-      "Keep what you find — bookmark a verse, write a note under it, and file it in a collection.",
+      "Keep what you find — highlight a verse, write a note under it, and file it in a collection.",
     "about.how4":
       "Hang a verse on your wall, and keep a prayer list beside it — mark the days you pray, and how each prayer is answered.",
     "about.how5":
@@ -386,7 +389,7 @@ const dictionaries = {
     "about.study7":
       "Original text — where no word in a verse could be matched, the Hebrew and Greek behind it, each listed once, in the order the English runs.",
     "about.study8":
-      "Journal — the verse's page in your journal. Keep it with the bookmark, alone or with the verses after it, write a note underneath, file it in a collection, or hang it on your wall.",
+      "Journal — the verse's page in your journal. Highlight it in one of four colours, alone or with the verses after it, write a note underneath, file it in a collection, or hang it on your wall.",
     "about.studyUnderlines": "About the underlines: only the King James is tagged word by word. In every other translation a word is underlined when it can be matched to the Berean Standard Bible, which carries an original behind each of its own words — solid where the Berean uses that word for that original in this very verse, dotted where the match comes from its wording elsewhere and is likely rather than certain. Roughly a quarter of the words on a page carry an underline at all; checked against the King James, nine in ten of those are right, the solid ones more often than the dotted. A word with nothing behind it is left plain and cannot be tapped, because a guess would look exactly like a finding. The Reina Valera has no underlines: the evidence is in English, so its verses use Original text instead.",
     "about.aiTitle":
       "Illumination",
@@ -756,32 +759,37 @@ const dictionaries = {
     "gram.title": "a title",
     "reader.approxNote":
       "Matched from elsewhere. The Berean Standard Bible renders this original with this word in other verses, but not in this one — so the match is likely rather than certain.",
-    "reader.bookmarks": "Bookmarks",
-    "reader.bookmark": "Bookmark",
+    "reader.bookmarks": "Highlights",
+    "reader.highlight": "Highlight",
+    "reader.hl.gold": "Gold",
+    "reader.hl.blue": "Blue",
+    "reader.hl.rose": "Rose",
+    "reader.hl.green": "Green",
+    "reader.bookmark": "Highlight",
     "reader.journal": "Journal",
     "reader.clearNote": "Clear",
     "reader.crossRefs": "Cross-references",
-    "reader.bookmarkToggle": "Bookmark this verse",
+    "reader.bookmarkToggle": "Highlight this verse",
     "reader.bmThrough": "Through",
     "reader.bmThisVerse": "This verse only",
-    "reader.bookmarksEmpty": "No bookmarks yet — in Study Mode, tap Journal under any verse and keep it with the bookmark at the top.",
-    "reader.removeBookmark": "Remove bookmark",
-    "reader.removeBookmarkConfirm": "Remove the bookmark on {ref}?",
+    "reader.bookmarksEmpty": "No highlights yet — in Study Mode, tap Journal under any verse and choose a colour at the top.",
+    "reader.removeBookmark": "Remove highlight",
+    "reader.removeBookmarkConfirm": "Remove the highlight on {ref}?",
     "reader.backTo": "Back to {ref}",
     "reader.backToJournal": "Back to Journal",
     "reader.newCollection": "New collection — a theme or topic…",
     "journal.newCollection": "New collection",
     "reader.newCollectionShort": "New collection…",
     "reader.unsorted": "Unsorted",
-    "reader.collEmpty": "Empty — move bookmarks here with ✎.",
+    "reader.collEmpty": "Empty — move highlights here with ✎.",
     "reader.gospelTrack":
       "Four steps through the good news — read them in order, or share the collection with a friend.",
     "reader.shareCollection": "Share",
     "reader.shareCopied": "Link copied",
     "reader.deleteCollection": "Delete collection",
-    "reader.deleteCollectionConfirm": "Delete this collection? Its bookmarks stay, unsorted.",
+    "reader.deleteCollectionConfirm": "Delete this collection? Its highlights stay, unsorted.",
     "reader.editLabel": "Name & organize",
-    "reader.labelPlaceholder": "Name this bookmark (e.g. God provides)",
+    "reader.labelPlaceholder": "Name this highlight (e.g. God provides)",
     "shared.subtitle": "A collection of Scriptures shared from Communion.",
     "shared.by": "Shared by {name} from Communion.",
     "shared.empty": "This collection is empty.",
@@ -1047,13 +1055,13 @@ const dictionaries = {
     "auth.signIn": "Sign in",
     "study.gateTitle": "Study mode needs an account",
     "study.gateBody":
-      "What you keep in study mode — bookmarks, notes, collections — is saved to your account, so it is on every device and is never lost with this browser. Sign in to open it.",
+      "What you keep in study mode — highlights, notes, collections — is saved to your account, so it is on every device and is never lost with this browser. Sign in to open it.",
     "study.gateHint": "Reading needs no account.",
     "account.deleteTitle": "Delete your account",
     "account.deleteLede": "This removes you and everything you have written here. It cannot be undone.",
     "account.deleteOpen": "Delete my account",
     "account.deleteWhatGoes":
-      "Everything of yours goes: your name, your bookmarks, notes and collections, your reading plans, the verses on your wall and your prayers — and anything you wrote in the Gatherings or at the Table before they were taken out of the app.",
+      "Everything of yours goes: your name, your highlights, notes and collections, your reading plans, the verses on your wall and your prayers — and anything you wrote in the Gatherings or at the Table before they were taken out of the app.",
     "account.deleteWhatStays":
       "A collection or plan you shared stops opening for the people you sent it to. Nothing of yours is kept back.",
     "account.deleteType": "Type DELETE to confirm",
@@ -1157,7 +1165,7 @@ const dictionaries = {
     "menu.offline": "Sin conexión",
     "offline.title": "Leer sin conexión",
     "offline.subtitle":
-      "Guarda las Escrituras en este dispositivo. Una vez descargadas, la lectura, las notas y los marcadores funcionan sin señal.",
+      "Guarda las Escrituras en este dispositivo. Una vez descargadas, la lectura, las notas y los resaltados funcionan sin señal.",
     "offline.reading": "Escrituras y herramientas de lectura",
     "offline.readingDesc":
       "El texto Reina Valera y King James, los títulos de sección, el contexto de cada capítulo y las referencias cruzadas.",
@@ -1170,7 +1178,7 @@ const dictionaries = {
       "{names} no se pueden descargar. Se leen capítulo por capítulo desde sus editoriales, que solo permiten guardar unos pocos capítulos en el dispositivo, así que necesitan conexión.",
     "offline.waiting": "{n} cambios pendientes de sincronizar",
     "offline.waitingDesc":
-      "Notas y marcadores que guardaste sin conexión. Se enviarán solos la próxima vez que tengas señal.",
+      "Notas y resaltados que guardaste sin conexión. Se enviarán solos la próxima vez que tengas señal.",
     "offline.syncNow": "Sincronizar ahora",
     "offline.saved": "En este dispositivo",
     "offline.finish": "Terminar — faltan {n}",
@@ -1182,7 +1190,7 @@ const dictionaries = {
       "Tu dispositivo puede borrarlo si se queda sin espacio. Descargarlo de nuevo lo restaura.",
     "offline.clear": "Eliminar descargas",
     "offline.clearConfirm":
-      "¿Eliminar todo lo descargado para uso sin conexión? Las notas y los marcadores no se ven afectados.",
+      "¿Eliminar todo lo descargado para uso sin conexión? Las notas y los resaltados no se ven afectados.",
     "offline.failed": "Algunos archivos no se pudieron descargar. Inténtalo con mejor conexión.",
     "offline.unavailable": "Este navegador no puede guardar las Escrituras sin conexión.",
     "offline.note":
@@ -1192,7 +1200,10 @@ const dictionaries = {
     "journal.title": "Diario",
     "journal.subtitle": "Todo lo que has marcado, escrito y leído.",
     "journal.notes": "Notas",
-    "journal.bookmarks": "Marcadores",
+    "journal.bookmarks": "Resaltados",
+    "journal.hlFilter": "Mostrar un color",
+    "journal.hlAll": "Todos",
+    "journal.hlNone": "No hay resaltados de este color.",
     "journal.plans": "Planes",
     "journal.unfiled": "Sin colección",
     "journal.underway": "En curso",
@@ -1293,7 +1304,7 @@ const dictionaries = {
     "journal.noNotes":
       "Todavía no has escrito nada. Abre un versículo en La Palabra y añade una nota — se guardará aquí.",
     "journal.noBookmarks":
-      "Todavía no hay marcadores. Guarda un versículo en La Palabra y aparecerá aquí.",
+      "Todavía no hay resaltados. Resalta un versículo en La Palabra y aparecerá aquí.",
     "journal.noPlans":
       "No tienes ningún plan en curso. Elige uno en Inicio y verás tu progreso aquí.",
     "journal.deleteNote": "Eliminar nota",
@@ -1368,7 +1379,7 @@ const dictionaries = {
     "profile.signedInAs": "Sesión iniciada como",
     "profile.accountHint": "Gestiona tu correo, contraseña y opciones de acceso desde el botón de cuenta.",
     "profile.signedOutHint":
-      "Inicia sesión para conservar tus marcadores, notas y planes en todos tus dispositivos.",
+      "Inicia sesión para conservar tus resaltados, notas y planes en todos tus dispositivos.",
     "profile.guestHint": "Estás en modo invitado — todo se guarda solo en este navegador.",
     "push.promptTitle": "Recordatorios para leer",
     "push.promptBody":
@@ -1476,7 +1487,7 @@ const dictionaries = {
     "about.study7":
       "Texto original: donde ninguna palabra del versículo pudo emparejarse, el hebreo y el griego que hay detrás, cada uno listado una vez, en el orden en que corre el inglés.",
     "about.study8":
-      "Diario: la página del versículo en tu diario. Guárdalo con el marcador, solo o con los versículos que siguen, escribe una nota debajo, archívalo en una colección o cuélgalo en tu pared.",
+      "Diario: la página del versículo en tu diario. Resáltalo en uno de cuatro colores, solo o con los versículos que siguen, escribe una nota debajo, archívalo en una colección o cuélgalo en tu pared.",
     "about.studyUnderlines": "Sobre los subrayados: solo la King James está etiquetada palabra por palabra. En las demás traducciones una palabra se subraya cuando puede emparejarse con la Berean Standard Bible, que lleva un original detrás de cada una de sus palabras — sólido cuando la Berean usa esa palabra para ese original en este mismo versículo, punteado cuando el emparejamiento viene de cómo lo dice en otro lugar y es probable, no seguro. Cerca de una cuarta parte de las palabras de la página lleva subrayado; comprobado contra la King James, nueve de cada diez aciertan, las sólidas más que las punteadas. Una palabra sin nada detrás se queda lisa y no se puede tocar, porque una suposición se vería igual que un hallazgo. La Reina Valera no lleva subrayados: la evidencia está en inglés, así que sus versículos usan Texto original.",
     "about.aiTitle":
       "Iluminación",
@@ -1846,32 +1857,37 @@ const dictionaries = {
     "gram.title": "un título",
     "reader.approxNote":
       "Emparejada desde otro lugar. La Berean Standard Bible traduce este original con esta palabra en otros versículos, pero no en este — así que el emparejamiento es probable, no seguro.",
-    "reader.bookmarks": "Marcadores",
-    "reader.bookmark": "Marcador",
+    "reader.bookmarks": "Resaltados",
+    "reader.highlight": "Resaltar",
+    "reader.hl.gold": "Dorado",
+    "reader.hl.blue": "Azul",
+    "reader.hl.rose": "Rosa",
+    "reader.hl.green": "Verde",
+    "reader.bookmark": "Resaltado",
     "reader.journal": "Diario",
     "reader.clearNote": "Borrar",
     "reader.crossRefs": "Referencias cruzadas",
-    "reader.bookmarkToggle": "Marcar este versículo",
+    "reader.bookmarkToggle": "Resaltar este versículo",
     "reader.bmThrough": "Hasta",
     "reader.bmThisVerse": "Solo este versículo",
-    "reader.bookmarksEmpty": "Aún no hay marcadores — en modo estudio, toca Diario bajo cualquier versículo y guárdalo con el marcador de arriba.",
-    "reader.removeBookmark": "Quitar marcador",
-    "reader.removeBookmarkConfirm": "¿Quitar el marcador de {ref}?",
+    "reader.bookmarksEmpty": "Aún no hay resaltados — en modo estudio, toca Diario bajo cualquier versículo y elige un color arriba.",
+    "reader.removeBookmark": "Quitar resaltado",
+    "reader.removeBookmarkConfirm": "¿Quitar el resaltado de {ref}?",
     "reader.backTo": "Volver a {ref}",
     "reader.backToJournal": "Volver al Diario",
     "reader.newCollection": "Nueva colección — un tema de estudio…",
     "journal.newCollection": "Nueva colección",
     "reader.newCollectionShort": "Nueva colección…",
     "reader.unsorted": "Sin clasificar",
-    "reader.collEmpty": "Vacía — mueve marcadores aquí con ✎.",
+    "reader.collEmpty": "Vacía — mueve resaltados aquí con ✎.",
     "reader.gospelTrack":
       "Cuatro pasos por las buenas nuevas — léelos en orden o comparte la colección con alguien.",
     "reader.shareCollection": "Compartir",
     "reader.shareCopied": "Enlace copiado",
     "reader.deleteCollection": "Eliminar colección",
-    "reader.deleteCollectionConfirm": "¿Eliminar esta colección? Sus marcadores se conservan, sin clasificar.",
+    "reader.deleteCollectionConfirm": "¿Eliminar esta colección? Sus resaltados se conservan, sin clasificar.",
     "reader.editLabel": "Nombrar y organizar",
-    "reader.labelPlaceholder": "Nombra este marcador (ej. Dios provee)",
+    "reader.labelPlaceholder": "Nombra este resaltado (ej. Dios provee)",
     "shared.subtitle": "Una colección de Escrituras compartida desde Communion.",
     "shared.by": "Compartida por {name} desde Communion.",
     "shared.empty": "Esta colección está vacía.",
@@ -2137,13 +2153,13 @@ const dictionaries = {
     "auth.signIn": "Iniciar sesión",
     "study.gateTitle": "El modo estudio necesita una cuenta",
     "study.gateBody":
-      "Lo que guardas en el modo estudio — marcadores, notas, colecciones — se guarda en tu cuenta, así está en todos tus dispositivos y no se pierde con este navegador. Inicia sesión para abrirlo.",
+      "Lo que guardas en el modo estudio — resaltados, notas, colecciones — se guarda en tu cuenta, así está en todos tus dispositivos y no se pierde con este navegador. Inicia sesión para abrirlo.",
     "study.gateHint": "Para leer no hace falta cuenta.",
     "account.deleteTitle": "Eliminar tu cuenta",
     "account.deleteLede": "Esto te elimina a ti y todo lo que has escrito aquí. No se puede deshacer.",
     "account.deleteOpen": "Eliminar mi cuenta",
     "account.deleteWhatGoes":
-      "Se va todo lo tuyo: tu nombre, tus marcadores, notas y colecciones, tus planes de lectura, los versículos de tu pared y tus oraciones — y lo que escribiste en las Comunidades o en La Mesa antes de que salieran de la app.",
+      "Se va todo lo tuyo: tu nombre, tus resaltados, notas y colecciones, tus planes de lectura, los versículos de tu pared y tus oraciones — y lo que escribiste en las Comunidades o en La Mesa antes de que salieran de la app.",
     "account.deleteWhatStays":
       "Una colección o un plan que compartiste dejará de abrirse para quienes lo recibieron. No se guarda nada tuyo.",
     "account.deleteType": "Escribe DELETE para confirmar",
