@@ -8,6 +8,7 @@ import PullToRefresh from "@/components/PullToRefresh";
 import ViewportInsets from "@/lib/viewport";
 import PushPrompt from "@/components/PushPrompt";
 import VotdPrompt from "@/components/VotdPrompt";
+import ThemePrompt from "@/components/ThemePrompt";
 import InstallWatch from "@/components/InstallWatch";
 import Welcome from "@/components/Welcome";
 import OfflineReady from "@/components/OfflineReady";
@@ -74,8 +75,11 @@ export default function RootLayout({
             __html:
               // storage access itself can throw where it is blocked by
               // policy, so the read sits inside its own try and the theme
-              // falls back to the default rather than taking the page down
-              'var t;try{t=localStorage.getItem("communion.theme")}catch(e){t=null}try{if(t!=="dark"&&t!=="light"&&t!=="white")t="grey";if(t!=="dark")document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="light"?"#f3e8cf":t==="white"?"#ffffff":t==="grey"?"#000000":"#0b0d1a")}catch(e){}',
+              // falls back to the default rather than taking the page down.
+              // The default is White for somebody new; a reader who was here
+              // before it, and never chose, keeps the Grey they were shown
+              // and is offered White once (components/ThemePrompt)
+              'var t,w=null;try{t=localStorage.getItem("communion.theme");w=localStorage.getItem("communion.welcomed")}catch(e){t=null}try{if(t!=="dark"&&t!=="light"&&t!=="white"&&t!=="grey"){t=w==="1"?"grey":"white";try{localStorage.setItem("communion.theme",t);if(t==="white")localStorage.setItem("communion.themeAsked","1")}catch(e){}}if(t!=="dark")document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="light"?"#f3e8cf":t==="white"?"#ffffff":t==="grey"?"#000000":"#0b0d1a")}catch(e){}',
           }}
         />
         <LanguageProvider>
@@ -105,6 +109,7 @@ export default function RootLayout({
             <Welcome />
             <PushPrompt />
             <VotdPrompt />
+            <ThemePrompt />
             <InstallWatch />
             <OfflineReady />
           </ReadingProvider>
