@@ -279,6 +279,37 @@ async function countFor(userId: string) {
   };
 }
 
+/**
+ * The guests with no name of their own: every id the dashboard lists that is
+ * not a signed-in account, not an owner, not trusted, and whose profile
+ * either has no display name or has the stand-in one, "Believer".
+ *
+ * The same sets buildSummary lists people from, so what this counts is what
+ * the owner sees in the table.
+ */
+export async function unnamedGuests(): Promise<string[]> {
+  const kv = db();
+  const trusted = new Set(await trustedIds());
+  const listed = new Set<string>([
+    ...(await kv.smembers(keys.planUsers)),
+    ...(await kv.smembers(keys.deactivatedUsers)),
+    ...Object.keys(await askTiers()),
+  ]);
+  const guests = [...listed].filter(
+    (id) => !id.startsWith("user_") && !isOwner(id) && !trusted.has(id)
+  );
+  const unnamed: string[] = [];
+  for (let i = 0; i < guests.length; i += 20) {
+    const slice = guests.slice(i, i + 20);
+    const profiles = await Promise.all(slice.map((id) => kv.hgetall(keys.user(id))));
+    slice.forEach((id, n) => {
+      const name = (profiles[n]?.displayName ?? "").trim();
+      if (!name || name === "Believer") unnamed.push(id);
+    });
+  }
+  return unnamed;
+}
+
 export async function buildSummary(viewerId: string): Promise<AdminSummary> {
   const kv = db();
   const viewerIsOwner = isOwner(viewerId);

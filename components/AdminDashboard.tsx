@@ -91,12 +91,49 @@ export default function AdminDashboard() {
   const [data, setData] = useState<Summary | null>(null);
   const [denied, setDenied] = useState(false);
   const [busyUser, setBusyUser] = useState<string | null>(null);
+  const [clearing, setClearing] = useState<string | null>(null);
 
   useEffect(() => {
     api<Summary>("/api/admin")
       .then(setData)
       .catch(() => setDenied(true));
   }, []);
+
+  /**
+   * Erase the guests nobody named.
+   *
+   * Left from before accounts, when anybody who opened the app was given a
+   * guest id and shown as "Believer". Unlike switching off, this deletes, and
+   * the warning says so. The server erases a few at a time, so this asks
+   * until none are left or a round removes nothing.
+   */
+  const clearGuests = async (count: number) => {
+    const warning =
+      `Erase ${count} guest${count === 1 ? "" : "s"} named "Believer"?\n\n` +
+      `Each one's plans, bookmarks, notes and wall are deleted for good. ` +
+      `This cannot be undone. Signed-in accounts and guests with a name of ` +
+      `their own are not touched.`;
+    if (!window.confirm(warning)) return;
+    let left = count;
+    setClearing(`Erasing… ${left} left`);
+    try {
+      for (;;) {
+        const round = await api<{ removed: number; remaining: number }>(
+          "/api/admin/guests",
+          { method: "POST", body: { confirm: "erase-unnamed-guests" } }
+        );
+        left = round.remaining;
+        setClearing(`Erasing… ${left} left`);
+        if (left <= 0 || round.removed === 0) break;
+      }
+      setData(await api<Summary>("/api/admin"));
+      if (left > 0) window.alert(`${left} could not be erased. Try again.`);
+    } catch (e) {
+      window.alert((e as Error).message);
+    } finally {
+      setClearing(null);
+    }
+  };
 
   /**
    * Hand someone the dashboard, or take it back.
@@ -260,6 +297,11 @@ export default function AdminDashboard() {
     return <p className="skeleton">{t("common.loading")}</p>;
   }
 
+  // the same rule the server erases by (lib/admin unnamedGuests)
+  const unnamedGuestCount = data.users.filter(
+    (u) => u.guest && !u.trusted && u.displayName.trim() === "Believer"
+  ).length;
+
   return (
     <div className="admin">
       <BackToMenu />
@@ -324,6 +366,17 @@ export default function AdminDashboard() {
 
       <div className="section-head">
         <h2>People ({data.users.length})</h2>
+        {data.viewerIsOwner && unnamedGuestCount > 0 && (
+          <button
+            type="button"
+            className="rsvp-btn danger"
+            disabled={!!clearing}
+            onClick={() => clearGuests(unnamedGuestCount)}
+          >
+            <Icon name="trash" />{" "}
+            {clearing ?? `Erase ${unnamedGuestCount} “Believer” guests`}
+          </button>
+        )}
       </div>
       <div className="glass card admin-table-wrap">
         <table className="admin-table">
