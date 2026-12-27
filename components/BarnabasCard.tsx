@@ -38,11 +38,7 @@ export default function BarnabasCard() {
       <span className="bn-card-text">
         <strong>{t("barnabas.name")}</strong>
         <small>
-          {!status.on
-            ? t("barnabas.cardLibrary", { n: String(n) })
-            : n > 0
-              ? t(n === 1 ? "barnabas.cardOne" : "barnabas.cardMany", { n: String(n) })
-              : t("barnabas.cardNone")}
+          {status.on ? t("barnabas.cardBuild") : t("barnabas.cardLibrary", { n: String(n) })}
         </small>
       </span>
       <span className="bn-card-go" aria-hidden>

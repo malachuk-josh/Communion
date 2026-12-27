@@ -104,6 +104,13 @@ export function ReadingProvider({ children }: { children: React.ReactNode }) {
 /** Sent by a study switch outside the header; the header answers it (components/Nav). */
 export const PRESS_STUDY = "communion:press-study";
 
+/**
+ * Asks The Word, already on the screen, to go to a passage: the detail is
+ * { b, c, v? }. Sent by Barnabas when he is asked to open one
+ * (components/Barnabas); the Reader answers it.
+ */
+export const OPEN_PASSAGE = "communion:open-passage";
+
 export function useReading(): ReadingContextValue {
   return useContext(ReadingContext);
 }

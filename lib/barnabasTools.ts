@@ -18,7 +18,13 @@ import {
   saveSermon,
   sermonCardOf,
 } from "@/lib/barnabas";
-import { quoteOf, readPassage, refLabel, type ScriptureLang } from "@/lib/barnabasScripture";
+import {
+  findBook,
+  quoteOf,
+  readPassage,
+  refLabel,
+  type ScriptureLang,
+} from "@/lib/barnabasScripture";
 import {
   DEVOTIONAL_LIMITS as L,
   SERMON_LIMITS as S,
@@ -41,12 +47,29 @@ export interface ToolResult {
   isError: boolean;
   /** a devotional this call saved or changed, for the button under the reply */
   link?: { id: string; title: string };
+  /** a screen of the app to open for the reader, as a path inside the app */
+  navigate?: string;
 }
 
-const ok = (content: unknown, link?: ToolResult["link"]): ToolResult => ({
+/**
+ * The screens he may open by name, and where each one is. Nothing outside
+ * the app, and nothing that is not a screen a reader could tap their way to.
+ */
+export const PAGES: Record<string, string> = {
+  word: "/",
+  home: "/discover",
+  journal: "/menu/journal",
+  barnabas: "/menu/journal/barnabas",
+  maps: "/maps",
+  bookshelf: "/bookshelf",
+  settings: "/menu/settings",
+};
+
+const ok = (content: unknown, link?: ToolResult["link"], navigate?: string): ToolResult => ({
   content: typeof content === "string" ? content : JSON.stringify(content),
   isError: false,
   link,
+  ...(navigate ? { navigate } : {}),
 });
 const fail = (content: string): ToolResult => ({ content, isError: true });
 
@@ -214,6 +237,28 @@ export const TOOLS = [
     input_schema: { type: "object", properties: {} },
   },
   {
+    name: "open_page",
+    description:
+      "Change the screen the reader is on, when they ask you to (\"take me to John 3\", \"open Psalm 23\", \"next chapter\", \"go to verse 16\", \"show me my devotional\", \"back to the Journal\", or yes to your offer). Give a book and chapter, and a verse when they named one, to open The Word there; or a page by name; or the id of one of their devotionals or sermons, with a day for one day of a devotional. " +
+      "Your conversation carries on while the screen changes, and you go on listening when they are speaking with you. Then say in a few words what you opened. Never open a screen they did not ask for.",
+    input_schema: {
+      type: "object",
+      properties: {
+        book: PASSAGE.properties.book,
+        chapter: { type: "integer" },
+        verse: { type: "integer", description: "The verse to land on, when they named one" },
+        page: {
+          type: "string",
+          enum: ["word", "home", "journal", "barnabas", "maps", "bookshelf", "settings"],
+          description:
+            "A screen by name: word (The Word, where they last were), home, journal, barnabas (this conversation and their devotionals and sermons), maps, bookshelf, settings",
+        },
+        id: { type: "string", description: "One of their devotionals or sermons, by its id" },
+        day: { type: "integer", description: "With a devotional's id: the day to open, counting from 1" },
+      },
+    },
+  },
+  {
     name: "remember",
     description:
       "Keep one short line in mind for later conversations. Only what helps you serve the reader, and nothing sensitive unless they asked you to keep it.",
@@ -232,6 +277,9 @@ export function toolLabel(name: string, input: Record<string, unknown>): string 
       ? `:${input.from_verse}${input.to_verse && input.to_verse !== input.from_verse ? `-${input.to_verse}` : ""}`
       : "";
     return `${String(input.book ?? "")} ${String(input.chapter ?? "")}${verses}`.trim();
+  }
+  if (name === "open_page" && input.book) {
+    return `${String(input.book)} ${String(input.chapter ?? "")}${input.verse ? `:${input.verse}` : ""}`.trim();
   }
   return "";
 }
@@ -412,6 +460,42 @@ export async function runTool(
 ): Promise<ToolResult> {
   const input = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   try {
+    if (name === "open_page") {
+      const opened = (href: string, what: string) =>
+        ok({ opened: what, say: "Say in a few words what you opened; the conversation carries on." }, undefined, href);
+      if (input.book) {
+        const book = findBook(String(input.book));
+        const chapter = Number(input.chapter ?? 1);
+        if (!book || !Number.isInteger(chapter) || chapter < 1 || chapter > book.chapters) {
+          return fail("There is no such chapter. Check the book's name and the chapter.");
+        }
+        const verse = int(input.verse);
+        const name = ctx.lang === "es" ? book.es : book.en;
+        return opened(
+          `/?b=${book.nr}&c=${chapter}${verse && verse > 0 ? `&v=${verse}` : ""}`,
+          `The Word, at ${name} ${chapter}${verse && verse > 0 ? `:${verse}` : ""}`
+        );
+      }
+      const id = text(input.id, 40);
+      if (id) {
+        const day = int(input.day);
+        const devotional = await readDevotional(ctx.userId, id);
+        if (devotional) {
+          const at = day && day >= 1 && day <= devotional.days.length ? `?day=${day}` : "";
+          return opened(
+            `/menu/journal/barnabas/${devotional.id}${at}`,
+            `their devotional "${devotional.title}"${at ? `, day ${day}` : ""}`
+          );
+        }
+        const sermon = await readSermon(ctx.userId, id);
+        if (sermon) return opened(`/menu/journal/barnabas/${sermon.id}`, `their sermon "${sermon.title}"`);
+        return fail("They have nothing with that id. Use list_devotionals or list_sermons to find it.");
+      }
+      const page = text(input.page, 20);
+      if (PAGES[page]) return opened(PAGES[page], `the ${page} screen`);
+      return fail("Say what to open: a book and chapter, a page by name, or the id of a devotional or sermon.");
+    }
+
     if (name === "read_scripture") {
       const read = await readPassage(
         ctx.lang,

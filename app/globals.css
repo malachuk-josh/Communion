@@ -10981,3 +10981,85 @@ select.bn-status {
   justify-content: space-between;
   gap: 10px;
 }
+
+/* ---- Barnabas, on every other screen ---------------------------------------
+   His conversation carries on when he moves the app; this is him while it
+   does: what he is hearing or saying, the microphone, and the way back. */
+.bn-dock {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  margin-inline: auto;
+  max-width: 520px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 61;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  /* over a page of text, which a see-through pill would be lost against */
+  background: color-mix(in srgb, var(--bg-0) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.bn-dock-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bn-dock-open > svg {
+  flex: none;
+  font-size: 1.1rem;
+}
+
+.bn-dock-line {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-dim);
+}
+
+.bn-dock-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-dim);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* the way back from a cross-reference sits above him, not under him */
+body:has(.bn-dock) .back-pill {
+  bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 900px) {
+  .bn-dock {
+    bottom: 26px;
+  }
+
+  body:has(.bn-dock) .back-pill {
+    bottom: 88px;
+  }
+}

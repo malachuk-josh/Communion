@@ -14,6 +14,7 @@ import InstallWatch from "@/components/InstallWatch";
 import Welcome from "@/components/Welcome";
 import OfflineReady from "@/components/OfflineReady";
 import ActingAs from "@/components/ActingAs";
+import BarnabasHost from "@/components/BarnabasHost";
 import PageBoundary from "@/components/ErrorBoundary";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
@@ -107,6 +108,9 @@ export default function RootLayout({
               </main>
             </div>
             <ActingAs />
+            {/* Barnabas's conversation, kept above the pages so it carries
+                on while he moves the app from one screen to another */}
+            <BarnabasHost />
             <Welcome />
             <PushPrompt />
             <VotdPrompt />

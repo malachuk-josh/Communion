@@ -28,6 +28,7 @@ import {
   type BarnabasUsage,
 } from "@/lib/barnabas";
 import { BARNABAS_SYSTEM, CRISIS_NOTE, detectCrisis, readerContext } from "@/lib/barnabasPrompt";
+import { getBook } from "@/lib/bible";
 import { TOOLS, runTool, toolLabel } from "@/lib/barnabasTools";
 import type { BarnabasStatus, ShownTurn } from "@/lib/barnabasTypes";
 import { resolvedBarnabas, toneNote, webTools, type ResolvedBarnabas } from "@/lib/barnabasSettings";
@@ -174,6 +175,44 @@ interface TurnBody {
   spoken?: boolean;
   /** they cut his last reply short: the last sentence of it they heard */
   heard?: string;
+  /** the screen they are on, and where they are in The Word if they have been there */
+  at?: { path?: unknown; b?: unknown; c?: unknown };
+}
+
+/** The screens a reader can be on, as he should hear them named. */
+const SCREENS: [RegExp, string][] = [
+  [/^\/$/, "The Word"],
+  [/^\/menu\/journal\/barnabas\/dev-/, "one of their devotionals"],
+  [/^\/menu\/journal\/barnabas\/ser-/, "one of their sermons"],
+  [/^\/menu\/journal\/barnabas/, "your own screen, with this conversation"],
+  [/^\/menu\/journal/, "the Journal"],
+  [/^\/discover/, "the Home screen"],
+  [/^\/maps/, "Maps"],
+  [/^\/bookshelf/, "the Bookshelf"],
+  [/^\/(menu\/)?settings/, "Settings"],
+];
+
+/**
+ * Where the reader is, in a line for him: what "next chapter" and "go back"
+ * are measured from. Built from a known list and the app's own book names,
+ * so nothing the browser sends reaches him as words of its own.
+ */
+function placeNote(at: TurnBody["at"]): string | null {
+  const path = typeof at?.path === "string" ? at.path : "";
+  const screen = SCREENS.find(([shape]) => shape.test(path))?.[1];
+  const book = getBook(Number(at?.b));
+  const chapter = Number(at?.c);
+  const place =
+    book && Number.isInteger(chapter) && chapter >= 1 && chapter <= book.chapters
+      ? `${book.en} ${chapter}`
+      : "";
+  if (!screen && !place) return null;
+  if (screen === "The Word") {
+    return `[From the app: they are in The Word now${place ? `, at ${place}` : ""}.]`;
+  }
+  return `[From the app: they are on ${screen ?? "another screen of the app"} now.${
+    place ? ` In The Word they were last at ${place}.` : ""
+  }]`;
 }
 
 /**
@@ -265,6 +304,8 @@ export async function POST(req: Request) {
         : "[From the app: they interrupted your last reply before hearing any of it.]",
     });
   }
+  const place = placeNote(body?.at);
+  if (place) blocks.push({ type: "text", text: place });
   blocks.push({ type: "text", text: said });
 
   const working: Param[] = [...(conv.messages as Param[]), { role: "user", content: blocks }];
@@ -395,6 +436,8 @@ export async function POST(req: Request) {
                 // the same devotional, changed again: its title may have too
                 links.find((l) => l.id === result.link!.id)!.title = result.link.title;
               }
+              // a screen he was asked to open: the browser goes there now
+              if (result.navigate && !result.isError) send({ navigate: result.navigate });
               results.push({
                 type: "tool_result",
                 tool_use_id: block.id,

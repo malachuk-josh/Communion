@@ -56,7 +56,7 @@ import {
   scrollerTop,
   viewportH,
 } from "@/lib/scroller";
-import { PRESS_STUDY, STUDY_WILL_CHANGE, useReading } from "@/lib/reading";
+import { OPEN_PASSAGE, PRESS_STUDY, STUDY_WILL_CHANGE, useReading } from "@/lib/reading";
 import {
   RED_LETTER_CHANGED,
   fetchRedLetter,
@@ -450,6 +450,21 @@ export default function Reader({
     viewChapterRef.current = viewChapter;
     setPosition({ bookNr, chapter: viewChapter });
   }, [bookNr, viewChapter, setPosition]);
+
+  // Barnabas, asked to open a passage while The Word is already on screen
+  const openPassage = useRef<(b: number, c: number, v?: number) => void>(() => {});
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent<{ b?: number; c?: number; v?: number }>).detail;
+      const to = getBook(Number(d?.b));
+      const c = Number(d?.c);
+      if (!to || !Number.isInteger(c) || c < 1 || c > to.chapters) return;
+      const v = Number(d?.v);
+      openPassage.current(to.nr, c, Number.isInteger(v) && v >= 1 ? v : undefined);
+    };
+    window.addEventListener(OPEN_PASSAGE, onOpen);
+    return () => window.removeEventListener(OPEN_PASSAGE, onOpen);
+  }, []);
 
   // the control sheet lives in the header's context, which outlives this
   // component — leaving The Word must not strand it open
@@ -2377,6 +2392,25 @@ export default function Reader({
       return;
     }
     setChapter(c);
+  };
+
+  openPassage.current = (b, c, v) => {
+    setPanelOpen(false);
+    if (v) {
+      setBackStack([]);
+      if (b !== bookNr) setBookNr(b);
+      // the v-N anchors only exist on the open chapter, so this has to land
+      // before the highlight is asked to find one
+      setChapter(c);
+      setHighlightVerse(v);
+    } else if (b === bookNr) {
+      jumpChapter(c);
+    } else {
+      setHighlightVerse(null);
+      setBackStack([]);
+      setBookNr(b);
+      setChapter(c);
+    }
   };
 
   // the floating arrows move relative to the chapter on screen

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Icon from "@/components/Icon";
 import { api, guestId } from "@/lib/client";
 import { readLocal, writeLocal } from "@/lib/storage";
@@ -24,6 +25,7 @@ import {
 } from "@/lib/barnabasTalk";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { getBook } from "@/lib/bible";
+import { OPEN_PASSAGE, useReading } from "@/lib/reading";
 import type {
   BarnabasStatus,
   DevotionalCard,
@@ -88,11 +90,21 @@ const REASONS: Record<string, MessageKey> = {
 /**
  * Barnabas: a conversation that builds devotionals, and the devotionals it
  * has built.
+ *
+ * Drawn once, above the pages (components/BarnabasHost), and shown in his own
+ * page when it is on the screen. `away` is every other time: the conversation
+ * carries on, the microphone with it, and a small dock stands in for him.
  */
-export default function Barnabas() {
+export default function Barnabas({ away = false }: { away?: boolean }) {
   const { t, lang } = useI18n();
   const router = useRouter();
-  const about = useSearchParams().get("d") ?? "";
+  const pathname = usePathname();
+  const { position } = useReading();
+  /** the piece they opened him from, as his own page's address gives it */
+  const asked = useSearchParams().get("d") ?? "";
+  const [about, setAbout] = useState("");
+  /** he moved the screen, or was left talking: the dock stays until dismissed */
+  const [docked, setDocked] = useState(false);
   const [status, setStatus] = useState<BarnabasStatus | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [devotionals, setDevotionals] = useState<DevotionalCard[] | null>(null);
@@ -185,8 +197,52 @@ export default function Barnabas() {
 
   // keep the newest words in view while he is speaking
   useEffect(() => {
-    if (turns.length > 0) endRef.current?.scrollIntoView({ block: "end" });
-  }, [turns]);
+    if (!away && turns.length > 0) endRef.current?.scrollIntoView({ block: "end" });
+  }, [turns, away]);
+
+  // Back on his own page: what it was opened about, and anything that was
+  // built, shared or removed while they were elsewhere.
+  useEffect(() => {
+    if (away) return;
+    setDocked(false);
+    setAbout((had) => {
+      if (asked && asked !== had) aboutSent.current = false;
+      return asked;
+    });
+    if (asked) setView("talk");
+  }, [away, asked]);
+  const seen = useRef(false);
+  useEffect(() => {
+    if (away || !status) return;
+    // the first showing has just loaded them
+    if (seen.current && (status.on || status.library)) loadDevotionals();
+    seen.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [away, !!status, loadDevotionals]);
+
+  /**
+   * Go where he was asked to take them. The Word, when it is already on the
+   * screen, is told the passage; anything else is a change of page. Either
+   * way he stays, in the dock, and goes on listening.
+   */
+  const goTo = (href: string) => {
+    if (!href.startsWith("/") || href.startsWith("//")) return;
+    setDocked(true);
+    const passage = /^\/\?b=(\d+)&c=(\d+)(?:&v=(\d+))?$/.exec(href);
+    if (passage && window.location.pathname === "/") {
+      window.dispatchEvent(
+        new CustomEvent(OPEN_PASSAGE, {
+          detail: {
+            b: Number(passage[1]),
+            c: Number(passage[2]),
+            v: passage[3] ? Number(passage[3]) : undefined,
+          },
+        })
+      );
+      return;
+    }
+    router.push(href);
+  };
 
   const cloud = status?.listen === "cloud";
 
@@ -325,6 +381,8 @@ export default function Barnabas() {
           devotional: about && !aboutSent.current ? about : undefined,
           ...(spoken ? { spoken: true } : {}),
           ...(heard !== undefined ? { heard } : {}),
+          // where they are, so "next chapter" has something to be next to
+          at: { path: pathname, b: position?.bookNr, c: position?.chapter },
         }),
       });
       if (!res.ok || !res.body) {
@@ -373,6 +431,7 @@ export default function Barnabas() {
             tool?: string;
             label?: string;
             link?: { id: string; title: string };
+            navigate?: string;
             end?: boolean;
             talk?: string;
             left?: number;
@@ -397,8 +456,12 @@ export default function Barnabas() {
                       ? t("barnabas.looking")
                       : msg.tool === "web_search" || msg.tool === "web_fetch"
                         ? t("barnabas.searching")
-                        : undefined;
+                        : msg.tool === "open_page"
+                          ? t("barnabas.opening", { ref: msg.label ?? "" }).replace(/\s+…/, "…")
+                          : undefined;
             if (doing) update({ doing });
+          } else if (msg.navigate) {
+            goTo(msg.navigate);
           } else if (msg.link) {
             const link = msg.link;
             saved = true;
@@ -605,6 +668,72 @@ export default function Barnabas() {
     );
   }
 
+  // ---- the dock: him, on every other screen ----
+  const showDock = away && !!status.on && (micOn || busy || aloud || docked);
+  const lastTurn = turns[turns.length - 1];
+  const tail = (words: string) => (words.length > 90 ? `…${words.slice(-90)}` : words);
+  const dockLine = voiceNote
+    ? t(voiceNote)
+    : interim
+      ? interim
+      : (busy || aloud) && lastTurn?.role === "assistant" && (lastTurn.doing || lastTurn.text)
+        ? tail(lastTurn.doing || lastTurn.text.replace(/\s+/g, " "))
+        : busy
+          ? t("barnabas.dockThinking")
+          : micOn
+            ? t("barnabas.dockListening")
+            : t(canTalk ? "barnabas.dockIdle" : "barnabas.name");
+  const closeDock = () => {
+    interrupt();
+    hush();
+    stopListening();
+    setDocked(false);
+  };
+  const dock = showDock
+    ? createPortal(
+        <div className="glass bn-dock" role="region" aria-label={t("barnabas.name")}>
+          <button
+            type="button"
+            className="bn-dock-open"
+            title={t("barnabas.dockOpen")}
+            onClick={() => router.push("/menu/journal/barnabas")}
+          >
+            <Icon name="dove" />
+            <span className="bn-dock-line" aria-live="polite">
+              {dockLine}
+            </span>
+          </button>
+          {canTalk && (
+            <button
+              type="button"
+              className={`bn-mic${micOn ? " on" : ""}`}
+              aria-pressed={micOn}
+              aria-label={t(
+                micOn
+                  ? handsFree && cloud
+                    ? "barnabas.micStop"
+                    : "barnabas.micDone"
+                  : "barnabas.mic"
+              )}
+              onClick={onMic}
+            >
+              <Icon name="mic" />
+            </button>
+          )}
+          <button
+            type="button"
+            className="bn-dock-close"
+            aria-label={t("barnabas.dockClose")}
+            title={t("barnabas.dockClose")}
+            onClick={closeDock}
+          >
+            <Icon name="close" />
+          </button>
+        </div>,
+        document.body
+      )
+    : null;
+
   const out = typeof status.left === "number" && status.left <= 0;
   const resetTime = status.resetsAt
     ? new Date(status.resetsAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
@@ -622,6 +751,7 @@ export default function Barnabas() {
 
   return (
     <div className="bn">
+      {dock}
       {back}
       <h1 className="page-title">{t("barnabas.name")}</h1>
       <p className="subtitle">{t(status.on ? "barnabas.subtitle" : "barnabas.subtitleLibrary")}</p>
