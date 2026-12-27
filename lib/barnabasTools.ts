@@ -252,7 +252,7 @@ export const TOOLS = [
   {
     name: "my_journal",
     description:
-      "The reader's most recent highlighted verses and their own notes on verses, from their Journal. Only when they ask you to build from what they have been reading or marking, or agree to it.",
+      "The reader's most recent bookmarked verses and their own notes on verses, from their Journal. Only when they ask you to build from what they have been reading or marking, or agree to it.",
     input_schema: { type: "object", properties: {} },
   },
   {
@@ -280,13 +280,13 @@ export const TOOLS = [
   {
     name: "my_collections",
     description:
-      "The reader's verse collections from their Journal: each one's name and the verses in it, and the highlighted verses filed in none. Use it when they ask what is in a collection, and before you add to one or take from one.",
+      "The reader's verse collections from their Journal: each one's name and the verses in it, and the bookmarked verses filed in none. Use it when they ask what is in a collection, and before you add to one or take from one.",
     input_schema: { type: "object", properties: {} },
   },
   {
     name: "create_collection",
     description:
-      "Make a new collection in their Journal, when they ask for one, and put verses in it if they named any or agreed to yours. If they already have one by that name, the verses go into it. A verse put in a collection is highlighted in The Word as well.",
+      "Make a new collection in their Journal, when they ask for one, and put verses in it if they named any or agreed to yours. If they already have one by that name, the verses go into it. A verse put in a collection is bookmarked, and shows in its colour in The Word as well.",
     input_schema: {
       type: "object",
       properties: {
@@ -314,13 +314,13 @@ export const TOOLS = [
   {
     name: "remove_from_collection",
     description:
-      "Take a verse out of one of their collections, when they ask. It stays highlighted, under Unsorted in the Journal, unless they also asked for the highlight itself to be removed.",
+      "Take a verse out of one of their collections, when they ask. It stays bookmarked, under Unsorted in the Journal, unless they also asked for the bookmark itself to be removed.",
     input_schema: {
       type: "object",
       properties: {
         collection: { type: "string", description: "The collection's name, or its id from my_collections" },
         verse: PASSAGE,
-        unhighlight: { type: "boolean", description: "True only when they asked for the highlight to be removed as well" },
+        unbookmark: { type: "boolean", description: "True only when they asked for the bookmark to be removed as well" },
       },
       required: ["collection", "verse"],
     },
@@ -534,7 +534,7 @@ const outline = (d: Devotional, lang: ScriptureLang) => ({
 async function journal(ctx: ToolContext) {
   const kv = db();
   const marks = (await kv.hgetall(keys.userBookmarks(ctx.userId))) ?? {};
-  const highlights = Object.entries(marks)
+  const bookmarks = Object.entries(marks)
     .map(([key, raw]) => {
       const ref = parseBmKey(key);
       let at = 0;
@@ -563,7 +563,7 @@ async function journal(ctx: ToolContext) {
       });
     }
   });
-  return { highlights, notes: notes.slice(0, 30) };
+  return { bookmarks, notes: notes.slice(0, 30) };
 }
 
 const SHARED_NOTE =
@@ -627,12 +627,12 @@ async function fileVerses(
     else out.already_there.push(label);
   }
   const notes: string[] = [];
-  if (full) notes.push("Their Journal is full (200 highlighted verses), so the rest were not added. They would need to remove some first.");
+  if (full) notes.push("Their Journal is full (200 bookmarked verses), so the rest were not added. They would need to remove some first.");
   if (out.in_another_collection.length) {
     notes.push("A verse sits in one collection at a time. Those already in another were left there: ask whether to move them, and if so call add_to_collection again with move true.");
   }
   if (out.not_found.length) notes.push("Some were not verses in the app's text and were left out.");
-  if (out.added.length) notes.push("Added verses are highlighted in The Word as well.");
+  if (out.added.length) notes.push("Added verses are bookmarked, and show in their colour in The Word as well.");
   out.note = notes.join(" ");
   // only what there is something to say about
   return out;
@@ -921,9 +921,9 @@ export async function runTool(
     if (name === "my_journal") {
       const j = await journal(ctx);
       return ok(
-        j.highlights.length || j.notes.length
+        j.bookmarks.length || j.notes.length
           ? j
-          : { highlights: [], notes: [], note: "They have not highlighted or noted anything yet." }
+          : { bookmarks: [], notes: [], note: "They have not bookmarked or noted anything yet." }
       );
     }
 
@@ -972,7 +972,7 @@ export async function runTool(
         ctx.userId,
         text(input.collection, 80),
         ref,
-        input.unhighlight === true
+        input.unbookmark === true
       );
       if (gone.status === "error") return fail(gone.error);
       if (gone.status === "absent") {
@@ -983,8 +983,8 @@ export async function runTool(
           removed: refLabel(gone.ref, ctx.lang),
           from: gone.collection,
           note: gone.unhighlighted
-            ? "The highlight is gone as well."
-            : "It is still highlighted, under Unsorted in their Journal.",
+            ? "The bookmark is gone as well."
+            : "It is still bookmarked, under Unsorted in their Journal.",
           ...(gone.shared ? { shared: SHARED_NOTE } : {}),
         },
         undefined,
