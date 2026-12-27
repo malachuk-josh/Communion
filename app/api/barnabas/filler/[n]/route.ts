@@ -12,7 +12,7 @@ export const maxDuration = 60;
 const sorry = (error: string, status: number) => NextResponse.json({ error }, { status });
 
 /**
- * One of his short thinking sounds ("Mm.", "Let me think.") in his voice.
+ * One of his short thinking lines ("Sure.", "Ok, got it.") in his voice.
  * Spoken once for each voice, model, delivery and phrase and then kept, so
  * it costs nothing after the first time and plays at once; the browser keeps
  * it too.

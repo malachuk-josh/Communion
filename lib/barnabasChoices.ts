@@ -87,7 +87,7 @@ export interface BarnabasSettingsView {
   voiceEffort: string;
   /** how long a pause ends a spoken turn */
   pauseMs: number;
-  /** a short sound ("Mm.") while a spoken reply is being written */
+  /** a short word ("Sure.") while a spoken reply is being written */
   fillers: boolean;
   chosen: {
     model: boolean;

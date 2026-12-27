@@ -387,7 +387,7 @@ export default function BarnabasSettings({
             Small sounds while he thinks
             <br />
             <small className="cal-hint">
-              A short &ldquo;Mm.&rdquo; or &ldquo;Let me think.&rdquo; in his voice if his first
+              A short &ldquo;Sure.&rdquo; or &ldquo;Ok, got it.&rdquo; in his voice if his first
               words are not back almost at once, so there is no dead air.
             </small>
           </span>

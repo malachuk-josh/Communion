@@ -202,13 +202,16 @@ export class SentenceChunker {
 }
 
 /**
- * Short sounds he makes right after someone finishes speaking, so there is
- * no dead air while the reply is written. Calm on purpose: they have to fit
- * any moment, a hard one included.
+ * Short things he says right after someone finishes speaking, so there is
+ * no dead air while the reply is written. The English lines are the owner's
+ * own, chosen to sound like someone listening across a table; the Spanish
+ * ones match them. When a line changes, bump FILLER_VERSION in
+ * lib/barnabasTalk (browsers keep the old clip otherwise), and keep
+ * FILLER_COUNT in components/Barnabas in step with the lists.
  */
 export const FILLERS: Record<"en" | "es", string[]> = {
-  en: ["Mm.", "Okay.", "Mm-hmm.", "Let me think.", "Alright.", "Let's see.", "Mm, okay."],
-  es: ["Mm.", "Bueno.", "A ver.", "Déjame pensar.", "Está bien."],
+  en: ["Sure.", "Ok.", "Right.", "Ok, got it.", "Mm-hmm.", "Yeah.", "Oh.", "Uhh."],
+  es: ["Claro.", "Ok.", "Cierto.", "Ok, entendido.", "Ajá.", "Sí.", "Oh.", "Eh..."],
 };
 
 // ---- Hearing the reader ---------------------------------------------------

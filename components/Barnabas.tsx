@@ -65,7 +65,7 @@ const HEARING: Record<ListenError, MessageKey> = {
 };
 
 /** How many thinking sounds he has in each language (lib/barnabasVoice FILLERS). */
-const FILLER_COUNT = { en: 7, es: 5 };
+const FILLER_COUNT = { en: 8, es: 8 };
 /** Wait this long before a thinking sound; if his words come sooner, skip it. */
 const FILLER_DELAY_MS = 250;
 /** Hands-free: let the microphone go after this long with nothing said. */
@@ -364,7 +364,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
       if (spoken) setVoiceNote(note);
       else window.alert(t(note));
     };
-    // a short "Mm." in his voice if his first words are not back almost at once
+    // a short "Sure." in his voice if his first words are not back almost at once
     let gotText = false;
     const fillerTimer =
       spoken && status.fillers && speaker.current?.filler

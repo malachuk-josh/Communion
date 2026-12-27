@@ -8,6 +8,9 @@
 import { guestId } from "@/lib/client";
 import { DEFAULT_PAUSE_MS, clampPause } from "@/lib/barnabasChoices";
 
+/** Which set of thinking lines this is (lib/barnabasVoice FILLERS). */
+const FILLER_VERSION = 2;
+
 /* ======================= Speaking ======================= */
 
 /** A sentence of his reply, with the signature that lets it be spoken. */
@@ -34,7 +37,7 @@ export interface Speaker {
   lastHeard: string;
   /** Call from a tap, before anything else, so a phone allows the sound. */
   unlock(): void;
-  /** A short sound while the reply is being written ("Mm.", "Let me think."). */
+  /** A short word while the reply is being written ("Sure.", "Ok, got it."). */
   filler?(index: number): void;
   warmFillers?(count: number): void;
 }
@@ -136,7 +139,9 @@ export class CloudSpeaker implements Speaker {
     const key = `${this.opts.lang}:${index}`;
     let clip = this.fillerCache.get(key);
     if (!clip) {
-      clip = fetch(`/api/barnabas/filler/${index}?lang=${this.opts.lang}`, {
+      // v: the set of lines; a new set must not be answered from the browser's
+      // copy of the old one, which is kept for a week
+      clip = fetch(`/api/barnabas/filler/${index}?lang=${this.opts.lang}&v=${FILLER_VERSION}`, {
         headers: { "x-guest-id": guestId() },
       }).then(
         (r) => (r.ok ? r.arrayBuffer() : null),
@@ -257,7 +262,7 @@ export class CloudSpeaker implements Speaker {
       done();
     };
     this.current = { src, gain };
-    // a filler ("Mm.") is not something they heard of the reply
+    // a filler ("Sure.") is not something they heard of the reply
     if (text !== null) this.lastHeard = text;
     this.opts.onStart();
     src.start(t);
