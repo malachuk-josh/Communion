@@ -22,7 +22,12 @@ import type { SharedPiece } from "@/lib/barnabasTypes";
  * after the wait still has the link in front of it, to share or copy with a
  * second tap.
  */
-export function useShare(id: string, title: string): { button: ReactNode; panel: ReactNode } {
+export function useShare(
+  id: string,
+  title: string,
+  /** how the button is dressed: the pill on a piece's own page, unless told otherwise */
+  className = "rsvp-btn"
+): { button: ReactNode; panel: ReactNode } {
   const { t } = useI18n();
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
@@ -71,7 +76,7 @@ export function useShare(id: string, title: string): { button: ReactNode; panel:
 
   return {
     button: (
-      <button type="button" className="rsvp-btn" disabled={busy} onClick={() => void press()}>
+      <button type="button" className={className} disabled={busy} onClick={() => void press()}>
         <Icon name="share" /> {t("barnabas.share")}
       </button>
     ),

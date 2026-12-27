@@ -10448,6 +10448,45 @@ input.one-slider {
   font-size: 0.74rem;
 }
 
+/* The Share button on a library card. It lies over the card's bottom corner,
+   beside the link rather than inside it, and the card's last line keeps
+   clear of it. */
+.bn-piece-card {
+  position: relative;
+}
+
+.bn-piece-share {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bn-piece-card.can-share .bn-dev small {
+  display: block;
+  min-height: 30px;
+  /* the button and a little air: "Share" here, "Compartir" below */
+  padding-right: 92px;
+  align-content: center;
+}
+
+:lang(es) .bn-piece-card.can-share .bn-dev small {
+  padding-right: 118px;
+}
+
+/* a reference stays in one piece when the line has to turn */
+.bn-ref {
+  white-space: nowrap;
+}
+
+.bn-piece > .bn-share,
+.bn-piece > .bn-share-note {
+  margin-top: 8px;
+}
+
 .bn .jr-list {
   margin-top: 14px;
 }

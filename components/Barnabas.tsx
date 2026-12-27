@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Icon from "@/components/Icon";
 import { api, guestId } from "@/lib/client";
@@ -26,6 +26,7 @@ import {
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { getBook } from "@/lib/bible";
 import { JOURNAL_CHANGED, OPEN_PASSAGE, WANTED_TRANSLATION, useReading } from "@/lib/reading";
+import { useShare } from "@/components/BarnabasShare";
 import type {
   BarnabasStatus,
   DevotionalCard,
@@ -40,6 +41,37 @@ function refLabel(ref: PassageRef, lang: "en" | "es"): string {
   const book = getBook(ref.b);
   const name = book ? (lang === "es" ? book.es : book.en) : "";
   return `${name} ${ref.c}:${ref.v}${ref.end > ref.v ? `-${ref.end}` : ""}`;
+}
+
+/**
+ * A devotional or a sermon in the library: the card that opens it and, for a
+ * reader who has Barnabas, a Share button on the card itself, so a piece can
+ * be sent on without being opened first. The button sits beside the link
+ * rather than inside it, and the link it makes is shown under the card.
+ */
+function PieceCard({
+  id,
+  title,
+  canShare,
+  children,
+}: {
+  id: string;
+  title: string;
+  canShare: boolean;
+  children: ReactNode;
+}) {
+  const share = useShare(id, title, "rsvp-btn bn-piece-share");
+  return (
+    <div className="bn-piece">
+      <div className={`bn-piece-card${canShare ? " can-share" : ""}`}>
+        <Link href={`/menu/journal/barnabas/${id}`} className="glass card bn-dev">
+          {children}
+        </Link>
+        {canShare && share.button}
+      </div>
+      {canShare && share.panel}
+    </div>
+  );
 }
 
 interface Turn extends ShownTurn {
@@ -1094,11 +1126,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
           ) : (
             <div className="jr-list">
               {devotionals.map((d) => (
-                <Link
-                  key={d.id}
-                  href={`/menu/journal/barnabas/${d.id}`}
-                  className="glass card bn-dev"
-                >
+                <PieceCard key={d.id} id={d.id} title={d.title} canShare={status.on}>
                   <strong>{d.title}</strong>
                   {d.summary && <span className="bn-dev-sum">{d.summary}</span>}
                   <small>
@@ -1112,7 +1140,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
                       n: String(d.days),
                     })}
                   </small>
-                </Link>
+                </PieceCard>
               ))}
             </div>
           )}
@@ -1139,7 +1167,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
         ) : (
           <div className="jr-list">
             {sermons.map((s) => (
-              <Link key={s.id} href={`/menu/journal/barnabas/${s.id}`} className="glass card bn-dev">
+              <PieceCard key={s.id} id={s.id} title={s.title} canShare={status.on}>
                 <strong>{s.title}</strong>
                 {s.bigIdea && <span className="bn-dev-sum">{s.bigIdea}</span>}
                 <small>
@@ -1153,10 +1181,18 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
                     {t(`barnabas.status.${s.status}`)}
                   </span>
                   {s.passages.length > 0 && (
-                    <> · {s.passages.map((p) => refLabel(p, lang)).join("; ")}</>
+                    <>
+                      {" · "}
+                      {s.passages.map((p, i) => (
+                        <Fragment key={i}>
+                          {i > 0 && "; "}
+                          <span className="bn-ref">{refLabel(p, lang)}</span>
+                        </Fragment>
+                      ))}
+                    </>
                   )}
                 </small>
-              </Link>
+              </PieceCard>
             ))}
           </div>
         ))}
