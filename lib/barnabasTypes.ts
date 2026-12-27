@@ -30,6 +30,11 @@ export interface Devotional {
   days: DevotionalDay[];
   /** one of the reference pieces the app put there (lib/barnabasExamples) */
   example?: boolean;
+  /** the link it is shared by, once it has been shared */
+  share?: string;
+  /** added from someone's link: the link, and the name they shared it under */
+  from?: string;
+  sharedBy?: string;
   createdAt: number;
   updatedAt: number;
 }
@@ -63,6 +68,11 @@ export interface Sermon {
   status: SermonStatus;
   /** one of the reference pieces the app put there (lib/barnabasExamples) */
   example?: boolean;
+  /** the link it is shared by, once it has been shared */
+  share?: string;
+  /** added from someone's link: the link, and the name they shared it under */
+  from?: string;
+  sharedBy?: string;
   createdAt: number;
   updatedAt: number;
 }
@@ -75,6 +85,7 @@ export interface SermonCard {
   points: number;
   status: SermonStatus;
   example?: boolean;
+  sharedBy?: string;
   updatedAt: number;
 }
 
@@ -85,6 +96,7 @@ export interface DevotionalCard {
   summary: string;
   days: number;
   example?: boolean;
+  sharedBy?: string;
   updatedAt: number;
 }
 
@@ -96,9 +108,21 @@ export interface ShownTurn {
   links?: { id: string; title: string }[];
 }
 
+/** What a share link shows: the piece as it was when it was last shared. */
+export type SharedPiece = (
+  | { kind: "devotional"; devotional: Devotional }
+  | { kind: "sermon"; sermon: Sermon }
+) & {
+  sharedBy: string;
+  /** the id of the reader's own copy, when they have already added it */
+  mine?: string;
+};
+
 export interface BarnabasStatus {
-  /** whether this reader has Barnabas at all */
+  /** whether this reader may talk with Barnabas, and so build with him */
   on: boolean;
+  /** whether they have a library of devotionals and sermons: every account does */
+  library?: boolean;
   /** whether the deployment has a key to answer with */
   ready?: boolean;
   /** turns left today; absent for no limit */

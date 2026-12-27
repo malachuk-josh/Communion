@@ -1,13 +1,12 @@
-// A devotional and two sermons for reference, put into the owner's own
-// Journal the first time they open Barnabas, so there is something to look at
-// before the first conversation. They are ordinary records: they can be read,
+// A devotional and two sermons for reference, put into each reader's own
+// Journal the first time they open Barnabas, so there is something to read
+// there with or without Barnabas himself. They are ordinary records: they can be read,
 // listened to, worked on with him and removed like any other, and once put
 // there they are never put there again.
 //
 // Their passages are written out by the same code his tools use, so every
 // verse on the page comes from the text the app ships.
 
-import { isOwner } from "@/lib/admin";
 import { saveDevotional, saveSermon } from "@/lib/barnabas";
 import { dayFrom, passagesFrom, pointFrom } from "@/lib/barnabasTools";
 import type { DevotionalDay, OutlinePoint } from "@/lib/barnabasTypes";
@@ -230,11 +229,10 @@ And for anyone who cannot yet say “my shepherd”: the Good Shepherd laid down
 ];
 
 /**
- * Put the reference devotional and sermons into the owner's Journal, once.
+ * Put the reference devotional and sermons into a reader's Journal, once.
  * True when they were put there by this call.
  */
 export async function seedExamples(userId: string): Promise<boolean> {
-  if (!isOwner(userId)) return false;
   const kv = db();
   const key = keys.userBarnabas(userId);
   if ((await kv.hgetall(key))?.examples) return false;

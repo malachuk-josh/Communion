@@ -11,6 +11,7 @@ import {
   clearMemory,
   giveBackTurn,
   hasBarnabas,
+  hasLibrary,
   listDevotionals,
   listSermons,
   newConversation,
@@ -108,11 +109,22 @@ async function nameOf(userId: string): Promise<string> {
 /** Whether this reader has Barnabas, and what is waiting for them. */
 export async function GET(req: Request) {
   const userId = await getUserId(req);
+  if (!hasLibrary(userId)) return NextResponse.json({ on: false } satisfies BarnabasStatus);
+  // the reference devotional and sermons, the first time a reader looks
+  await seedExamples(userId).catch((err) => console.error("barnabas examples:", err));
   if (!(await hasBarnabas(userId))) {
-    return NextResponse.json({ on: false } satisfies BarnabasStatus);
+    // no conversation and no voice, but the same shelves as everyone
+    const [devotionals, sermons] = await Promise.all([
+      listDevotionals(userId),
+      listSermons(userId),
+    ]);
+    return NextResponse.json({
+      on: false,
+      library: true,
+      devotionals: devotionals.length,
+      sermons: sermons.length,
+    } satisfies BarnabasStatus);
   }
-  // the reference devotional and sermons, the first time the owner looks
-  await seedExamples(userId!).catch((err) => console.error("barnabas examples:", err));
   const [set, left, conv, memory, devotionals, sermons] = await Promise.all([
     resolvedBarnabas(),
     turnsLeft(userId!),
@@ -123,6 +135,7 @@ export async function GET(req: Request) {
   ]);
   return NextResponse.json({
     on: true,
+    library: true,
     ready: barnabasConfigured(),
     ...(left === null ? {} : { left, perDay: TURNS_PER_DAY }),
     resetsAt: nextReset(),

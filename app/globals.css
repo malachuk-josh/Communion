@@ -10908,3 +10908,52 @@ select.bn-status {
 .sp-icon-btn.study-toggle {
   font-size: 18px;
 }
+
+/* ---- Barnabas: sharing a devotional or a sermon --------------------------- */
+.bn-share {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bn-share-url {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.bn-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bn-share .cal-hint,
+.bn-share-note {
+  margin: 0;
+}
+
+.bn-from {
+  margin: -6px 0 14px;
+}
+
+.bn-add {
+  align-items: center;
+}
+
+.bn-add .btn {
+  text-decoration: none;
+}
+
+.bn-added {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}

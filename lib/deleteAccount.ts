@@ -274,6 +274,17 @@ export async function deleteAccount(userId: string): Promise<Erasure> {
       // unreadable row: nothing published we can find from here
     }
   }
+  // the devotionals and sermons they shared by a link
+  for (const key of [keys.userDevotionals(userId), keys.userSermons(userId)]) {
+    for (const value of Object.values((await kv.hgetall(key)) ?? {})) {
+      try {
+        const token = (JSON.parse(value) as { share?: string }).share;
+        if (token) await kv.del(keys.sharedBarnabas(token));
+      } catch {
+        // unreadable row: nothing published we can find from here
+      }
+    }
+  }
   const customPlans = (await kv.hgetall(keys.userCustomPlans(userId))) ?? {};
   for (const value of Object.values(customPlans)) {
     try {

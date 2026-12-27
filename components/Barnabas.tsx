@@ -171,9 +171,11 @@ export default function Barnabas() {
       .then((s) => {
         if (!live) return;
         setStatus(s);
+        // without him there is nobody to talk to: open on what there is to read
+        if (!s.on && s.library) setView("devotionals");
         setTurns(s.turns ?? []);
         setTalk(s.talk ?? "");
-        if (s.on) loadDevotionals();
+        if (s.on || s.library) loadDevotionals();
       })
       .catch(() => live && setStatus({ on: false }));
     return () => {
@@ -591,7 +593,7 @@ export default function Barnabas() {
       </div>
     );
   }
-  if (!status.on) {
+  if (!status.on && !status.library) {
     return (
       <div>
         {back}
@@ -622,7 +624,7 @@ export default function Barnabas() {
     <div className="bn">
       {back}
       <h1 className="page-title">{t("barnabas.name")}</h1>
-      <p className="subtitle">{t("barnabas.subtitle")}</p>
+      <p className="subtitle">{t(status.on ? "barnabas.subtitle" : "barnabas.subtitleLibrary")}</p>
 
       <div className="lang-toggle discover-tabs jr-tabs" role="group">
         <button
@@ -660,7 +662,13 @@ export default function Barnabas() {
         </button>
       </div>
 
-      {view === "talk" && (
+      {view === "talk" && !status.on && (
+        <div className="glass card jr-empty">
+          <p>{t("barnabas.aiOff")}</p>
+        </div>
+      )}
+
+      {view === "talk" && status.on && (
         <div className="glass card bn-talk">
           {turns.length === 0 ? (
             <div className="bn-hello">
@@ -865,14 +873,16 @@ export default function Barnabas() {
             <p className="cal-hint">{t("common.loading")}</p>
           ) : devotionals.length === 0 ? (
             <div className="glass card jr-empty">
-              <p>{t("barnabas.none")}</p>
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => setView("talk")}
-              >
-                {t("barnabas.talkTo")}
-              </button>
+              <p>{t(status.on ? "barnabas.none" : "barnabas.noneLibrary")}</p>
+              {status.on && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => setView("talk")}
+                >
+                  {t("barnabas.talkTo")}
+                </button>
+              )}
             </div>
           ) : (
             <div className="jr-list">
@@ -886,6 +896,11 @@ export default function Barnabas() {
                   {d.summary && <span className="bn-dev-sum">{d.summary}</span>}
                   <small>
                     {d.example && <span className="bn-example">{t("barnabas.example")}</span>}
+                    {d.sharedBy && (
+                      <span className="bn-example">
+                        {t("barnabas.sharedBy", { name: d.sharedBy })}
+                      </span>
+                    )}
                     {t(d.days === 1 ? "barnabas.dayCount" : "barnabas.daysCount", {
                       n: String(d.days),
                     })}
@@ -903,14 +918,16 @@ export default function Barnabas() {
           <p className="cal-hint">{t("common.loading")}</p>
         ) : sermons.length === 0 ? (
           <div className="glass card jr-empty">
-            <p>{t("barnabas.noSermons")}</p>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => setView("talk")}
-            >
-              {t("barnabas.talkTo")}
-            </button>
+            <p>{t(status.on ? "barnabas.noSermons" : "barnabas.noSermonsLibrary")}</p>
+            {status.on && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => setView("talk")}
+              >
+                {t("barnabas.talkTo")}
+              </button>
+            )}
           </div>
         ) : (
           <div className="jr-list">
@@ -920,6 +937,11 @@ export default function Barnabas() {
                 {s.bigIdea && <span className="bn-dev-sum">{s.bigIdea}</span>}
                 <small>
                   {s.example && <span className="bn-example">{t("barnabas.example")}</span>}
+                  {s.sharedBy && (
+                    <span className="bn-example">
+                      {t("barnabas.sharedBy", { name: s.sharedBy })}
+                    </span>
+                  )}
                   <span className={`bn-status bn-status-${s.status}`}>
                     {t(`barnabas.status.${s.status}`)}
                   </span>
@@ -932,7 +954,7 @@ export default function Barnabas() {
           </div>
         ))}
 
-      {view !== "talk" && (
+      {view !== "talk" && status.on && (
         <>
           <details className="glass card bn-memory">
             <summary>{t("barnabas.memoryTitle")}</summary>

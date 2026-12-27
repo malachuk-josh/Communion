@@ -10,8 +10,9 @@ import type { BarnabasStatus } from "@/lib/barnabasTypes";
 /**
  * The way in to Barnabas, at the top of the Journal.
  *
- * Nothing at all for a reader who has not been given him: no locked card, no
- * hint that something is being withheld.
+ * Every account has it: the devotionals and sermons are there to read, and to
+ * add to from a link, whether or not the reader has been given Barnabas
+ * himself to build with.
  */
 export default function BarnabasCard() {
   const { t } = useI18n();
@@ -27,7 +28,7 @@ export default function BarnabasCard() {
     };
   }, []);
 
-  if (!status?.on) return null;
+  if (!status?.on && !status?.library) return null;
   const n = (status.devotionals ?? 0) + (status.sermons ?? 0);
   return (
     <Link href="/menu/journal/barnabas" className="glass card bn-card">
@@ -37,9 +38,11 @@ export default function BarnabasCard() {
       <span className="bn-card-text">
         <strong>{t("barnabas.name")}</strong>
         <small>
-          {n > 0
-            ? t(n === 1 ? "barnabas.cardOne" : "barnabas.cardMany", { n: String(n) })
-            : t("barnabas.cardNone")}
+          {!status.on
+            ? t("barnabas.cardLibrary", { n: String(n) })
+            : n > 0
+              ? t(n === 1 ? "barnabas.cardOne" : "barnabas.cardMany", { n: String(n) })
+              : t("barnabas.cardNone")}
         </small>
       </span>
       <span className="bn-card-go" aria-hidden>

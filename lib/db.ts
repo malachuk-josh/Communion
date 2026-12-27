@@ -215,6 +215,8 @@ export const keys = {
   /** a published copy of one, readable by anyone holding the token */
   sharedPlan: (token: string) => `shared:plan:${token}`,
   sharedCollection: (token: string) => `shared:${token}`,
+  /** a devotional or sermon as it was when its owner last shared it: { data } */
+  sharedBarnabas: (token: string) => `shared:barnabas:${token}`,
   planUsers: "plans:users",
   /** everyone who asked for the verse of the day as a notification */
   votdUsers: "votd:users",

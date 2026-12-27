@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AddShared, useShare } from "@/components/BarnabasShare";
 import Icon from "@/components/Icon";
 import { getBook } from "@/lib/bible";
 import { api } from "@/lib/client";
@@ -20,22 +21,41 @@ function refLabel(ref: PassageRef, lang: "en" | "es"): string {
   return `${name} ${ref.c}:${ref.v}${ref.end > ref.v ? `-${ref.end}` : ""}`;
 }
 
-/** A sermon the reader is preparing: the outline and its parts, on one page. */
-export default function SermonReader({ id }: { id: string }) {
+/** What a share link hands the reader, in place of one of their own. */
+export interface SharedSermon {
+  token: string;
+  sermon: Sermon;
+  sharedBy: string;
+  mine?: string;
+}
+
+/**
+ * A sermon on one page, the outline and its parts: one the reader is
+ * preparing, or one shared with them by a link.
+ */
+export default function SermonReader({ id, shared }: { id: string; shared?: SharedSermon }) {
   const { t } = useI18n();
   const router = useRouter();
-  const [sermon, setSermon] = useState<Sermon | null | undefined>(undefined);
+  const [sermon, setSermon] = useState<Sermon | null | undefined>(shared?.sermon);
+  /** whether they have Barnabas, to work on it with and to share it */
+  const [ai, setAi] = useState(false);
   const [copied, setCopied] = useState(false);
+  const share = useShare(id, sermon?.title ?? "");
 
   useEffect(() => {
+    if (shared) return;
     let live = true;
-    api<{ sermon: Sermon }>(`/api/barnabas/sermons/${id}`)
-      .then((r) => live && setSermon(r.sermon))
+    api<{ sermon: Sermon; ai?: boolean }>(`/api/barnabas/sermons/${id}`)
+      .then((r) => {
+        if (!live) return;
+        setSermon(r.sermon);
+        setAi(!!r.ai);
+      })
       .catch(() => live && setSermon(null));
     return () => {
       live = false;
     };
-  }, [id]);
+  }, [id, shared]);
 
   const back = (
     <Link href="/menu/journal/barnabas" className="passage-link back-link">
@@ -120,22 +140,31 @@ export default function SermonReader({ id }: { id: string }) {
     <div className="bn">
       {back}
       <h1 className="page-title">{s.title}</h1>
+      {(shared?.sharedBy || s.sharedBy) && (
+        <p className="cal-hint bn-from">
+          {t("barnabas.sharedLead", { name: shared?.sharedBy || s.sharedBy || "" })}
+        </p>
+      )}
 
       <div className="bn-sermon-head">
-        <label className="bn-status-pick">
-          <select
-            className={`bn-status bn-status-${s.status}`}
-            value={s.status}
-            aria-label={t("barnabas.statusLabel")}
-            onChange={(e) => void setStatus(e.target.value as SermonStatus)}
-          >
-            {SERMON_STATUSES.map((x) => (
-              <option key={x} value={x}>
-                {t(`barnabas.status.${x}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+        {shared ? (
+          <span className={`bn-status bn-status-${s.status}`}>{t(`barnabas.status.${s.status}`)}</span>
+        ) : (
+          <label className="bn-status-pick">
+            <select
+              className={`bn-status bn-status-${s.status}`}
+              value={s.status}
+              aria-label={t("barnabas.statusLabel")}
+              onChange={(e) => void setStatus(e.target.value as SermonStatus)}
+            >
+              {SERMON_STATUSES.map((x) => (
+                <option key={x} value={x}>
+                  {t(`barnabas.status.${x}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         {s.passages.map((p, i) => (
           <Link key={i} href={`/?b=${p.b}&c=${p.c}&v=${p.v}`} className="passage-link">
             {refLabel(p, s.lang)} ›
@@ -205,18 +234,28 @@ export default function SermonReader({ id }: { id: string }) {
         )}
       </article>
 
-      <div className="bn-actions">
-        <Link href={`/menu/journal/barnabas?d=${s.id}`} className="rsvp-btn">
-          <Icon name="dove" /> {t("barnabas.work")}
-        </Link>
-        <button type="button" className="rsvp-btn" onClick={() => void copy()}>
-          <Icon name={copied ? "check" : "clipboard"} />{" "}
-          {t(copied ? "common.copied" : "barnabas.copy")}
-        </button>
-        <button type="button" className="rsvp-btn danger" onClick={() => void remove()}>
-          <Icon name="trash" /> {t("barnabas.remove")}
-        </button>
-      </div>
+      {shared ? (
+        <AddShared token={shared.token} mine={shared.mine} />
+      ) : (
+        <>
+          <div className="bn-actions">
+            {ai && (
+              <Link href={`/menu/journal/barnabas?d=${s.id}`} className="rsvp-btn">
+                <Icon name="dove" /> {t("barnabas.work")}
+              </Link>
+            )}
+            {ai && share.button}
+            <button type="button" className="rsvp-btn" onClick={() => void copy()}>
+              <Icon name={copied ? "check" : "clipboard"} />{" "}
+              {t(copied ? "common.copied" : "barnabas.copy")}
+            </button>
+            <button type="button" className="rsvp-btn danger" onClick={() => void remove()}>
+              <Icon name="trash" /> {t("barnabas.remove")}
+            </button>
+          </div>
+          {share.panel}
+        </>
+      )}
       <p className="ask-hint">{t("barnabas.sermonMadeWith")}</p>
     </div>
   );

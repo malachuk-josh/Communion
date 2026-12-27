@@ -28,6 +28,7 @@ import {
   type DevotionalCard,
   type Sermon,
   type SermonCard,
+  type SharedPiece,
   type ShownTurn,
 } from "@/lib/barnabasTypes";
 
@@ -65,6 +66,15 @@ export async function hasBarnabas(userId: string | null): Promise<boolean> {
   if (isOwner(userId)) return true;
   if (!signedIn(userId)) return false;
   return (await barnabasIds()).includes(userId);
+}
+
+/**
+ * Whether there is somewhere to keep devotionals and sermons for them. Every
+ * reader the app knows has one, with or without Barnabas himself: what he
+ * built with one reader can be shared with another, and read there.
+ */
+export function hasLibrary(userId: string | null): userId is string {
+  return !!userId;
 }
 
 export async function setBarnabas(userId: string, on: boolean): Promise<void> {
@@ -270,6 +280,7 @@ export const cardOf = (d: Devotional): DevotionalCard => ({
   summary: d.summary,
   days: d.days.length,
   ...(d.example ? { example: true } : {}),
+  ...(d.sharedBy ? { sharedBy: d.sharedBy } : {}),
   updatedAt: d.updatedAt,
 });
 
@@ -304,7 +315,10 @@ export async function saveDevotional(
 }
 
 export async function deleteDevotional(userId: string, id: string): Promise<boolean> {
-  if (!(await readDevotional(userId, id))) return false;
+  const d = await readDevotional(userId, id);
+  if (!d) return false;
+  // its link goes with it
+  if (d.share) await db().del(keys.sharedBarnabas(d.share));
   await db().hdel(keys.userDevotionals(userId), id);
   return true;
 }
@@ -332,6 +346,7 @@ export const sermonCardOf = (s: Sermon): SermonCard => ({
   points: s.outline.length,
   status: s.status,
   ...(s.example ? { example: true } : {}),
+  ...(s.sharedBy ? { sharedBy: s.sharedBy } : {}),
   updatedAt: s.updatedAt,
 });
 
@@ -367,7 +382,88 @@ export async function saveSermon(
 }
 
 export async function deleteSermon(userId: string, id: string): Promise<boolean> {
-  if (!(await readSermon(userId, id))) return false;
+  const s = await readSermon(userId, id);
+  if (!s) return false;
+  // its link goes with it
+  if (s.share) await db().del(keys.sharedBarnabas(s.share));
   await db().hdel(keys.userSermons(userId), id);
   return true;
+}
+
+// ---- sharing --------------------------------------------------------------
+//
+// A link carries a copy of the piece as it was when it was last shared, kept
+// apart from the original: whoever holds the link reads that copy and nothing
+// else of its owner's. Sharing again refreshes the same link. Removing the
+// piece removes the link; copies other readers have already added are theirs.
+
+const SHARE_TOKEN = /^[a-f0-9]{16}$/;
+
+/** What does not travel with a piece: where it is kept, and whose it was. */
+function bare<T extends Devotional | Sermon>(piece: T): T {
+  const { share: _share, from: _from, sharedBy: _by, example: _example, ...rest } = piece;
+  return rest as T;
+}
+
+/** Publish one of their pieces, or refresh its link. Null when it is not theirs. */
+export async function sharePiece(
+  userId: string,
+  id: string,
+  sharedBy: string
+): Promise<string | null> {
+  const kv = db();
+  const sermon = isSermonId(id);
+  const piece = sermon ? await readSermon(userId, id) : await readDevotional(userId, id);
+  if (!piece) return null;
+  const token = piece.share ?? randomUUID().replace(/-/g, "").slice(0, 16);
+  const shown: SharedPiece = sermon
+    ? { kind: "sermon", sermon: bare(piece as Sermon), sharedBy }
+    : { kind: "devotional", devotional: bare(piece as Devotional), sharedBy };
+  await kv.hset(keys.sharedBarnabas(token), { data: JSON.stringify(shown) });
+  if (!piece.share) {
+    // written as it is, so sharing does not count as changing it
+    const key = sermon ? keys.userSermons(userId) : keys.userDevotionals(userId);
+    await kv.hset(key, { [id]: JSON.stringify({ ...piece, share: token }) });
+  }
+  return token;
+}
+
+export async function readShared(token: string): Promise<SharedPiece | null> {
+  if (!SHARE_TOKEN.test(token)) return null;
+  const raw = (await db().hgetall(keys.sharedBarnabas(token)))?.data;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as SharedPiece;
+  } catch {
+    return null;
+  }
+}
+
+/** The reader's own copy of what a link shares, if they have added it. */
+export async function copyOfShared(
+  userId: string,
+  token: string,
+  kind: SharedPiece["kind"]
+): Promise<string | null> {
+  const mine = kind === "sermon" ? await listSermons(userId) : await listDevotionals(userId);
+  return mine.find((p) => p.from === token || p.share === token)?.id ?? null;
+}
+
+/**
+ * Add what a link shares to the reader's own library, as a copy that is
+ * theirs from then on. The id of the copy; "full" when there is no room; null
+ * when the link shares nothing.
+ */
+export async function addShared(userId: string, token: string): Promise<string | "full" | null> {
+  const shared = await readShared(token);
+  if (!shared) return null;
+  const had = await copyOfShared(userId, token, shared.kind);
+  if (had) return had;
+  const mark = { from: token, sharedBy: shared.sharedBy };
+  if (shared.kind === "sermon") {
+    const { id: _id, createdAt: _at, updatedAt: _up, ...rest } = bare(shared.sermon);
+    return (await saveSermon(userId, { ...rest, ...mark }))?.id ?? "full";
+  }
+  const { id: _id, createdAt: _at, updatedAt: _up, ...rest } = bare(shared.devotional);
+  return (await saveDevotional(userId, { ...rest, ...mark }))?.id ?? "full";
 }

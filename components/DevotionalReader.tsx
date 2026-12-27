@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AddShared, useShare } from "@/components/BarnabasShare";
 import Icon from "@/components/Icon";
 import { getBook } from "@/lib/bible";
 import { api } from "@/lib/client";
@@ -15,20 +16,33 @@ function refLabel(ref: PassageRef, lang: "en" | "es"): string {
   return `${name} ${ref.c}:${ref.v}${ref.end > ref.v ? `-${ref.end}` : ""}`;
 }
 
-/** One devotional, a day at a time. */
-export default function DevotionalReader({ id }: { id: string }) {
+/** What a share link hands the reader, in place of one of their own. */
+export interface SharedDevotional {
+  token: string;
+  devotional: Devotional;
+  sharedBy: string;
+  mine?: string;
+}
+
+/** One devotional, a day at a time: the reader's own, or one shared by a link. */
+export default function DevotionalReader({ id, shared }: { id: string; shared?: SharedDevotional }) {
   const { t } = useI18n();
   const router = useRouter();
-  const [dev, setDev] = useState<Devotional | null | undefined>(undefined);
+  const [dev, setDev] = useState<Devotional | null | undefined>(shared?.devotional);
+  /** whether they have Barnabas, to change it with and to share it */
+  const [ai, setAi] = useState(false);
   const [day, setDay] = useState(0);
   const placeKey = `communion.devotional.${id}`;
+  const share = useShare(id, dev?.title ?? "");
 
   useEffect(() => {
+    if (shared) return;
     let live = true;
-    api<{ devotional: Devotional }>(`/api/barnabas/devotionals/${id}`)
+    api<{ devotional: Devotional; ai?: boolean }>(`/api/barnabas/devotionals/${id}`)
       .then((r) => {
         if (!live) return;
         setDev(r.devotional);
+        setAi(!!r.ai);
         // open on the day they were last on
         const kept = Number(window.localStorage.getItem(placeKey));
         if (Number.isInteger(kept) && kept > 0 && kept < r.devotional.days.length) setDay(kept);
@@ -37,7 +51,7 @@ export default function DevotionalReader({ id }: { id: string }) {
     return () => {
       live = false;
     };
-  }, [id, placeKey]);
+  }, [id, placeKey, shared]);
 
   const go = (n: number) => {
     setDay(n);
@@ -92,6 +106,11 @@ export default function DevotionalReader({ id }: { id: string }) {
       {back}
       <h1 className="page-title">{dev.title}</h1>
       {dev.summary && <p className="subtitle">{dev.summary}</p>}
+      {(shared?.sharedBy || dev.sharedBy) && (
+        <p className="cal-hint bn-from">
+          {t("barnabas.sharedLead", { name: shared?.sharedBy || dev.sharedBy || "" })}
+        </p>
+      )}
 
       {dev.days.length > 1 && (
         <div className="bn-days" role="group" aria-label={t("barnabas.devotionals")}>
@@ -163,14 +182,24 @@ export default function DevotionalReader({ id }: { id: string }) {
         </div>
       )}
 
-      <div className="bn-actions">
-        <Link href={`/menu/journal/barnabas?d=${dev.id}`} className="rsvp-btn">
-          <Icon name="dove" /> {t("barnabas.change")}
-        </Link>
-        <button type="button" className="rsvp-btn danger" onClick={() => void remove()}>
-          <Icon name="trash" /> {t("barnabas.remove")}
-        </button>
-      </div>
+      {shared ? (
+        <AddShared token={shared.token} mine={shared.mine} />
+      ) : (
+        <>
+          <div className="bn-actions">
+            {ai && (
+              <Link href={`/menu/journal/barnabas?d=${dev.id}`} className="rsvp-btn">
+                <Icon name="dove" /> {t("barnabas.change")}
+              </Link>
+            )}
+            {ai && share.button}
+            <button type="button" className="rsvp-btn danger" onClick={() => void remove()}>
+              <Icon name="trash" /> {t("barnabas.remove")}
+            </button>
+          </div>
+          {share.panel}
+        </>
+      )}
       <p className="ask-hint">{t("barnabas.madeWith")}</p>
     </div>
   );

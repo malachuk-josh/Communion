@@ -449,8 +449,11 @@ export default function AdminDashboard() {
           </div>
         </div>
         <p className="admin-sub">
-          Off for everyone until you turn him on for an account in the table
-          below; owners always have him. Each account has{" "}
+          Every account has his Devotionals and Sermons tabs, with the
+          example pieces, and can add what is shared with it by a link.
+          Talking with him, his voice, building and sharing are off until you
+          turn him on for an account in the table below; owners always have
+          him. Each account he is on for has{" "}
           {data.barnabas.perDay} turns a day. Model: {data.barnabas.model}, which
           is set in Settings, under Barnabas AI. The larger models cost far
           more a turn than Illumination, so watch the bill in Anthropic&rsquo;s
