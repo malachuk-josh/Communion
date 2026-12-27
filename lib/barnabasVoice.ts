@@ -210,7 +210,7 @@ export class SentenceChunker {
  * FILLER_COUNT in components/Barnabas in step with the lists.
  */
 export const FILLERS: Record<"en" | "es", string[]> = {
-  en: ["Sure.", "Ok.", "Right.", "Ok, got it.", "Mm-hmm.", "Yeah.", "Oh.", "Uhh."],
+  en: ["Sure.", "Ok.", "Right.", "Ok, got it.", "Mm-hmm.", "Yeah.", "Oh.", "Uh."],
   es: ["Claro.", "Ok.", "Cierto.", "Ok, entendido.", "Ajá.", "Sí.", "Oh.", "Eh..."],
 };
 
