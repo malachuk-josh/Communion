@@ -32,6 +32,47 @@ export interface Devotional {
   updatedAt: number;
 }
 
+export const SERMON_STATUSES = ["idea", "drafting", "ready", "preached"] as const;
+export type SermonStatus = (typeof SERMON_STATUSES)[number];
+
+/** One point of a sermon's outline. */
+export interface OutlinePoint {
+  text: string;
+  subpoints: string[];
+  passage?: PassageRef;
+  /** the verse word for word, from the text the app ships */
+  passageText?: string;
+  translation?: string;
+}
+
+/** A sermon, lesson or talk the reader is preparing. */
+export interface Sermon {
+  id: string;
+  title: string;
+  lang: "en" | "es";
+  /** the passages it is preached from */
+  passages: PassageRef[];
+  /** the one sentence the whole sermon says */
+  bigIdea: string;
+  outline: OutlinePoint[];
+  illustrations: string;
+  application: string;
+  closing: string;
+  status: SermonStatus;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface SermonCard {
+  id: string;
+  title: string;
+  bigIdea: string;
+  passages: PassageRef[];
+  points: number;
+  status: SermonStatus;
+  updatedAt: number;
+}
+
 /** What the list shows. */
 export interface DevotionalCard {
   id: string;
@@ -59,7 +100,12 @@ export interface BarnabasStatus {
   perDay?: number;
   resetsAt?: number;
   devotionals?: number;
+  sermons?: number;
   memory?: string;
+  /** whether his replies can be heard */
+  voice?: boolean;
+  /** the conversation's id, which a reply's audio is asked for by */
+  talk?: string;
   turns?: ShownTurn[];
 }
 
@@ -76,4 +122,16 @@ export const DEVOTIONAL_LIMITS = {
   quoteVerses: 12,
   /** how many a reader may keep */
   kept: 40,
+} as const;
+
+export const SERMON_LIMITS = {
+  title: 120,
+  passages: 12,
+  text: 4000,
+  points: 30,
+  point: 1000,
+  subpoints: 12,
+  subpoint: 600,
+  quoteVerses: 12,
+  kept: 60,
 } as const;

@@ -235,6 +235,7 @@ export const keys = {
   barnabasDay: (day: string) => `barnabas:day:${day}`,
   userBarnabas: (userId: string) => `user:${userId}:barnabas`,
   userDevotionals: (userId: string) => `user:${userId}:devotionals`,
+  userSermons: (userId: string) => `user:${userId}:sermons`,
   /** the reader's own prayer list, beside the wall (lib/prayers.ts) */
   userPrayers: (userId: string) => `user:${userId}:prayers`,
   /** Whom the owner has handed the dashboard to, beyond the owner. */

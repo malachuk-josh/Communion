@@ -19,17 +19,17 @@
 
 import { randomUUID } from "crypto";
 import { isOwner } from "@/lib/admin";
+import { resolvedBarnabas } from "@/lib/barnabasSettings";
 import { db, keys } from "@/lib/db";
 import {
   DEVOTIONAL_LIMITS,
+  SERMON_LIMITS,
   type Devotional,
   type DevotionalCard,
+  type Sermon,
+  type SermonCard,
   type ShownTurn,
 } from "@/lib/barnabasTypes";
-
-/** The model Barnabas runs on in his own app, and the effort he is asked for. */
-export const BARNABAS_MODEL = process.env.BARNABAS_MODEL?.trim() || "claude-opus-5-5";
-export const BARNABAS_EFFORT = "low" as const;
 
 /** Turns a day for a reader who has him. The owner has no ceiling. */
 export const TURNS_PER_DAY = 40;
@@ -175,7 +175,7 @@ export async function barnabasSummary(): Promise<BarnabasSummary> {
   }
   return {
     configured: barnabasConfigured(),
-    model: BARNABAS_MODEL,
+    model: (await resolvedBarnabas()).model,
     perDay: TURNS_PER_DAY,
     accountsOnly: accountsOnly(),
     people: (await barnabasIds()).length,
@@ -305,5 +305,67 @@ export async function saveDevotional(
 export async function deleteDevotional(userId: string, id: string): Promise<boolean> {
   if (!(await readDevotional(userId, id))) return false;
   await db().hdel(keys.userDevotionals(userId), id);
+  return true;
+}
+
+// ---- sermons --------------------------------------------------------------
+
+export async function listSermons(userId: string): Promise<Sermon[]> {
+  const all = (await db().hgetall(keys.userSermons(userId))) ?? {};
+  const out: Sermon[] = [];
+  for (const raw of Object.values(all)) {
+    try {
+      out.push(JSON.parse(raw) as Sermon);
+    } catch {
+      // an unreadable row is not a sermon
+    }
+  }
+  return out.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+export const sermonCardOf = (s: Sermon): SermonCard => ({
+  id: s.id,
+  title: s.title,
+  bigIdea: s.bigIdea,
+  passages: s.passages,
+  points: s.outline.length,
+  status: s.status,
+  updatedAt: s.updatedAt,
+});
+
+const SERMON_ID = /^ser-[a-f0-9]{12}$/;
+export const isSermonId = (id: string) => SERMON_ID.test(id);
+
+export async function readSermon(userId: string, id: string): Promise<Sermon | null> {
+  if (!SERMON_ID.test(id)) return null;
+  const raw = (await db().hgetall(keys.userSermons(userId)))?.[id];
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as Sermon;
+  } catch {
+    return null;
+  }
+}
+
+/** Keep a sermon, new or changed. Null when there is no more room. */
+export async function saveSermon(
+  userId: string,
+  draft: Omit<Sermon, "id" | "createdAt" | "updatedAt"> & { id?: string; createdAt?: number }
+): Promise<Sermon | null> {
+  const now = Date.now();
+  if (!draft.id && (await listSermons(userId)).length >= SERMON_LIMITS.kept) return null;
+  const saved: Sermon = {
+    ...draft,
+    id: draft.id ?? `ser-${randomUUID().replace(/-/g, "").slice(0, 12)}`,
+    createdAt: draft.createdAt ?? now,
+    updatedAt: now,
+  };
+  await db().hset(keys.userSermons(userId), { [saved.id]: JSON.stringify(saved) });
+  return saved;
+}
+
+export async function deleteSermon(userId: string, id: string): Promise<boolean> {
+  if (!(await readSermon(userId, id))) return false;
+  await db().hdel(keys.userSermons(userId), id);
   return true;
 }

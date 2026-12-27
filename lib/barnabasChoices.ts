@@ -1,0 +1,95 @@
+// What the owner can choose for Barnabas, and what he is set to when nothing
+// has been chosen. The same choices and the same defaults as in the Barnabas
+// app. No server code, so the Settings screen can import it.
+
+export const MODEL_CHOICES = [
+  {
+    id: "claude-opus-5-5",
+    label: "Claude Opus 5.5",
+    note: "Deepest and warmest. A little slower to start, and the most expensive.",
+  },
+  {
+    id: "claude-sonnet-5-5",
+    label: "Claude Sonnet 5.5",
+    note: "Fast and very capable, at about half the cost of Opus.",
+  },
+  {
+    id: "claude-haiku-5-5",
+    label: "Claude Haiku 5.5",
+    note: "Fastest and cheapest by far; lighter on nuance.",
+  },
+] as const;
+export type ModelId = (typeof MODEL_CHOICES)[number]["id"];
+
+export const EFFORT_CHOICES = [
+  { id: "low", label: "Quick", note: "Fastest replies; fine for most conversations." },
+  { id: "medium", label: "Balanced", note: "Thinks a little more before answering." },
+  {
+    id: "high",
+    label: "Thorough",
+    note: "Thinks hardest; slowest and costs more. For deep sermon work.",
+  },
+] as const;
+export type Effort = (typeof EFFORT_CHOICES)[number]["id"];
+
+export const DEFAULT_MODEL: ModelId = "claude-opus-5-5";
+export const DEFAULT_EFFORT: Effort = "low";
+export const DEFAULT_TONE = 0.5;
+export const DEFAULT_STABILITY = 0.6;
+export const DEFAULT_STYLE = 0.6;
+export const DEFAULT_TURNS = 40;
+
+/** The five steps of the tone slider, from plain to very warm. */
+export function toneLabel(tone: number): string {
+  if (tone < 0.2) return "Plain and steady";
+  if (tone < 0.4) return "Calm";
+  if (tone <= 0.6) return "Warm (his usual)";
+  if (tone <= 0.8) return "Warmer";
+  return "Very warm";
+}
+
+/** A bare host name like "biblegateway.com" (no scheme, path or port). */
+export const HOST_RE = /^(?=.{3,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+export const MAX_WEB_DOMAINS = 20;
+
+/** What is in effect, what was chosen rather than left alone, and the defaults. */
+export interface BarnabasSettingsView {
+  model: string;
+  effort: string;
+  tone: number;
+  webSearch: boolean;
+  webDomains: string[];
+  /** whether readers may hear his replies */
+  voice: boolean;
+  voiceStability: number;
+  voiceStyle: number;
+  chosen: {
+    model: boolean;
+    effort: boolean;
+    tone: boolean;
+    voiceStability: boolean;
+    voiceStyle: boolean;
+  };
+  defaults: {
+    model: string;
+    effort: string;
+    tone: number;
+    voiceStability: number;
+    voiceStyle: number;
+  };
+  /** what the deployment has to work with */
+  ready: { anthropic: boolean; elevenLabs: boolean; voiceId: string };
+  updatedAt?: number;
+}
+
+/** null for a field means "use the default". */
+export interface BarnabasSettingsChange {
+  model?: string | null;
+  effort?: string | null;
+  tone?: number | null;
+  webSearch?: boolean;
+  webDomains?: string[];
+  voice?: boolean;
+  voiceStability?: number | null;
+  voiceStyle?: number | null;
+}

@@ -10582,3 +10582,203 @@ input.one-slider {
   margin-top: -10px;
   scroll-margin-bottom: 120px;
 }
+
+/* ---- Barnabas: sermons, and hearing him ---------------------------------- */
+.bn-speak {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-dim);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.bn-speak.on {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.bn-a .bn-speak + .bn-open {
+  display: flex;
+  width: fit-content;
+}
+
+.bn-status {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}
+
+.bn-status-ready,
+.bn-status-preached {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+select.bn-status {
+  appearance: auto;
+  background: transparent;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  font-family: inherit;
+}
+
+.bn-sermon-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 6px;
+}
+
+.bn-sermon-head .passage-link {
+  font-size: 0.86rem;
+}
+
+.bn-big {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.bn-day section:first-child h3 {
+  margin-top: 0;
+}
+
+.bn-outline {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.bn-outline > li::marker {
+  font-weight: 600;
+}
+
+.bn-point {
+  margin: 0 0 8px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.bn-outline .bn-passage {
+  margin-bottom: 8px;
+}
+
+.bn-outline .bn-passage blockquote {
+  font-size: 0.98rem;
+}
+
+.bn-outline ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+/* ---- Settings: Barnabas AI (the owner's) --------------------------------- */
+.bn-set-head {
+  margin: 22px 0 8px;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.bn-set-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+}
+
+.bn-set-label small {
+  color: var(--ink-faint);
+}
+
+.bn-set-select,
+.bn-set-sites {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.bn-set-sites {
+  resize: vertical;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.bn-set-range {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--gold);
+  height: 28px;
+  cursor: pointer;
+}
+
+.bn-set-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+}
+
+.bn-set .cal-hint {
+  display: block;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.bn-set-reset {
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  padding: 0;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.bn-set-switch {
+  align-items: flex-start;
+}
+
+.bn-set-switch > span {
+  min-width: 0;
+}
+
+.bn-set-switch + .set-field {
+  margin-top: 18px;
+}
+
+.bn-set-voice-id {
+  margin-top: 8px !important;
+  overflow-wrap: anywhere;
+}
+
+.bn-set-save {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.bn-set-foot {
+  margin-top: 18px !important;
+}

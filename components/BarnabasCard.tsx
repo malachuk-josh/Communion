@@ -28,7 +28,7 @@ export default function BarnabasCard() {
   }, []);
 
   if (!status?.on) return null;
-  const n = status.devotionals ?? 0;
+  const n = (status.devotionals ?? 0) + (status.sermons ?? 0);
   return (
     <Link href="/menu/journal/barnabas" className="glass card bn-card">
       <span className="bn-card-icon" aria-hidden>

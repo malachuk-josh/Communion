@@ -6,9 +6,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { api, guestId } from "@/lib/client";
 import { useI18n, type MessageKey } from "@/lib/i18n";
-import type { BarnabasStatus, DevotionalCard, ShownTurn } from "@/lib/barnabasTypes";
+import { getBook } from "@/lib/bible";
+import type {
+  BarnabasStatus,
+  DevotionalCard,
+  PassageRef,
+  SermonCard,
+  ShownTurn,
+} from "@/lib/barnabasTypes";
 
-type View = "talk" | "devotionals";
+type View = "talk" | "devotionals" | "sermons";
+
+function refLabel(ref: PassageRef, lang: "en" | "es"): string {
+  const book = getBook(ref.b);
+  const name = book ? (lang === "es" ? book.es : book.en) : "";
+  return `${name} ${ref.c}:${ref.v}${ref.end > ref.v ? `-${ref.end}` : ""}`;
+}
 
 interface Turn extends ShownTurn {
   /** what he is doing while nothing is being said yet */
@@ -42,6 +55,10 @@ export default function Barnabas() {
   const [status, setStatus] = useState<BarnabasStatus | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [devotionals, setDevotionals] = useState<DevotionalCard[] | null>(null);
+  const [sermons, setSermons] = useState<SermonCard[] | null>(null);
+  const [talk, setTalk] = useState("");
+  const [speaking, setSpeaking] = useState<number | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
   const [view, setView] = useState<View>("talk");
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -53,7 +70,38 @@ export default function Barnabas() {
     api<{ devotionals: DevotionalCard[] }>("/api/barnabas/devotionals")
       .then((r) => setDevotionals(r.devotionals))
       .catch(() => setDevotionals([]));
+    api<{ sermons: SermonCard[] }>("/api/barnabas/sermons")
+      .then((r) => setSermons(r.sermons))
+      .catch(() => setSermons([]));
   }, []);
+
+  const hush = useCallback(() => {
+    audio.current?.pause();
+    audio.current = null;
+    setSpeaking(null);
+  }, []);
+  useEffect(() => hush, [hush]);
+
+  /**
+   * Hear a reply in his voice, or stop hearing it. `nth` is the reply's place
+   * in the conversation as the server keeps it. The audio element is made and
+   * started inside the tap itself, which is the only way a phone will play it.
+   */
+  const speak = (i: number, nth: number) => {
+    if (speaking === i) return hush();
+    hush();
+    const el = new Audio(`/api/barnabas/voice?c=${encodeURIComponent(talk)}&turn=${nth}`);
+    audio.current = el;
+    setSpeaking(i);
+    const done = () => audio.current === el && hush();
+    el.addEventListener("ended", done);
+    el.addEventListener("error", () => {
+      if (audio.current !== el) return;
+      hush();
+      window.alert(t("barnabas.voiceFailed"));
+    });
+    void el.play().catch(done);
+  };
 
   useEffect(() => {
     let live = true;
@@ -62,6 +110,7 @@ export default function Barnabas() {
         if (!live) return;
         setStatus(s);
         setTurns(s.turns ?? []);
+        setTalk(s.talk ?? "");
         if (s.on) loadDevotionals();
       })
       .catch(() => live && setStatus({ on: false }));
@@ -78,6 +127,7 @@ export default function Barnabas() {
   const say = async (text: string, fresh = false) => {
     const said = text.trim();
     if (!said || busy || !status?.on) return;
+    hush();
     setBusy(true);
     setDraft("");
     const before = fresh ? [] : turns;
@@ -157,6 +207,7 @@ export default function Barnabas() {
             label?: string;
             link?: { id: string; title: string };
             end?: boolean;
+            talk?: string;
             left?: number;
             error?: string;
           };
@@ -169,9 +220,13 @@ export default function Barnabas() {
                 ? t("barnabas.reading", { ref: msg.label ?? "" })
                 : msg.tool === "save_devotional" || msg.tool === "update_devotional"
                   ? t("barnabas.saving")
-                  : msg.tool === "my_journal"
-                    ? t("barnabas.looking")
-                    : undefined;
+                  : msg.tool === "save_sermon" || msg.tool === "update_sermon"
+                    ? t("barnabas.saving")
+                    : msg.tool === "my_journal"
+                      ? t("barnabas.looking")
+                      : msg.tool === "web_search" || msg.tool === "web_fetch"
+                        ? t("barnabas.searching")
+                        : undefined;
             if (doing) update({ doing });
           } else if (msg.link) {
             const link = msg.link;
@@ -182,6 +237,7 @@ export default function Barnabas() {
           } else if (msg.end) {
             ended = true;
             update({ doing: undefined, state: undefined });
+            if (msg.talk) setTalk(msg.talk);
             if (typeof msg.left === "number") {
               const left = msg.left;
               setStatus((s) => (s ? { ...s, left } : s));
@@ -209,8 +265,10 @@ export default function Barnabas() {
   const startOver = async () => {
     if (busy) return;
     if (turns.length > 0 && !window.confirm(t("barnabas.freshConfirm"))) return;
+    hush();
     await api("/api/barnabas?what=talk", { method: "DELETE" }).catch(() => {});
     setTurns([]);
+    setTalk("");
     setFull(false);
     aboutSent.current = false;
     if (about) router.replace("/menu/journal/barnabas");
@@ -253,6 +311,15 @@ export default function Barnabas() {
     ? new Date(status.resetsAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
     : "";
   const memory = (status.memory ?? "").split("\n").filter(Boolean);
+  // where each reply sits in the conversation the server keeps: a turn that
+  // failed is on this screen but was never kept
+  const kept: number[] = [];
+  let n = 0;
+  turns.forEach((turn, i) => {
+    const lost =
+      turn.state === "failed" || (turn.role === "user" && turns[i + 1]?.state === "failed");
+    kept.push(lost ? -1 : n++);
+  });
 
   return (
     <div className="bn">
@@ -280,6 +347,18 @@ export default function Barnabas() {
           <span className="jr-tab-label">
             {t("barnabas.devotionals")}
             <span className="jr-count">{devotionals?.length ?? status.devotionals ?? 0}</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={view === "sermons" ? "active" : ""}
+          aria-pressed={view === "sermons"}
+          onClick={() => setView("sermons")}
+        >
+          <Icon name="scroll" />
+          <span className="jr-tab-label">
+            {t("barnabas.sermons")}
+            <span className="jr-count">{sermons?.length ?? status.sermons ?? 0}</span>
           </span>
         </button>
       </div>
@@ -323,13 +402,31 @@ export default function Barnabas() {
                     {turn.state === "failed" && (
                       <p className="cal-hint">{t(turn.note ?? "barnabas.failed")}</p>
                     )}
+                    {status.voice &&
+                      talk &&
+                      turn.text &&
+                      !turn.state &&
+                      !turn.doing &&
+                      kept[i] >= 0 &&
+                      !(busy && i === turns.length - 1) && (
+                        <button
+                          type="button"
+                          className={`bn-speak${speaking === i ? " on" : ""}`}
+                          aria-pressed={speaking === i}
+                          onClick={() => speak(i, kept[i])}
+                        >
+                          <Icon name={speaking === i ? "pause" : "play"} />{" "}
+                          {t(speaking === i ? "barnabas.stop" : "barnabas.listen")}
+                        </button>
+                      )}
                     {turn.links?.map((link) => (
                       <Link
                         key={link.id}
                         href={`/menu/journal/barnabas/${link.id}`}
                         className="btn btn-primary btn-sm bn-open"
                       >
-                        <Icon name="candle" /> {t("barnabas.open", { title: link.title })}
+                        <Icon name={link.id.startsWith("ser-") ? "scroll" : "candle"} />{" "}
+                        {t("barnabas.open", { title: link.title })}
                       </Link>
                     ))}
                   </div>
@@ -445,6 +542,44 @@ export default function Barnabas() {
             </div>
           )}
 
+        </>
+      )}
+
+      {view === "sermons" &&
+        (sermons === null ? (
+          <p className="cal-hint">{t("common.loading")}</p>
+        ) : sermons.length === 0 ? (
+          <div className="glass card jr-empty">
+            <p>{t("barnabas.noSermons")}</p>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => setView("talk")}
+            >
+              {t("barnabas.talkTo")}
+            </button>
+          </div>
+        ) : (
+          <div className="jr-list">
+            {sermons.map((s) => (
+              <Link key={s.id} href={`/menu/journal/barnabas/${s.id}`} className="glass card bn-dev">
+                <strong>{s.title}</strong>
+                {s.bigIdea && <span className="bn-dev-sum">{s.bigIdea}</span>}
+                <small>
+                  <span className={`bn-status bn-status-${s.status}`}>
+                    {t(`barnabas.status.${s.status}`)}
+                  </span>
+                  {s.passages.length > 0 && (
+                    <> · {s.passages.map((p) => refLabel(p, lang)).join("; ")}</>
+                  )}
+                </small>
+              </Link>
+            ))}
+          </div>
+        ))}
+
+      {view !== "talk" && (
+        <>
           <details className="glass card bn-memory">
             <summary>{t("barnabas.memoryTitle")}</summary>
             {memory.length === 0 ? (

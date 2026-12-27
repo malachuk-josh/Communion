@@ -1,9 +1,11 @@
 import DevotionalReader from "@/components/DevotionalReader";
+import SermonReader from "@/components/SermonReader";
 
-export default async function DevotionalPage({
+export default async function BarnabasEntryPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  return <DevotionalReader id={(await params).id} />;
+  const { id } = await params;
+  return id.startsWith("ser-") ? <SermonReader id={id} /> : <DevotionalReader id={id} />;
 }

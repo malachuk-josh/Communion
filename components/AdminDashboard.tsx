@@ -452,8 +452,9 @@ export default function AdminDashboard() {
           Off for everyone until you turn him on for an account in the table
           below; owners always have him. Each account has{" "}
           {data.barnabas.perDay} turns a day. Model: {data.barnabas.model}, which
-          costs far more a turn than Illumination, so watch the bill in
-          Anthropic&rsquo;s console.
+          is set in Settings, under Barnabas AI. The larger models cost far
+          more a turn than Illumination, so watch the bill in Anthropic&rsquo;s
+          console.
         </p>
       </div>
 

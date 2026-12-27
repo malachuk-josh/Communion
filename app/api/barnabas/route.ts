@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import { getUserId } from "@/lib/auth";
 import { sameOrigin } from "@/lib/admin";
 import {
-  BARNABAS_EFFORT,
-  BARNABAS_MODEL,
   MAX_MESSAGE,
   TURNS_PER_DAY,
   barnabasConfigured,
@@ -13,11 +11,13 @@ import {
   giveBackTurn,
   hasBarnabas,
   listDevotionals,
+  listSermons,
   newConversation,
   nextReset,
   readConversation,
   readDevotional,
   readMemory,
+  readSermon,
   recordBarnabasUsage,
   roomLeft,
   takeTurn,
@@ -28,6 +28,8 @@ import {
 import { BARNABAS_SYSTEM, CRISIS_NOTE, detectCrisis, readerContext } from "@/lib/barnabasPrompt";
 import { TOOLS, runTool, toolLabel } from "@/lib/barnabasTools";
 import type { BarnabasStatus, ShownTurn } from "@/lib/barnabasTypes";
+import { resolvedBarnabas, toneNote, webTools, type ResolvedBarnabas } from "@/lib/barnabasSettings";
+import { voice } from "@/lib/barnabasVoice";
 import { db, keys } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -53,21 +55,28 @@ const BINDING_BETA = "thinking-binding-controls-2026-08-01";
 const BINDING_ERROR = /block_binding|thinking-binding|prefix_mismatch/i;
 let binding = true;
 
-function params(context: string, messages: Param[]): Beta.MessageCreateParamsStreaming {
+function params(
+  ai: ResolvedBarnabas,
+  context: string,
+  messages: Param[]
+): Beta.MessageCreateParamsStreaming {
+  const tone = toneNote(ai.tone);
   return {
-    model: BARNABAS_MODEL,
+    model: ai.model,
     max_tokens: MAX_TOKENS,
     stream: true,
     thinking: binding
       ? { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } }
       : { type: "adaptive" },
-    output_config: { effort: BARNABAS_EFFORT },
+    output_config: { effort: ai.effort },
     // the growing conversation, after the two breakpoints in the system blocks
     cache_control: { type: "ephemeral" },
-    tools: TOOLS as unknown as Beta.BetaToolUnion[],
+    tools: [...TOOLS, ...webTools(ai.model, ai)] as unknown as Beta.BetaToolUnion[],
     system: [
       // the same for everyone: cached across every reader
       { type: "text", text: BARNABAS_SYSTEM, cache_control: { type: "ephemeral" } },
+      // the owner's tone setting, when it is not his usual
+      ...(tone ? [{ type: "text" as const, text: tone }] : []),
       // this reader's, as it was when the conversation began
       { type: "text", text: context, cache_control: { type: "ephemeral" } },
     ],
@@ -86,11 +95,12 @@ export async function GET(req: Request) {
   if (!(await hasBarnabas(userId))) {
     return NextResponse.json({ on: false } satisfies BarnabasStatus);
   }
-  const [left, conv, memory, devotionals] = await Promise.all([
+  const [left, conv, memory, devotionals, sermons] = await Promise.all([
     turnsLeft(userId!),
     readConversation(userId!),
     readMemory(userId!),
     listDevotionals(userId!),
+    listSermons(userId!),
   ]);
   return NextResponse.json({
     on: true,
@@ -98,7 +108,10 @@ export async function GET(req: Request) {
     ...(left === null ? {} : { left, perDay: TURNS_PER_DAY }),
     resetsAt: nextReset(),
     devotionals: devotionals.length,
+    sermons: sermons.length,
     memory,
+    voice: voice.configured() && (await resolvedBarnabas()).voice,
+    talk: conv?.id,
     turns: conv?.shown ?? [],
   } satisfies BarnabasStatus);
 }
@@ -121,7 +134,7 @@ interface TurnBody {
   lang?: string;
   /** begin a new conversation rather than carry the last one on */
   fresh?: boolean;
-  /** the devotional they opened him from, if any */
+  /** the devotional or sermon they opened him from, if any */
   devotional?: string;
 }
 
@@ -148,15 +161,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "bad-message" }, { status: 400 });
   }
   const lang = body?.lang === "es" ? "es" : "en";
+  const ai = await resolvedBarnabas();
 
   let conv = body?.fresh ? null : await readConversation(userId);
   if (conv && !roomLeft(conv)) {
     return NextResponse.json({ error: "too-long" }, { status: 409 });
   }
   if (!conv) {
-    const [memory, devotionals, name] = await Promise.all([
+    const [memory, devotionals, sermons, name] = await Promise.all([
       readMemory(userId),
       listDevotionals(userId),
+      listSermons(userId),
       nameOf(userId),
     ]);
     conv = newConversation(
@@ -166,6 +181,7 @@ export async function POST(req: Request) {
         today: new Date().toISOString().slice(0, 10),
         memory,
         devotionals: devotionals.map((d) => ({ id: d.id, title: d.title, days: d.days.length })),
+        sermons: sermons.map((s) => ({ id: s.id, title: s.title, status: s.status })),
       }),
       lang
     );
@@ -184,6 +200,13 @@ export async function POST(req: Request) {
     blocks.push({
       type: "text",
       text: `[From the app: they opened you from their devotional "${opened.title}" (id ${opened.id}, ${opened.days.length} days). What they say next is probably about it; read it with read_devotional before changing it.]`,
+    });
+  }
+  const sermon = body?.devotional && !opened ? await readSermon(userId, body.devotional) : null;
+  if (sermon) {
+    blocks.push({
+      type: "text",
+      text: `[From the app: they opened you from their sermon "${sermon.title}" (id ${sermon.id}, ${sermon.status}). What they say next is probably about it; read it with read_sermon before changing it.]`,
     });
   }
   blocks.push({ type: "text", text: said });
@@ -212,7 +235,7 @@ export async function POST(req: Request) {
           let message: Beta.BetaMessage;
           let piece = "";
           const ask = async () => {
-            const stream = client.beta.messages.stream(params(talk.context, working), {
+            const stream = client.beta.messages.stream(params(ai, talk.context, working), {
               signal: req.signal,
             });
             stream.on("text", (delta) => {
@@ -225,7 +248,8 @@ export async function POST(req: Request) {
               // as soon as he reaches for a tool, before its input is written
               if (
                 event.type === "content_block_start" &&
-                event.content_block.type === "tool_use"
+                (event.content_block.type === "tool_use" ||
+                  event.content_block.type === "server_tool_use")
               ) {
                 send({ tool: event.content_block.name, label: "" });
               }
@@ -274,6 +298,8 @@ export async function POST(req: Request) {
           }
           working.push({ role: "assistant", content: message.content as Beta.BetaContentBlockParam[] });
 
+          // a long web search can pause the turn; sending it back resumes it
+          if (message.stop_reason === "pause_turn") continue;
           if (message.stop_reason === "tool_use") {
             const results: Beta.BetaToolResultBlockParam[] = [];
             for (const block of message.content) {
@@ -308,7 +334,11 @@ export async function POST(req: Request) {
         );
         talk.updatedAt = Date.now();
         await writeConversation(userId, talk);
-        send({ end: true, ...(taken.left === null ? {} : { left: Math.max(0, taken.left) }) });
+        send({
+          end: true,
+          talk: talk.id,
+          ...(taken.left === null ? {} : { left: Math.max(0, taken.left) }),
+        });
       } catch (err) {
         if (!reached) await giveBackTurn(userId, taken.day).catch(() => {});
         if (!req.signal.aborted) {

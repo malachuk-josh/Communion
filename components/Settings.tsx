@@ -11,6 +11,7 @@ import {
 } from "@clerk/nextjs";
 import { api, saveName } from "@/lib/client";
 import { useI18n, type MessageKey } from "@/lib/i18n";
+import BarnabasSettings from "@/components/BarnabasSettings";
 import OfflineSettings from "@/components/OfflineSettings";
 import ReminderSettings from "@/components/ReminderSettings";
 import DeleteAccount from "@/components/DeleteAccount";
@@ -73,7 +74,7 @@ function ClerkAccount() {
   );
 }
 
-type Section = "look" | "reading" | "notify" | "offline" | "account";
+type Section = "look" | "reading" | "notify" | "offline" | "account" | "barnabas";
 
 /** The word in the address for each screen, so a link can open one directly
  *  and the phone's own back gesture leads from a screen to the list. */
@@ -83,6 +84,7 @@ const BY_HASH: Record<string, Section> = {
   reminders: "notify",
   offline: "offline",
   account: "account",
+  barnabas: "barnabas",
 };
 
 /**
@@ -96,6 +98,8 @@ export default function Settings() {
   const theme = useDocumentTheme();
   const [displayName, setDisplayName] = useState("");
   const [nameLoaded, setNameLoaded] = useState(false);
+  // the owner alone has the Barnabas AI screen
+  const [owner, setOwner] = useState(false);
   const [savingName, setSavingName] = useState(false);
   const [nameSaved, setNameSaved] = useState(false);
   const [nameError, setNameError] = useState("");
@@ -116,8 +120,11 @@ export default function Settings() {
     setPt(readTextPt());
     setWeight(readTextWeight());
     setFace(readTextFace());
-    api<{ displayName: string }>("/api/profile")
-      .then((res) => setDisplayName(res.displayName))
+    api<{ displayName: string; isOwner?: boolean }>("/api/profile")
+      .then((res) => {
+        setDisplayName(res.displayName);
+        setOwner(!!res.isOwner);
+      })
       .catch(() => {})
       .finally(() => setNameLoaded(true));
   }, []);
@@ -193,6 +200,11 @@ export default function Settings() {
   if (section === "offline") {
     return <OfflineSettings onBack={back} backLabel={t("settings.title")} />;
   }
+  // Barnabas AI: the owner's, and a screen of its own (the server refuses
+  // anyone else whatever this page shows)
+  if (section === "barnabas") {
+    return <BarnabasSettings onBack={back} backLabel={t("settings.title")} />;
+  }
 
   const themeName =
     theme === "light"
@@ -243,6 +255,16 @@ export default function Settings() {
         desc: "settings.rowAccount",
         value: displayName || undefined,
       },
+      ...(owner
+        ? [
+            {
+              hash: "barnabas",
+              icon: "dove" as IconName,
+              label: "settings.barnabas" as MessageKey,
+              desc: "settings.rowBarnabas" as MessageKey,
+            },
+          ]
+        : []),
     ];
     return (
       <div className="settings-page">

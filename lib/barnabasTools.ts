@@ -11,14 +11,24 @@ import {
   addMemory,
   cardOf,
   listDevotionals,
+  listSermons,
   readDevotional,
+  readSermon,
   saveDevotional,
+  saveSermon,
+  sermonCardOf,
 } from "@/lib/barnabas";
 import { quoteOf, readPassage, refLabel, type ScriptureLang } from "@/lib/barnabasScripture";
 import {
   DEVOTIONAL_LIMITS as L,
+  SERMON_LIMITS as S,
+  SERMON_STATUSES,
   type Devotional,
   type DevotionalDay,
+  type OutlinePoint,
+  type PassageRef,
+  type Sermon,
+  type SermonStatus,
 } from "@/lib/barnabasTypes";
 
 export interface ToolContext {
@@ -61,6 +71,36 @@ const DAY = {
     questions: { type: "array", items: { type: "string" }, description: "Two or three" },
     prayer: { type: "string", description: "A prayer prompt of a few sentences" },
   },
+} as const;
+
+/** A sermon's passage may be a whole chapter. */
+const SERMON_PASSAGE = {
+  type: "object",
+  properties: {
+    book: PASSAGE.properties.book,
+    chapter: { type: "integer" },
+    from_verse: { type: "integer", description: "Leave out for the whole chapter" },
+    to_verse: { type: "integer" },
+  },
+  required: ["book", "chapter"],
+} as const;
+
+const POINT = {
+  type: "object",
+  properties: {
+    text: { type: "string", description: "The point, in a sentence the reader could say aloud" },
+    subpoints: { type: "array", items: { type: "string" } },
+    passage: { ...PASSAGE, description: "The verse or verses this point stands on; the app writes the words" },
+  },
+} as const;
+
+const SERMON_PARTS = {
+  passages: { type: "array", items: SERMON_PASSAGE, description: "The passages it is preached from" },
+  big_idea: { type: "string", description: "The one sentence the whole sermon says" },
+  illustrations: { type: "string", description: "Stories or pictures that could carry a point, as notes" },
+  application: { type: "string", description: "What the hearers are asked to do, believe or bring to God" },
+  closing: { type: "string", description: "How it ends" },
+  status: { type: "string", enum: [...SERMON_STATUSES] },
 } as const;
 
 /** The definitions sent with every request. Stable, so they cache. */
@@ -124,6 +164,47 @@ export const TOOLS = [
   {
     name: "read_devotional",
     description: "One of the reader's devotionals in full. Read it before changing a day, so you know what is there.",
+    input_schema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
+  },
+  {
+    name: "save_sermon",
+    description:
+      "Keep a new sermon, lesson or talk in the reader's Journal, once they have agreed to its shape. Give each point's passage as a reference: the app writes the words of the verse from its own text. Returns the sermon's id.",
+    input_schema: {
+      type: "object",
+      properties: {
+        title: { type: "string" },
+        ...SERMON_PARTS,
+        outline: { type: "array", items: { ...POINT, required: ["text"] } },
+      },
+      required: ["title"],
+    },
+  },
+  {
+    name: "update_sermon",
+    description:
+      "Change one of the reader's sermons: its title, passages, big idea, illustrations, application, closing or status; one outline point (point_number edits that point, counting from 1; leave it out to add a point at the end); or remove one point. Only what you give is changed. It never deletes a sermon.",
+    input_schema: {
+      type: "object",
+      properties: {
+        id: { type: "string" },
+        title: { type: "string" },
+        ...SERMON_PARTS,
+        point_number: { type: "integer", description: "Which point to edit, from 1; leave out to add one" },
+        point: POINT,
+        remove_point: { type: "integer", description: "A point to take out, from 1" },
+      },
+      required: ["id"],
+    },
+  },
+  {
+    name: "list_sermons",
+    description: "The reader's sermons: titles, big ideas, status and ids. Only when they ask about them or you need an id.",
+    input_schema: { type: "object", properties: {} },
+  },
+  {
+    name: "read_sermon",
+    description: "One of the reader's sermons in full. Read it before changing it, so you know what is there.",
     input_schema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
   },
   {
@@ -201,6 +282,83 @@ async function dayFrom(
   }
   return day;
 }
+
+/** A passage as it will be kept, or null with a note for him. */
+async function passageFrom(
+  raw: unknown,
+  lang: ScriptureLang,
+  notes: string[]
+): Promise<{ ref: PassageRef; text?: string; translation: string } | null> {
+  const p = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const read = await readPassage(
+    lang,
+    String(p.book ?? ""),
+    Number(p.chapter),
+    int(p.from_verse),
+    int(p.to_verse)
+  );
+  if (!read) {
+    notes.push(
+      `"${String(p.book ?? "")} ${String(p.chapter ?? "")}${p.from_verse ? `:${String(p.from_verse)}` : ""}" is not a passage the app can read, so it was left out. Check the reference with read_scripture and set it again.`
+    );
+    return null;
+  }
+  return { ref: read.ref, text: quoteOf(read), translation: read.translation };
+}
+
+async function passagesFrom(raw: unknown, lang: ScriptureLang, notes: string[]): Promise<PassageRef[]> {
+  const out: PassageRef[] = [];
+  for (const p of Array.isArray(raw) ? raw.slice(0, S.passages) : []) {
+    const got = await passageFrom(p, lang, notes);
+    if (got) out.push(got.ref);
+  }
+  return out;
+}
+
+/** One outline point as it will be kept, with its verse written from the app's text. */
+async function pointFrom(
+  raw: unknown,
+  lang: ScriptureLang,
+  notes: string[],
+  base?: OutlinePoint
+): Promise<OutlinePoint> {
+  const p = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const point: OutlinePoint = base
+    ? { ...base, subpoints: [...base.subpoints] }
+    : { text: "", subpoints: [] };
+  if (p.text !== undefined) point.text = text(p.text, S.point);
+  if (Array.isArray(p.subpoints)) {
+    point.subpoints = p.subpoints
+      .map((x) => text(x, S.subpoint))
+      .filter(Boolean)
+      .slice(0, S.subpoints);
+  }
+  if (p.passage && typeof p.passage === "object") {
+    const got = await passageFrom(p.passage, lang, notes);
+    if (got) {
+      point.passage = got.ref;
+      point.passageText = got.text;
+      point.translation = got.translation;
+    }
+  }
+  return point;
+}
+
+const statusOf = (v: unknown): SermonStatus | undefined =>
+  SERMON_STATUSES.find((s) => s === v);
+
+const sermonOutline = (s: Sermon, lang: ScriptureLang) => ({
+  id: s.id,
+  title: s.title,
+  status: s.status,
+  passages: s.passages.map((p) => refLabel(p, lang)),
+  big_idea: s.bigIdea,
+  points: s.outline.map((p, i) => ({
+    point: i + 1,
+    text: p.text,
+    passage: p.passage ? refLabel(p.passage, lang) : undefined,
+  })),
+});
 
 const outline = (d: Devotional, lang: ScriptureLang) => ({
   id: d.id,
@@ -364,6 +522,124 @@ export async function runTool(
           questions: day.questions,
           prayer: day.prayer,
         })),
+      });
+    }
+
+    if (name === "save_sermon") {
+      const title = text(input.title, S.title);
+      if (!title) return fail("A sermon needs a title.");
+      const notes: string[] = [];
+      const points: OutlinePoint[] = [];
+      for (const p of Array.isArray(input.outline) ? input.outline.slice(0, S.points) : []) {
+        const point = await pointFrom(p, ctx.lang, notes);
+        if (point.text) points.push(point);
+      }
+      const saved = await saveSermon(ctx.userId, {
+        title,
+        lang: ctx.lang,
+        passages: await passagesFrom(input.passages, ctx.lang, notes),
+        bigIdea: text(input.big_idea, S.text),
+        outline: points,
+        illustrations: text(input.illustrations, S.text),
+        application: text(input.application, S.text),
+        closing: text(input.closing, S.text),
+        status: statusOf(input.status) ?? "drafting",
+      });
+      if (!saved) {
+        return fail(`They already keep ${S.kept} sermons, which is as many as there is room for. Tell them one has to be removed in the Journal first.`);
+      }
+      return ok(
+        { saved: true, ...sermonOutline(saved, ctx.lang), notes, say: "Tell them in a sentence it is in their Journal, and offer one next step." },
+        { id: saved.id, title: saved.title }
+      );
+    }
+
+    if (name === "update_sermon") {
+      const s = await readSermon(ctx.userId, String(input.id ?? ""));
+      if (!s) return fail("That is not one of their sermons. Use list_sermons for the ids.");
+      const notes: string[] = [];
+      const changed: string[] = [];
+      if (input.title !== undefined && text(input.title, S.title)) {
+        s.title = text(input.title, S.title);
+        changed.push("title");
+      }
+      if (Array.isArray(input.passages)) {
+        s.passages = await passagesFrom(input.passages, ctx.lang, notes);
+        changed.push("passages");
+      }
+      if (input.big_idea !== undefined) {
+        s.bigIdea = text(input.big_idea, S.text);
+        changed.push("big idea");
+      }
+      if (input.illustrations !== undefined) {
+        s.illustrations = text(input.illustrations, S.text);
+        changed.push("illustrations");
+      }
+      if (input.application !== undefined) {
+        s.application = text(input.application, S.text);
+        changed.push("application");
+      }
+      if (input.closing !== undefined) {
+        s.closing = text(input.closing, S.text);
+        changed.push("closing");
+      }
+      const status = statusOf(input.status);
+      if (status) {
+        s.status = status;
+        changed.push("status");
+      }
+      const remove = int(input.remove_point);
+      if (remove !== undefined) {
+        if (remove < 1 || remove > s.outline.length) return fail(`There is no point ${remove}; it has ${s.outline.length}.`);
+        s.outline.splice(remove - 1, 1);
+        changed.push(`removed point ${remove}`);
+      }
+      if (input.point !== undefined) {
+        const at = int(input.point_number);
+        if (at === undefined) {
+          if (s.outline.length >= S.points) return fail(`An outline holds at most ${S.points} points.`);
+          const point = await pointFrom(input.point, ctx.lang, notes);
+          if (!point.text) return fail("A new point needs its text.");
+          s.outline.push(point);
+          changed.push(`added point ${s.outline.length}`);
+        } else {
+          if (at < 1 || at > s.outline.length) return fail(`There is no point ${at}; it has ${s.outline.length}.`);
+          s.outline[at - 1] = await pointFrom(input.point, ctx.lang, notes, s.outline[at - 1]);
+          changed.push(`point ${at}`);
+        }
+      }
+      if (changed.length === 0) return fail("Nothing to change was given.");
+      const saved = await saveSermon(ctx.userId, s);
+      if (!saved) return fail("It could not be saved.");
+      return ok({ changed, ...sermonOutline(saved, ctx.lang), notes }, { id: saved.id, title: saved.title });
+    }
+
+    if (name === "list_sermons") {
+      const all = (await listSermons(ctx.userId)).map((s) => {
+        const c = sermonCardOf(s);
+        return { id: c.id, title: c.title, big_idea: c.bigIdea, status: c.status, points: c.points };
+      });
+      return ok(all.length ? { sermons: all } : { sermons: [], note: "They have none yet." });
+    }
+
+    if (name === "read_sermon") {
+      const s = await readSermon(ctx.userId, String(input.id ?? ""));
+      if (!s) return fail("That is not one of their sermons. Use list_sermons for the ids.");
+      return ok({
+        id: s.id,
+        title: s.title,
+        status: s.status,
+        passages: s.passages.map((p) => refLabel(p, ctx.lang)),
+        big_idea: s.bigIdea,
+        outline: s.outline.map((p, i) => ({
+          point: i + 1,
+          text: p.text,
+          subpoints: p.subpoints,
+          passage: p.passage ? refLabel(p.passage, ctx.lang) : undefined,
+        })),
+        illustrations: s.illustrations,
+        application: s.application,
+        closing: s.closing,
       });
     }
 
