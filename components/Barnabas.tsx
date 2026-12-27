@@ -25,7 +25,7 @@ import {
 } from "@/lib/barnabasTalk";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { getBook } from "@/lib/bible";
-import { JOURNAL_CHANGED, OPEN_PASSAGE, useReading } from "@/lib/reading";
+import { JOURNAL_CHANGED, OPEN_PASSAGE, WANTED_TRANSLATION, useReading } from "@/lib/reading";
 import type {
   BarnabasStatus,
   DevotionalCard,
@@ -253,17 +253,32 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
   const goTo = (href: string) => {
     if (!href.startsWith("/") || href.startsWith("//")) return;
     setDocked(true);
-    const passage = /^\/\?b=(\d+)&c=(\d+)(?:&v=(\d+))?$/.exec(href);
-    if (passage && window.location.pathname === "/") {
-      window.dispatchEvent(
-        new CustomEvent(OPEN_PASSAGE, {
-          detail: {
-            b: Number(passage[1]),
-            c: Number(passage[2]),
-            v: passage[3] ? Number(passage[3]) : undefined,
-          },
-        })
-      );
+    // The Word, at a passage, in a translation, or both
+    const word = /^\/\?(?:b=(\d+)&c=(\d+)(?:&v=(\d+))?)?(?:&?t=([a-z0-9]+))?$/.exec(href);
+    if (word && (word[1] || word[4])) {
+      const t = word[4];
+      if (window.location.pathname === "/") {
+        window.dispatchEvent(
+          new CustomEvent(OPEN_PASSAGE, {
+            detail: {
+              b: word[1] ? Number(word[1]) : undefined,
+              c: word[2] ? Number(word[2]) : undefined,
+              v: word[3] ? Number(word[3]) : undefined,
+              t,
+            },
+          })
+        );
+        return;
+      }
+      // The Word is not on the screen: it takes the translation as it opens
+      if (t) {
+        try {
+          window.sessionStorage.setItem(WANTED_TRANSLATION, t);
+        } catch {
+          // it opens in the translation they had
+        }
+      }
+      router.push(word[1] ? `/?b=${word[1]}&c=${word[2]}${word[3] ? `&v=${word[3]}` : ""}` : "/");
       return;
     }
     router.push(href);
@@ -408,7 +423,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
           ...(spoken ? { spoken: true } : {}),
           ...(heard !== undefined ? { heard } : {}),
           // where they are, so "next chapter" has something to be next to
-          at: { path: pathname, b: position?.bookNr, c: position?.chapter },
+          at: { path: pathname, b: position?.bookNr, c: position?.chapter, t: position?.translation },
         }),
       });
       if (!res.ok || !res.body) {

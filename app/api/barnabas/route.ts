@@ -28,7 +28,7 @@ import {
   type BarnabasUsage,
 } from "@/lib/barnabas";
 import { BARNABAS_SYSTEM, CRISIS_NOTE, detectCrisis, readerContext } from "@/lib/barnabasPrompt";
-import { getBook } from "@/lib/bible";
+import { getBook, getTranslation } from "@/lib/bible";
 import { TOOLS, runTool, toolLabel } from "@/lib/barnabasTools";
 import type { BarnabasStatus, ShownTurn } from "@/lib/barnabasTypes";
 import { resolvedBarnabas, toneNote, webTools, type ResolvedBarnabas } from "@/lib/barnabasSettings";
@@ -177,7 +177,7 @@ interface TurnBody {
   /** they cut his last reply short: the last sentence of it they heard */
   heard?: string;
   /** the screen they are on, and where they are in The Word if they have been there */
-  at?: { path?: unknown; b?: unknown; c?: unknown };
+  at?: { path?: unknown; b?: unknown; c?: unknown; t?: unknown };
 }
 
 /** The screens a reader can be on, as he should hear them named. */
@@ -208,11 +208,14 @@ function placeNote(at: TurnBody["at"]): string | null {
       ? `${book.en} ${chapter}`
       : "";
   if (!screen && !place) return null;
+  // the translation on their screen, so "in the ESV" is a change he can see
+  const tr = typeof at?.t === "string" ? getTranslation(at.t) : undefined;
+  const reading = tr ? `, reading the ${tr.name} (${tr.abbrev})` : "";
   if (screen === "The Word") {
-    return `[From the app: they are in The Word now${place ? `, at ${place}` : ""}.]`;
+    return `[From the app: they are in The Word now${place ? `, at ${place}` : ""}${reading}.]`;
   }
   return `[From the app: they are on ${screen ?? "another screen of the app"} now.${
-    place ? ` In The Word they were last at ${place}.` : ""
+    place ? ` In The Word they were last at ${place}${reading}.` : ""
   }]`;
 }
 

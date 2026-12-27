@@ -60,6 +60,7 @@ import {
   JOURNAL_CHANGED,
   OPEN_PASSAGE,
   PRESS_STUDY,
+  WANTED_TRANSLATION,
   STUDY_WILL_CHANGE,
   useReading,
 } from "@/lib/reading";
@@ -454,19 +455,25 @@ export default function Reader({
   // actually on screen, which trails continuous scrolling
   useEffect(() => {
     viewChapterRef.current = viewChapter;
-    setPosition({ bookNr, chapter: viewChapter });
-  }, [bookNr, viewChapter, setPosition]);
+    setPosition({ bookNr, chapter: viewChapter, translation });
+  }, [bookNr, viewChapter, translation, setPosition]);
 
   // Barnabas, asked to open a passage while The Word is already on screen
-  const openPassage = useRef<(b: number, c: number, v?: number) => void>(() => {});
+  const openPassage = useRef<(b: number, c: number, v?: number, t?: string) => void>(() => {});
+  // …or to show where they are in another translation
+  const openTranslation = useRef<(t: string) => void>(() => {});
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const d = (e as CustomEvent<{ b?: number; c?: number; v?: number }>).detail;
+      const d = (e as CustomEvent<{ b?: number; c?: number; v?: number; t?: string }>).detail;
+      const t = typeof d?.t === "string" && TRANSLATIONS.some((tr) => tr.id === d.t) ? d.t : undefined;
       const to = getBook(Number(d?.b));
       const c = Number(d?.c);
-      if (!to || !Number.isInteger(c) || c < 1 || c > to.chapters) return;
+      if (!to || !Number.isInteger(c) || c < 1 || c > to.chapters) {
+        if (t) openTranslation.current(t);
+        return;
+      }
       const v = Number(d?.v);
-      openPassage.current(to.nr, c, Number.isInteger(v) && v >= 1 ? v : undefined);
+      openPassage.current(to.nr, c, Number.isInteger(v) && v >= 1 ? v : undefined, t);
     };
     window.addEventListener(OPEN_PASSAGE, onOpen);
     return () => window.removeEventListener(OPEN_PASSAGE, onOpen);
@@ -608,6 +615,19 @@ export default function Reader({
         if (TRANSLATIONS.some((tr) => tr.id === saved.translation)) {
           setTranslation(saved.translation);
         }
+      }
+      // Barnabas was asked for a translation from another screen: it
+      // outranks the remembered one, once
+      try {
+        const wanted = window.sessionStorage.getItem(WANTED_TRANSLATION);
+        if (wanted) {
+          window.sessionStorage.removeItem(WANTED_TRANSLATION);
+          if (TRANSLATIONS.some((tr) => tr.id === wanted)) setTranslation(wanted);
+        }
+      } catch {
+        // no session storage: they keep the translation they had
+      }
+      if (saved && getBook(saved.bookNr)) {
         // a deep link (?b=&c=) outranks the remembered reading position
         if (!linked) {
           setBookNr(saved.bookNr);
@@ -2437,8 +2457,26 @@ export default function Reader({
     setChapter(c);
   };
 
-  openPassage.current = (b, c, v) => {
+  openTranslation.current = (t) => {
+    if (t === translation) return;
     setPanelOpen(false);
+    // reloading rebases on `chapter`: stay on the chapter being read
+    setChapter(viewChapter);
+    setTranslation(t);
+  };
+
+  openPassage.current = (b, c, v, t) => {
+    setPanelOpen(false);
+    if (t && t !== translation) {
+      // a change of translation loads the book again and rebases on
+      // `chapter`, so the place is set outright rather than scrolled to
+      setBackStack([]);
+      if (b !== bookNr) setBookNr(b);
+      setChapter(c);
+      setHighlightVerse(v ?? null);
+      setTranslation(t);
+      return;
+    }
     if (v) {
       setBackStack([]);
       if (b !== bookNr) setBookNr(b);

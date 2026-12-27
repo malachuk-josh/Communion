@@ -5,7 +5,7 @@
 // whole collection is removed by the reader, from the Journal; what he can
 // take away is small and asked for: a verse out of a collection, a note.
 
-import { NOTE_MAX, getBook } from "@/lib/bible";
+import { NOTE_MAX, TRANSLATIONS, getBook } from "@/lib/bible";
 import {
   addToCollection,
   collectionsOf,
@@ -146,6 +146,9 @@ const SERMON_PARTS = {
 } as const;
 
 /** The definitions sent with every request. Stable, so they cache. */
+/** The translations The Word can show in this deployment, as he is told them. */
+const TRANSLATION_LIST = `The app has: ${TRANSLATIONS.map((t) => `${t.id} = ${t.name} (${t.abbrev})`).join("; ")}`;
+
 export const TOOLS = [
   {
     name: "read_scripture",
@@ -258,7 +261,7 @@ export const TOOLS = [
   {
     name: "open_page",
     description:
-      "Change the screen the reader is on, when they ask you to (\"take me to John 3\", \"open Psalm 23\", \"next chapter\", \"go to verse 16\", \"show me my devotional\", \"back to the Journal\", or yes to your offer). Give a book and chapter, and a verse when they named one, to open The Word there; or a page by name; or the id of one of their devotionals or sermons, with a day for one day of a devotional. " +
+      "Change the screen the reader is on, when they ask you to (\"take me to John 3\", \"open Psalm 23\", \"next chapter\", \"go to verse 16\", \"show me this in the ESV\", \"switch to the King James\", \"show me my devotional\", \"back to the Journal\", or yes to your offer). Give a book and chapter, and a verse when they named one, to open The Word there; or a page by name; or the id of one of their devotionals or sermons, with a day for one day of a devotional. " +
       "Your conversation carries on while the screen changes, and you go on listening when they are speaking with you. Then say in a few words what you opened. Never open a screen they did not ask for.",
     input_schema: {
       type: "object",
@@ -266,6 +269,11 @@ export const TOOLS = [
         book: PASSAGE.properties.book,
         chapter: { type: "integer" },
         verse: { type: "integer", description: "The verse to land on, when they named one" },
+        translation: {
+          type: "string",
+          enum: TRANSLATIONS.map((t) => t.id),
+          description: `The translation The Word should show, only when they ask for one. ${TRANSLATION_LIST}. On its own it changes the translation where they are reading and keeps their place; with a book and chapter it opens that passage in it. Any other translation is one the app does not have: say so and name these.`,
+        },
         page: {
           type: "string",
           enum: ["word", "home", "journal", "barnabas", "maps", "bookshelf", "settings"],
@@ -392,13 +400,24 @@ export function toolLabel(name: string, input: Record<string, unknown>): string 
     return `${String(input.book ?? "")} ${String(input.chapter ?? "")}:${String(input.verse ?? "")}`.trim();
   }
   if (name === "open_page" && input.book) {
-    return `${String(input.book)} ${String(input.chapter ?? "")}${input.verse ? `:${input.verse}` : ""}`.trim();
+    const tr = translationOf(input.translation)?.abbrev;
+    return `${String(input.book)} ${String(input.chapter ?? "")}${input.verse ? `:${input.verse}` : ""}${tr ? ` (${tr})` : ""}`.trim();
   }
+  if (name === "open_page" && input.translation) return translationOf(input.translation)?.abbrev ?? "";
   return "";
 }
 
 const text = (v: unknown, max: number): string =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
+
+/** One of the app's translations, by its id, its short name or its full one. */
+function translationOf(said: unknown) {
+  const want = typeof said === "string" ? said.trim().toLowerCase() : "";
+  if (!want) return undefined;
+  return TRANSLATIONS.find(
+    (t) => t.id === want || t.abbrev.toLowerCase() === want || t.name.toLowerCase() === want
+  );
+}
 const int = (v: unknown): number | undefined =>
   Number.isInteger(v) ? (v as number) : undefined;
 
@@ -654,6 +673,12 @@ export async function runTool(
     if (name === "open_page") {
       const opened = (href: string, what: string) =>
         ok({ opened: what, say: "Say in a few words what you opened; the conversation carries on." }, undefined, href);
+      const asked = text(input.translation, 60);
+      const tr = asked ? translationOf(asked) : undefined;
+      if (asked && !tr) {
+        return fail(`The app does not have that translation. ${TRANSLATION_LIST}.`);
+      }
+      const inIt = tr ? `, in the ${tr.name} (${tr.abbrev})` : "";
       if (input.book) {
         const book = findBook(String(input.book));
         const chapter = Number(input.chapter ?? 1);
@@ -663,9 +688,13 @@ export async function runTool(
         const verse = int(input.verse);
         const name = ctx.lang === "es" ? book.es : book.en;
         return opened(
-          `/?b=${book.nr}&c=${chapter}${verse && verse > 0 ? `&v=${verse}` : ""}`,
-          `The Word, at ${name} ${chapter}${verse && verse > 0 ? `:${verse}` : ""}`
+          `/?b=${book.nr}&c=${chapter}${verse && verse > 0 ? `&v=${verse}` : ""}${tr ? `&t=${tr.id}` : ""}`,
+          `The Word, at ${name} ${chapter}${verse && verse > 0 ? `:${verse}` : ""}${inIt}`
         );
+      }
+      // a translation on its own: The Word where they are, in that one
+      if (tr && !text(input.id, 40) && ["", "word"].includes(text(input.page, 20))) {
+        return opened(`/?t=${tr.id}`, `The Word where they were reading${inIt}`);
       }
       const id = text(input.id, 40);
       if (id) {

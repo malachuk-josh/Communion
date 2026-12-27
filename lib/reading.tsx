@@ -22,6 +22,8 @@ export const STUDY_WILL_CHANGE = "communion:study-will-change";
 export interface ReadingPosition {
   bookNr: number;
   chapter: number;
+  /** the translation on the screen */
+  translation?: string;
 }
 
 interface ReadingContextValue {
@@ -110,6 +112,13 @@ export const PRESS_STUDY = "communion:press-study";
  * (components/Barnabas); the Reader answers it.
  */
 export const OPEN_PASSAGE = "communion:open-passage";
+
+/**
+ * The translation Barnabas was asked for while The Word was not on the
+ * screen: kept for the moment it takes to get there, and taken by the Reader
+ * as it opens.
+ */
+export const WANTED_TRANSLATION = "communion.wantedTranslation";
 
 /**
  * Barnabas changed something of the reader's Journal on the server: `detail`
