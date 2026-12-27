@@ -310,6 +310,14 @@ export async function unnamedGuests(): Promise<string[]> {
   return unnamed;
 }
 
+/** The accounts the owner has switched off, owners and trusted admins aside. */
+export async function switchedOff(): Promise<string[]> {
+  const trusted = new Set(await trustedIds());
+  return (await db().smembers(keys.deactivatedUsers)).filter(
+    (id) => !isOwner(id) && !trusted.has(id)
+  );
+}
+
 export async function buildSummary(viewerId: string): Promise<AdminSummary> {
   const kv = db();
   const viewerIsOwner = isOwner(viewerId);

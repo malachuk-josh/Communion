@@ -107,12 +107,16 @@ export default function AdminDashboard() {
    * the warning says so. The server erases a few at a time, so this asks
    * until none are left or a round removes nothing.
    */
-  const clearGuests = async (count: number) => {
-    const warning =
-      `Erase ${count} guest${count === 1 ? "" : "s"} named "Believer"?\n\n` +
-      `Each one's plans, bookmarks, notes and wall are deleted for good. ` +
-      `This cannot be undone. Signed-in accounts and guests with a name of ` +
-      `their own are not touched.`;
+  const clearGuests = async (count: number, off = false) => {
+    const warning = off
+      ? `Erase ${count} switched-off account${count === 1 ? "" : "s"}?\n\n` +
+        `Each one's sign-in, plans, bookmarks, notes and wall are deleted ` +
+        `for good. This cannot be undone, and they cannot be switched back ` +
+        `on afterwards.`
+      : `Erase ${count} guest${count === 1 ? "" : "s"} named "Believer"?\n\n` +
+        `Each one's plans, bookmarks, notes and wall are deleted for good. ` +
+        `This cannot be undone. Signed-in accounts and guests with a name of ` +
+        `their own are not touched.`;
     if (!window.confirm(warning)) return;
     let left = count;
     setClearing(`Erasing… ${left} left`);
@@ -120,7 +124,10 @@ export default function AdminDashboard() {
       for (;;) {
         const round = await api<{ removed: number; remaining: number }>(
           "/api/admin/guests",
-          { method: "POST", body: { confirm: "erase-unnamed-guests" } }
+          {
+            method: "POST",
+            body: { confirm: off ? "erase-switched-off" : "erase-unnamed-guests" },
+          }
         );
         left = round.remaining;
         setClearing(`Erasing… ${left} left`);
@@ -301,6 +308,9 @@ export default function AdminDashboard() {
   const unnamedGuestCount = data.users.filter(
     (u) => u.guest && !u.trusted && u.displayName.trim() === "Believer"
   ).length;
+  const switchedOffCount = data.users.filter(
+    (u) => u.deactivated && !u.trusted
+  ).length;
 
   return (
     <div className="admin">
@@ -375,6 +385,17 @@ export default function AdminDashboard() {
           >
             <Icon name="trash" />{" "}
             {clearing ?? `Erase ${unnamedGuestCount} “Believer” guests`}
+          </button>
+        )}
+        {data.viewerIsOwner && switchedOffCount > 0 && (
+          <button
+            type="button"
+            className="rsvp-btn danger"
+            disabled={!!clearing}
+            onClick={() => clearGuests(switchedOffCount, true)}
+          >
+            <Icon name="trash" />{" "}
+            {clearing ?? `Erase ${switchedOffCount} switched-off accounts`}
           </button>
         )}
       </div>
