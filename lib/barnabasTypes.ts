@@ -140,6 +140,8 @@ export interface BarnabasStatus {
   listen?: "cloud" | "device";
   /** a short sound while a spoken reply is being written */
   fillers?: boolean;
+  /** which voice he is speaking in, as a short tag: clips kept for one are not played for another */
+  voiceTag?: string;
   /** the conversation's id, which a reply's audio is asked for by */
   talk?: string;
   turns?: ShownTurn[];

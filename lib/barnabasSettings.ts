@@ -19,10 +19,12 @@ import {
   HOST_RE,
   MAX_WEB_DOMAINS,
   MODEL_CHOICES,
+  VOICE_CHOICES,
   type BarnabasSettingsChange,
   type BarnabasSettingsView,
   type Effort,
   type ModelId,
+  type VoiceChoice,
 } from "@/lib/barnabasChoices";
 
 const KEY = "barnabas:settings";
@@ -35,6 +37,8 @@ interface Stored {
   webDomains?: string[];
   /** only ever stored as false: hearing him is on unless it is turned off */
   voice?: boolean;
+  /** only ever one of VOICE_CHOICES: nothing stored is his own voice */
+  voiceId?: VoiceChoice;
   voiceStability?: number;
   voiceStyle?: number;
   /** only ever stored as false: speaking to him is on unless it is turned off */
@@ -90,6 +94,8 @@ export interface ResolvedBarnabas {
   webSearch: boolean;
   webDomains: string[];
   voice: boolean;
+  /** one of VOICE_CHOICES, or empty for his own (lib/barnabasVoice voice.pick) */
+  voiceId: string;
   voiceStability: number;
   voiceStyle: number;
   talk: boolean;
@@ -110,6 +116,8 @@ export async function resolvedBarnabas(): Promise<ResolvedBarnabas> {
     webSearch: s.webSearch === true,
     webDomains: s.webDomains ?? [],
     voice: s.voice !== false,
+    // checked again on the way out: a voice taken off the list is not spoken in
+    voiceId: VOICE_CHOICES.find((v) => v.id === s.voiceId)?.id ?? "",
     voiceStability: s.voiceStability ?? d.voiceStability,
     voiceStyle: s.voiceStyle ?? d.voiceStyle,
     talk: s.talk !== false,
@@ -188,6 +196,14 @@ export async function saveBarnabasSettings(next: BarnabasSettingsChange): Promis
         return `The wait is between ${MIN_PAUSE_MS} and ${MAX_PAUSE_MS} milliseconds.`;
       }
       value.pauseMs = Math.round(ms);
+    }
+  }
+  if (next.voiceId !== undefined) {
+    if (next.voiceId === null || next.voiceId === "") delete value.voiceId;
+    else {
+      const chosen = VOICE_CHOICES.find((v) => v.id === next.voiceId)?.id;
+      if (!chosen) return "That is not one of his voices.";
+      value.voiceId = chosen;
     }
   }
   if (next.talk !== undefined) {

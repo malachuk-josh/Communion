@@ -146,6 +146,7 @@ export async function GET(req: Request) {
     voice: voice.configured() && set.voice,
     ...(set.talk ? { listen: listening.configured() ? ("cloud" as const) : ("device" as const) } : {}),
     fillers: voice.configured() && set.voice && set.fillers,
+    ...(voice.configured() && set.voice ? { voiceTag: voice.tag(set.voiceId) } : {}),
     talk: conv?.id,
     turns: conv?.shown ?? [],
   } satisfies BarnabasStatus);

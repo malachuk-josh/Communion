@@ -223,7 +223,24 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
   useEffect(() => {
     if (away || !status) return;
     // the first showing has just loaded them
-    if (seen.current && (status.on || status.library)) loadDevotionals();
+    if (seen.current && (status.on || status.library)) {
+      loadDevotionals();
+      // He lives above the pages now, so coming back from Settings is not a
+      // fresh start: take what may have been changed there (his voice, the
+      // thinking lines, whether he can be spoken to) and leave the
+      // conversation on the screen as it is.
+      if (status.on) {
+        api<BarnabasStatus>("/api/barnabas")
+          .then((s) =>
+            setStatus((prev) =>
+              prev && s.on
+                ? { ...prev, voice: s.voice, listen: s.listen, fillers: s.fillers, voiceTag: s.voiceTag }
+                : prev
+            )
+          )
+          .catch(() => {});
+      }
+    }
     seen.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [away, !!status, loadDevotionals]);
@@ -268,6 +285,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
     if (!status?.listen) return;
     const opts = {
       lang,
+      voiceTag: status.voiceTag,
       onStart: () => setAloud(true),
       onIdle: () => setAloud(false),
       onError: () => setVoiceNote("barnabas.voice.sentence"),
@@ -284,7 +302,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
       made?.stop();
       if (speaker.current === made) speaker.current = null;
     };
-  }, [status?.listen, status?.voice, status?.fillers, lang]);
+  }, [status?.listen, status?.voice, status?.fillers, status?.voiceTag, lang]);
 
   // Leaving Barnabas lets the microphone go.
   useEffect(

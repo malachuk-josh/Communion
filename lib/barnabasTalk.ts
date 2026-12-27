@@ -21,6 +21,8 @@ export interface Sentence {
 
 export interface SpeakerOptions {
   lang: "en" | "es";
+  /** the voice in use, as the status names it: one voice's kept clips are not another's */
+  voiceTag?: string;
   /** the first sound of a reply has begun */
   onStart: () => void;
   /** nothing is playing and nothing is waiting */
@@ -141,9 +143,10 @@ export class CloudSpeaker implements Speaker {
     if (!clip) {
       // v: the set of lines; a new set must not be answered from the browser's
       // copy of the old one, which is kept for a week
-      clip = fetch(`/api/barnabas/filler/${index}?lang=${this.opts.lang}&v=${FILLER_VERSION}`, {
-        headers: { "x-guest-id": guestId() },
-      }).then(
+      clip = fetch(
+        `/api/barnabas/filler/${index}?lang=${this.opts.lang}&v=${FILLER_VERSION}&k=${this.opts.voiceTag ?? ""}`,
+        { headers: { "x-guest-id": guestId() } }
+      ).then(
         (r) => (r.ok ? r.arrayBuffer() : null),
         () => null
       );

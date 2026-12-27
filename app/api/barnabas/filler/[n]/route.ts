@@ -32,7 +32,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ n: strin
   const text = list[n];
   const sliders = { stability: set.voiceStability, style: set.voiceStyle };
   const hash = createHash("sha256")
-    .update(JSON.stringify([voice.id(), voice.model(), sliders, lang, text]))
+    .update(JSON.stringify([voice.pick(set.voiceId), voice.model(), sliders, lang, text]))
     .digest("hex")
     .slice(0, 24);
   const key = keys.barnabasFiller(hash);
@@ -41,7 +41,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ n: strin
   const kept = (await db().hgetall(key).catch(() => null))?.v;
   if (kept) audio = Buffer.from(kept, "base64");
   if (!audio) {
-    const spoken = await say(text, lang, sliders);
+    const spoken = await say(text, lang, sliders, set.voiceId);
     if (!spoken.ok) return sorry(spoken.error, spoken.status);
     audio = Buffer.from(await new Response(spoken.body).arrayBuffer());
     if (!audio.length) return sorry("failed", 502);

@@ -38,6 +38,26 @@ export const EFFORT_CHOICES = [
 ] as const;
 export type Effort = (typeof EFFORT_CHOICES)[number]["id"];
 
+/**
+ * The voices he can be given besides his own, from the owner's ElevenLabs
+ * voices. His own ("Barnabas Prime", or whichever the deployment names) is
+ * the default and is not listed: choosing none of these is choosing it.
+ */
+export const VOICE_CHOICES = [
+  {
+    id: "XbmZFeVTM7a3KdhpUyBi",
+    label: "Jack Goodman",
+    note: "A mature American voice: warm, steady and unhurried.",
+  },
+  {
+    id: "IKne3meq5aSn9XLyUdCD",
+    label: "Charlie",
+    note: "A young Australian voice: deep, confident and energetic.",
+  },
+] as const;
+export type VoiceChoice = (typeof VOICE_CHOICES)[number]["id"];
+export const OWN_VOICE_NOTE = "His own voice: the one he has in the Barnabas app.";
+
 export const DEFAULT_MODEL: ModelId = "claude-opus-5-6";
 export const DEFAULT_EFFORT: Effort = "low";
 /** Spoken turns go to a quicker model, so his first words come fast. */
@@ -78,6 +98,8 @@ export interface BarnabasSettingsView {
   webDomains: string[];
   /** whether readers may hear his replies */
   voice: boolean;
+  /** which of VOICE_CHOICES he speaks in; empty for his own */
+  voiceId: string;
   voiceStability: number;
   voiceStyle: number;
   /** whether readers may speak to him */
@@ -122,6 +144,8 @@ export interface BarnabasSettingsChange {
   webSearch?: boolean;
   webDomains?: string[];
   voice?: boolean;
+  /** one of VOICE_CHOICES; null or empty for his own */
+  voiceId?: string | null;
   voiceStability?: number | null;
   voiceStyle?: number | null;
   talk?: boolean;

@@ -36,10 +36,15 @@ export async function GET(req: Request) {
   if (!text) return sorry("Not found", 404);
   if (!(await takeSpeech(userId!, text.length))) return sorry("day-limit", 429);
 
-  const spoken = await say(text, conv.lang, {
-    stability: set.voiceStability,
-    style: set.voiceStyle,
-  });
+  const spoken = await say(
+    text,
+    conv.lang,
+    {
+      stability: set.voiceStability,
+      style: set.voiceStyle,
+    },
+    set.voiceId
+  );
   if (!spoken.ok) {
     await giveBackSpeech(userId!, text.length).catch(() => {});
     return sorry(spoken.error, spoken.status);

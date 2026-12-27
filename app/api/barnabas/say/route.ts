@@ -46,7 +46,12 @@ export async function POST(req: Request) {
   if (!text) return new Response(null, { status: 204 });
   if (!(await takeSpeech(userId!, text.length))) return sorry("day-limit", 429);
 
-  const spoken = await say(text, lang, { stability: set.voiceStability, style: set.voiceStyle });
+  const spoken = await say(
+    text,
+    lang,
+    { stability: set.voiceStability, style: set.voiceStyle },
+    set.voiceId
+  );
   if (!spoken.ok) {
     await giveBackSpeech(userId!, text.length).catch(() => {});
     return sorry(spoken.error, spoken.status);

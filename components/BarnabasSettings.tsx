@@ -11,6 +11,8 @@ import {
   MAX_WEB_DOMAINS,
   MIN_PAUSE_MS,
   MODEL_CHOICES,
+  OWN_VOICE_NOTE,
+  VOICE_CHOICES,
   toneLabel,
   type BarnabasSettingsChange,
   type BarnabasSettingsView,
@@ -42,6 +44,8 @@ export default function BarnabasSettings({
   const [web, setWeb] = useState(false);
   const [sites, setSites] = useState("");
   const [voiceOn, setVoiceOn] = useState(true);
+  /** one of VOICE_CHOICES, or empty for his own */
+  const [voiceId, setVoiceId] = useState("");
   const [stability, setStability] = useState<number | null>(null);
   const [style, setStyle] = useState<number | null>(null);
   const [talkOn, setTalkOn] = useState(true);
@@ -63,6 +67,7 @@ export default function BarnabasSettings({
     setWeb(v.webSearch);
     setSites(v.webDomains.join("\n"));
     setVoiceOn(v.voice);
+    setVoiceId(v.voiceId);
     setStability(v.chosen.voiceStability ? v.voiceStability : null);
     setStyle(v.chosen.voiceStyle ? v.voiceStyle : null);
     setTalkOn(v.talk);
@@ -131,6 +136,7 @@ export default function BarnabasSettings({
         .map((s) => s.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, ""))
         .filter(Boolean),
       voice: voiceOn,
+      voiceId,
       voiceStability: stability,
       voiceStyle: style,
       talk: talkOn,
@@ -158,7 +164,7 @@ export default function BarnabasSettings({
       return;
     }
     const el = new Audio(
-      `/api/admin/barnabas/voice-test?lang=${lang}&stability=${stability ?? d.voiceStability}&style=${style ?? d.voiceStyle}&t=${Date.now()}`
+      `/api/admin/barnabas/voice-test?lang=${lang}&voice=${voiceId}&stability=${stability ?? d.voiceStability}&style=${style ?? d.voiceStyle}&t=${Date.now()}`
     );
     audio.current = el;
     setTesting(true);
@@ -499,6 +505,28 @@ export default function BarnabasSettings({
                 onChange={(e) => touch(setVoiceOn)(e.target.checked)}
               />
             </label>
+            <div className="set-field">
+              <label htmlFor="bn-voice" className="bn-set-label">
+                Voice
+              </label>
+              <select
+                id="bn-voice"
+                className="bn-set-select"
+                value={voiceId}
+                onChange={(e) => touch(setVoiceId)(e.target.value)}
+              >
+                <option value="">Barnabas Prime (his own)</option>
+                {VOICE_CHOICES.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.label}
+                  </option>
+                ))}
+              </select>
+              <small className="cal-hint">
+                {VOICE_CHOICES.find((v) => v.id === voiceId)?.note ?? OWN_VOICE_NOTE} From your
+                ElevenLabs voices. Use Hear his voice below to try one before saving.
+              </small>
+            </div>
             {slider(
               "bn-stability",
               "Stability",
@@ -522,8 +550,8 @@ export default function BarnabasSettings({
                 <Icon name={testing ? "pause" : "play"} /> {testing ? "Stop" : "Hear his voice"}
               </button>
               <small className="cal-hint bn-set-voice-id">
-                Plays a short line with the sliders as they stand, saved or not. Voice ID{" "}
-                {view.ready.voiceId}.
+                Plays a short line in the voice chosen above, with the sliders as they stand,
+                saved or not. Voice ID {voiceId || view.ready.voiceId}.
               </small>
             </div>
           </>

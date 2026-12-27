@@ -32,10 +32,17 @@ export async function GET(req: Request) {
     return raw !== null && raw !== "" && Number.isFinite(n) && n >= 0 && n <= 1 ? n : fallback;
   };
   const lang = url.searchParams.get("lang") === "es" ? "es" : "en";
-  const spoken = await say(SAMPLE[lang], lang, {
-    stability: unit("stability", set.voiceStability),
-    style: unit("style", set.voiceStyle),
-  });
+  // the voice as the form has it, saved or not; say() takes only one on offer
+  const asked = url.searchParams.get("voice");
+  const spoken = await say(
+    SAMPLE[lang],
+    lang,
+    {
+      stability: unit("stability", set.voiceStability),
+      style: unit("style", set.voiceStyle),
+    },
+    asked === null ? set.voiceId : asked
+  );
   if (!spoken.ok) return sorry(spoken.error, spoken.status);
   return new Response(spoken.body, {
     headers: { "content-type": "audio/mpeg", "cache-control": "no-store" },

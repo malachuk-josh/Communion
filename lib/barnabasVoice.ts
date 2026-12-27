@@ -6,11 +6,12 @@
 // only his own replies in the reader's own conversation can be spoken, so
 // this is not a way to have the voice say whatever a caller likes.
 
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { isOwner } from "@/lib/admin";
 import { BOOKS } from "@/lib/bible";
 import { db, keys } from "@/lib/db";
 import { utcDay } from "@/lib/barnabas";
+import { VOICE_CHOICES } from "@/lib/barnabasChoices";
 
 /** "Barnabas Prime", unless the deployment names another. */
 const DEFAULT_VOICE = "UbLs1O5heFZSdFZDLfnQ";
@@ -22,6 +23,15 @@ export const voice = {
     const named = (process.env.BARNABAS_VOICE_ID || process.env.ELEVENLABS_VOICE_ID || "").trim();
     return VOICE_ID.test(named) ? named : DEFAULT_VOICE;
   },
+  /**
+   * The voice to speak in: the one the owner chose in Settings, if it is one
+   * of the voices on offer, or else his own. Never an id from a request.
+   */
+  pick: (chosen?: string): string =>
+    VOICE_CHOICES.find((v) => v.id === chosen)?.id ?? voice.id(),
+  /** A short name for the voice in use, so a browser keeps one voice's clips apart from another's. */
+  tag: (chosen?: string): string =>
+    createHash("sha256").update(voice.pick(chosen)).digest("hex").slice(0, 8),
   model: () => process.env.ELEVENLABS_MODEL?.trim() || "eleven_v4_turbo",
   base: () => process.env.ELEVENLABS_BASE_URL?.trim() || "https://api.elevenlabs.io",
   configured: () => !!process.env.ELEVENLABS_API_KEY?.trim(),
@@ -38,13 +48,19 @@ export type Spoken =
 export async function say(
   text: string,
   lang: "en" | "es",
-  sliders: { stability: number; style: number }
+  sliders: { stability: number; style: number },
+  /**
+   * The owner's choice from Settings (resolvedBarnabas().voiceId); empty is
+   * his own. Asked for outright rather than left optional, so that a new way
+   * of speaking cannot forget it and come out in the wrong voice.
+   */
+  chosen: string
 ): Promise<Spoken> {
   const model = voice.model();
   let upstream: Response;
   try {
     upstream = await fetch(
-      `${voice.base()}/v1/text-to-speech/${voice.id()}/stream?output_format=mp3_44100_128`,
+      `${voice.base()}/v1/text-to-speech/${voice.pick(chosen)}/stream?output_format=mp3_44100_128`,
       {
         method: "POST",
         headers: {
