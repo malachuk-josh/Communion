@@ -15,9 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shared = await readShared(token).catch(() => null);
   if (!shared) return {};
   const p = previewOf(shared);
-  const description = [p.line || fallbackLine(p), p.by].filter(Boolean).join(" ");
+  const description = [p.line || fallbackLine(p), `${p.made}.`, p.by].filter(Boolean).join(" ");
   const image = {
-    url: `/shared/barnabas/${token}/card?v=${p.version}`,
+    // the number after the version is the picture's own design: raise it when
+    // the picture changes, so an app holding the old one asks again
+    url: `/shared/barnabas/${token}/card?v=${p.version}-2`,
     width: 1200,
     height: 630,
     alt: p.title,

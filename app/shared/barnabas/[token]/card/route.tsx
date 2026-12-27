@@ -7,7 +7,8 @@ import { fallbackLine, previewOf } from "@/lib/barnabasPreview";
 export const dynamic = "force-dynamic";
 
 // The picture a shared devotional or sermon shows when its link is sent: its
-// own title, what it is, a sentence on it and who shared it, in the colours
+// own title, what it is, a sentence on it, that it was built with Barnabas AI
+// and who shared it, in the colours
 // of the app's own link card. Open to whoever holds the link, like the page.
 
 const SIZE = { width: 1200, height: 630 };
@@ -101,7 +102,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ token: 
             paddingTop: 26,
           }}
         >
-          <div style={{ display: "flex", fontSize: 30, color: FAINT }}>{clip(p.by, 44)}</div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", fontSize: 32, color: INK }}>{p.made}</div>
+            {p.by ? (
+              <div style={{ display: "flex", marginTop: 4, fontSize: 26, color: FAINT }}>
+                {clip(p.by, 44)}
+              </div>
+            ) : null}
+          </div>
           <div style={{ display: "flex", alignItems: "center" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={icon} width={58} height={58} alt="" style={{ borderRadius: 14 }} />

@@ -18,6 +18,8 @@ export interface PiecePreview {
   line: string;
   /** "Shared by …", when a name was given */
   by: string;
+  /** that it was built with Barnabas AI */
+  made: string;
   /** changes when the piece does, so a changed piece is a fresh picture */
   version: number;
 }
@@ -34,6 +36,7 @@ export function previewOf(shared: SharedPiece): PiecePreview {
   const by = shared.sharedBy
     ? `${es ? "Compartido por" : "Shared by"} ${shared.sharedBy}`
     : "";
+  const made = es ? "Preparado con Barnabas AI" : "Built with Barnabas AI";
   if (shared.kind === "sermon") {
     const s = shared.sermon;
     const refs = s.passages.map((p) => ref(p, lang)).filter(Boolean).slice(0, 2).join("; ");
@@ -44,6 +47,7 @@ export function previewOf(shared: SharedPiece): PiecePreview {
       label: [es ? "Sermón" : "Sermon", refs].filter(Boolean).join(" · "),
       line: s.bigIdea,
       by,
+      made,
       version: s.updatedAt ?? 0,
     };
   }
@@ -57,6 +61,7 @@ export function previewOf(shared: SharedPiece): PiecePreview {
     label: `${es ? "Devocional" : "Devotional"} · ${days}`,
     line: d.summary,
     by,
+    made,
     version: d.updatedAt ?? 0,
   };
 }
