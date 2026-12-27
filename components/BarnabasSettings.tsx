@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
+import { readLocal, removeLocal, writeLocal } from "@/lib/storage";
 import {
   EFFORT_CHOICES,
   MAX_PAUSE_MS,
@@ -28,6 +29,18 @@ const effortLabel = (id: string) => EFFORT_CHOICES.find((e) => e.id === id)?.lab
  * has him. Every control has a default — the one he has in the Barnabas app —
  * and a way back to it.
  */
+/** How he was set when this device last looked, so the screen opens filled in. */
+const KEPT = "communion.barnabas.settings";
+
+function kept(): BarnabasSettingsView | null {
+  try {
+    const v = JSON.parse(readLocal(KEPT) ?? "null") as BarnabasSettingsView | null;
+    return v && typeof v === "object" && v.chosen && v.defaults && v.ready ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function BarnabasSettings({
   onBack,
   backLabel,
@@ -76,13 +89,32 @@ export default function BarnabasSettings({
     setPause(v.chosen.pauseMs ? v.pauseMs : null);
     setFillers(v.fillers);
     setDirty(false);
+    edited.current = false;
   };
 
+  // whether something on the form has been changed and not yet saved
+  const edited = useRef(false);
   useEffect(() => {
     let live = true;
+    // Open on what this device last saw, and let the server's answer correct
+    // it: waiting for that answer left the screen blank for a moment every
+    // time. The answer is not laid over a change already being made.
+    const before = kept();
+    if (before) show(before);
     api<BarnabasSettingsView>("/api/admin/barnabas/settings")
-      .then((v) => live && show(v))
-      .catch(() => live && setView(null));
+      .then((v) => {
+        writeLocal(KEPT, JSON.stringify(v));
+        if (!live) return;
+        if (edited.current) setView(v);
+        else show(v);
+      })
+      .catch((e: unknown) => {
+        // refused: this is not the owner, and nothing of his is kept here.
+        // With no answer at all (offline) what was kept stays on the screen.
+        const refused = /not found|404/i.test(String((e as Error)?.message ?? ""));
+        if (refused) removeLocal(KEPT);
+        if (live && (refused || !before)) setView(null);
+      });
     return () => {
       live = false;
       audio.current?.pause();
@@ -119,6 +151,7 @@ export default function BarnabasSettings({
   const touch = <T,>(set: (v: T) => void) => (v: T) => {
     set(v);
     setDirty(true);
+    edited.current = true;
     setNote("");
   };
 
@@ -146,7 +179,12 @@ export default function BarnabasSettings({
       fillers,
     };
     try {
-      show(await api<BarnabasSettingsView>("/api/admin/barnabas/settings", { method: "POST", body: change }));
+      const saved = await api<BarnabasSettingsView>("/api/admin/barnabas/settings", {
+        method: "POST",
+        body: change,
+      });
+      writeLocal(KEPT, JSON.stringify(saved));
+      show(saved);
       setNote("Saved. It takes effect from his next reply.");
     } catch (e) {
       setNote((e as Error).message);

@@ -18,7 +18,7 @@ import DeleteAccount from "@/components/DeleteAccount";
 import { readRedLetter, writeRedLetter } from "@/lib/redletter";
 import { useTextPictures } from "@/lib/bibleArt";
 import { useBookPictures } from "@/lib/bookPictures";
-import { writeLocal } from "@/lib/storage";
+import { readLocal, removeLocal, writeLocal } from "@/lib/storage";
 import { useDocumentTheme, type Theme } from "@/lib/theme";
 import {
   PT_DEFAULT,
@@ -76,6 +76,9 @@ function ClerkAccount() {
 
 type Section = "look" | "reading" | "notify" | "offline" | "account" | "barnabas";
 
+/** Kept on the device once the server has said this is the owner. */
+const OWNER_SEEN = "communion.owner";
+
 /** The word in the address for each screen, so a link can open one directly
  *  and the phone's own back gesture leads from a screen to the list. */
 const BY_HASH: Record<string, Section> = {
@@ -120,10 +123,18 @@ export default function Settings() {
     setPt(readTextPt());
     setWeight(readTextWeight());
     setFace(readTextFace());
+    // The Barnabas AI row is drawn at once from what this device learned on
+    // an earlier visit, and the server's answer then corrects it. Waiting for
+    // that answer every time had the row arrive after the rest of the list.
+    // Nothing is given away by it: the screen behind the row asks the server
+    // for itself, and anyone but the owner is refused there.
+    setOwner(readLocal(OWNER_SEEN) === "1");
     api<{ displayName: string; isOwner?: boolean }>("/api/profile")
       .then((res) => {
         setDisplayName(res.displayName);
         setOwner(!!res.isOwner);
+        if (res.isOwner) writeLocal(OWNER_SEEN, "1");
+        else removeLocal(OWNER_SEEN);
       })
       .catch(() => {})
       .finally(() => setNameLoaded(true));
