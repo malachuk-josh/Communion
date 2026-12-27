@@ -25,7 +25,7 @@ import {
 } from "@/lib/barnabasTalk";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { getBook } from "@/lib/bible";
-import { OPEN_PASSAGE, useReading } from "@/lib/reading";
+import { JOURNAL_CHANGED, OPEN_PASSAGE, useReading } from "@/lib/reading";
 import type {
   BarnabasStatus,
   DevotionalCard,
@@ -440,6 +440,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
             label?: string;
             link?: { id: string; title: string };
             navigate?: string;
+            changed?: string;
             end?: boolean;
             talk?: string;
             left?: number;
@@ -466,10 +467,24 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
                         ? t("barnabas.searching")
                         : msg.tool === "open_page"
                           ? t("barnabas.opening", { ref: msg.label ?? "" }).replace(/\s+…/, "…")
-                          : undefined;
+                          : msg.tool === "my_collections" || msg.tool === "my_wall"
+                            ? t("barnabas.lookingVerses")
+                            : msg.tool === "my_notes"
+                              ? t("barnabas.lookingNotes")
+                              : msg.tool === "my_reading"
+                                ? t("barnabas.lookingReading")
+                                : msg.tool === "create_collection" ||
+                                    msg.tool === "add_to_collection" ||
+                                    msg.tool === "remove_from_collection"
+                                  ? t("barnabas.filing")
+                                  : msg.tool === "write_note"
+                                    ? t("barnabas.noting")
+                                    : undefined;
             if (doing) update({ doing });
           } else if (msg.navigate) {
             goTo(msg.navigate);
+          } else if (msg.changed) {
+            window.dispatchEvent(new CustomEvent(JOURNAL_CHANGED, { detail: msg.changed }));
           } else if (msg.link) {
             const link = msg.link;
             saved = true;

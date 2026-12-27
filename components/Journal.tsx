@@ -34,6 +34,7 @@ import { PLANS, readingHref, readingLabel } from "@/lib/plans";
 import { EVERY_DAY, type PlanDays, type PlanHour } from "@/lib/planSchedule";
 import type { CustomPlanRow } from "@/lib/customPlanTypes";
 import { readOutbox } from "@/lib/localStore";
+import { JOURNAL_CHANGED } from "@/lib/reading";
 import { scrollByY } from "@/lib/scroller";
 import { fetchVerses, verseKey } from "@/lib/scripture";
 import {
@@ -183,6 +184,19 @@ export default function Journal() {
     });
   };
 
+  // Barnabas changed a collection or a note while this page was open: read
+  // the server's again (lib/reading JOURNAL_CHANGED)
+  const [marksTick, setMarksTick] = useState(0);
+  const [notesTick, setNotesTick] = useState(0);
+  useEffect(() => {
+    const onChanged = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === "notes") setNotesTick((n) => n + 1);
+      else setMarksTick((n) => n + 1);
+    };
+    window.addEventListener(JOURNAL_CHANGED, onChanged);
+    return () => window.removeEventListener(JOURNAL_CHANGED, onChanged);
+  }, []);
+
   // ---- bookmarks, collections and plan progress ---------------------------
   // The same order the reader and Discover use: the device's copy on screen
   // first, then flush whatever is queued, and only read the server when this
@@ -238,9 +252,10 @@ export default function Journal() {
     return () => {
       cancelled = true;
     };
-    // mount only — lang decides only the wording of the seeded collection
+    // on mount, and again when he changes something — lang decides only the
+    // wording of the seeded collection
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [marksTick]);
 
   // ---- notes across every book -------------------------------------------
   // The reader keeps one IndexedDB record per book, so the device knows only
@@ -300,7 +315,7 @@ export default function Journal() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [notesTick]);
 
   // ---- scripture for the verses kept --------------------------------------
   // A reference on its own is a lookup; the verse is the thing you kept. It is

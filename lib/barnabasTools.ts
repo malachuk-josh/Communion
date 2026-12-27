@@ -1,10 +1,21 @@
 // What Barnabas can do, and nothing else.
 //
 // Every tool acts on the reader's own things only — the id it is run for is
-// the session's, never anything he was told — and none of them deletes. A
-// devotional is removed by the reader, from the Journal.
+// the session's, never anything he was told. A devotional, a sermon or a
+// whole collection is removed by the reader, from the Journal; what he can
+// take away is small and asked for: a verse out of a collection, a note.
 
-import { getBook } from "@/lib/bible";
+import { NOTE_MAX, getBook } from "@/lib/bible";
+import {
+  addToCollection,
+  collectionsOf,
+  createCollection,
+  notesOf,
+  readingOf,
+  removeFromCollection,
+  wallOf,
+  writeNote,
+} from "@/lib/barnabasJournal";
 import { parseBmKey } from "@/lib/bookmarkKey";
 import { db, keys } from "@/lib/db";
 import {
@@ -49,6 +60,8 @@ export interface ToolResult {
   link?: { id: string; title: string };
   /** a screen of the app to open for the reader, as a path inside the app */
   navigate?: string;
+  /** what of the reader's Journal this call changed, for a page showing it to read again */
+  changed?: "marks" | "notes";
 }
 
 /**
@@ -65,11 +78,17 @@ export const PAGES: Record<string, string> = {
   settings: "/menu/settings",
 };
 
-const ok = (content: unknown, link?: ToolResult["link"], navigate?: string): ToolResult => ({
+const ok = (
+  content: unknown,
+  link?: ToolResult["link"],
+  navigate?: string,
+  changed?: ToolResult["changed"]
+): ToolResult => ({
   content: typeof content === "string" ? content : JSON.stringify(content),
   isError: false,
   link,
   ...(navigate ? { navigate } : {}),
+  ...(changed ? { changed } : {}),
 });
 const fail = (content: string): ToolResult => ({ content, isError: true });
 
@@ -259,6 +278,93 @@ export const TOOLS = [
     },
   },
   {
+    name: "my_collections",
+    description:
+      "The reader's verse collections from their Journal: each one's name and the verses in it, and the highlighted verses filed in none. Use it when they ask what is in a collection, and before you add to one or take from one.",
+    input_schema: { type: "object", properties: {} },
+  },
+  {
+    name: "create_collection",
+    description:
+      "Make a new collection in their Journal, when they ask for one, and put verses in it if they named any or agreed to yours. If they already have one by that name, the verses go into it. A verse put in a collection is highlighted in The Word as well.",
+    input_schema: {
+      type: "object",
+      properties: {
+        name: { type: "string", description: "What the collection is called, a few words" },
+        verses: { type: "array", items: PASSAGE, description: "Verses to put in it, each inside one chapter" },
+      },
+      required: ["name"],
+    },
+  },
+  {
+    name: "add_to_collection",
+    description:
+      "Put one or more verses into one of their collections, when they ask. A verse sits in one collection at a time: if it is already in another, you are told, and it is moved only if you call again with move true after they say to.",
+    input_schema: {
+      type: "object",
+      properties: {
+        collection: { type: "string", description: "The collection's name, or its id from my_collections" },
+        verses: { type: "array", items: PASSAGE },
+        label: { type: "string", description: "A short name to keep the verse under, only if they gave one" },
+        move: { type: "boolean", description: "True only when they have said to move a verse out of another collection" },
+      },
+      required: ["collection", "verses"],
+    },
+  },
+  {
+    name: "remove_from_collection",
+    description:
+      "Take a verse out of one of their collections, when they ask. It stays highlighted, under Unsorted in the Journal, unless they also asked for the highlight itself to be removed.",
+    input_schema: {
+      type: "object",
+      properties: {
+        collection: { type: "string", description: "The collection's name, or its id from my_collections" },
+        verse: PASSAGE,
+        unhighlight: { type: "boolean", description: "True only when they asked for the highlight to be removed as well" },
+      },
+      required: ["collection", "verse"],
+    },
+  },
+  {
+    name: "my_notes",
+    description:
+      "The reader's own notes on verses. With no book, all of them, long ones cut short; with a book, or a book and chapter, those in full. Use it when they ask about their notes, and before you change one.",
+    input_schema: {
+      type: "object",
+      properties: {
+        book: PASSAGE.properties.book,
+        chapter: { type: "integer" },
+      },
+    },
+  },
+  {
+    name: "write_note",
+    description:
+      "Write the reader's note on one verse, when they ask you to write, add to, change or remove a note. The text you give replaces the whole note, so to add to or change one, read it first with my_notes and give the full new text. Empty text removes the note; do that only when they ask. Write what they said or approved, in their words, not your own thoughts under their name.",
+    input_schema: {
+      type: "object",
+      properties: {
+        book: PASSAGE.properties.book,
+        chapter: { type: "integer" },
+        verse: { type: "integer" },
+        text: { type: "string", description: "The whole note as it should now read. Empty to remove it." },
+      },
+      required: ["book", "chapter", "verse", "text"],
+    },
+  },
+  {
+    name: "my_reading",
+    description:
+      "The reading plans they are on and how far along each is, and how often they have been reading: days in the last week and month, the run of days in a row, and the last day. These are the days they read in The Word, which is the app's only record of how often they are in it. Use it when they ask, or when it would help you encourage them. Never to scold.",
+    input_schema: { type: "object", properties: {} },
+  },
+  {
+    name: "my_wall",
+    description:
+      "The verses the reader has hung on their wall (My wall, on the home screen), newest first, each with the line they left about why. Only the verses: their prayer requests are private and you cannot see them. Use it when they ask about their wall, or to build from what they have put in front of themselves.",
+    input_schema: { type: "object", properties: {} },
+  },
+  {
     name: "remember",
     description:
       "Keep one short line in mind for later conversations. Only what helps you serve the reader, and nothing sensitive unless they asked you to keep it.",
@@ -277,6 +383,13 @@ export function toolLabel(name: string, input: Record<string, unknown>): string 
       ? `:${input.from_verse}${input.to_verse && input.to_verse !== input.from_verse ? `-${input.to_verse}` : ""}`
       : "";
     return `${String(input.book ?? "")} ${String(input.chapter ?? "")}${verses}`.trim();
+  }
+  if (name === "create_collection") return String(input.name ?? "");
+  if (name === "add_to_collection" || name === "remove_from_collection") {
+    return String(input.collection ?? "");
+  }
+  if (name === "write_note") {
+    return `${String(input.book ?? "")} ${String(input.chapter ?? "")}:${String(input.verse ?? "")}`.trim();
   }
   if (name === "open_page" && input.book) {
     return `${String(input.book)} ${String(input.chapter ?? "")}${input.verse ? `:${input.verse}` : ""}`.trim();
@@ -452,6 +565,84 @@ async function journal(ctx: ToolContext) {
   });
   return { highlights, notes: notes.slice(0, 30) };
 }
+
+const SHARED_NOTE =
+  "This collection has a public link, which still shows the verses as they were. It catches up when they share the collection again from the Journal.";
+
+/** A verse or run of verses as he named it, if there is such a thing. */
+async function passageOf(raw: unknown, lang: ScriptureLang): Promise<PassageRef | null> {
+  const p = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const from = int(p.from_verse);
+  if (!from) return null;
+  const read = await readPassage(lang, String(p.book ?? ""), Number(p.chapter), from, int(p.to_verse) ?? from);
+  // every verse asked for has to be there, not only the first of them
+  if (!read || read.ref.v !== from || read.ref.end !== (int(p.to_verse) ?? from)) return null;
+  return read.ref;
+}
+
+/** Put a list of verses into one collection, and say what became of each. */
+async function fileVerses(
+  ctx: ToolContext,
+  collection: string,
+  verses: unknown[],
+  opts: { label?: string; move?: boolean }
+) {
+  const out = {
+    collection: "",
+    added: [] as string[],
+    moved: [] as string[],
+    already_there: [] as string[],
+    in_another_collection: [] as { verse: string; collection: string }[],
+    not_found: [] as string[],
+    error: "",
+    note: "",
+    shared: "",
+  };
+  let full = false;
+  for (const raw of verses) {
+    const ref = await passageOf(raw, ctx.lang);
+    if (!ref) {
+      const p = (raw ?? {}) as Record<string, unknown>;
+      out.not_found.push(`${String(p.book ?? "")} ${String(p.chapter ?? "")}:${String(p.from_verse ?? "")}`.trim());
+      continue;
+    }
+    const label = refLabel(ref, ctx.lang);
+    const done = await addToCollection(ctx.userId, collection, ref, opts);
+    if (done.status === "error") {
+      out.error = done.error;
+      break;
+    }
+    if (done.status === "full") {
+      full = true;
+      break;
+    }
+    if (done.status === "elsewhere") {
+      out.in_another_collection.push({ verse: label, collection: done.in });
+      continue;
+    }
+    out.collection = done.collection;
+    if (done.shared) out.shared = SHARED_NOTE;
+    if (done.status === "added") out.added.push(label);
+    else if (done.status === "moved") out.moved.push(label);
+    else out.already_there.push(label);
+  }
+  const notes: string[] = [];
+  if (full) notes.push("Their Journal is full (200 highlighted verses), so the rest were not added. They would need to remove some first.");
+  if (out.in_another_collection.length) {
+    notes.push("A verse sits in one collection at a time. Those already in another were left there: ask whether to move them, and if so call add_to_collection again with move true.");
+  }
+  if (out.not_found.length) notes.push("Some were not verses in the app's text and were left out.");
+  if (out.added.length) notes.push("Added verses are highlighted in The Word as well.");
+  out.note = notes.join(" ");
+  // only what there is something to say about
+  return out;
+}
+
+/** A result with its empty parts left out, so he reads only what happened. */
+const said = (o: Record<string, unknown>) =>
+  Object.fromEntries(
+    Object.entries(o).filter(([, v]) => (Array.isArray(v) ? v.length > 0 : v !== "" && v !== undefined))
+  );
 
 export async function runTool(
   name: string,
@@ -734,6 +925,127 @@ export async function runTool(
           ? j
           : { highlights: [], notes: [], note: "They have not highlighted or noted anything yet." }
       );
+    }
+
+    if (name === "my_collections") {
+      const all = await collectionsOf(ctx.userId, ctx.lang);
+      return ok({
+        ...all,
+        note: "A verse sits in one collection at a time. 'shared' means a public link exists, which shows the collection as it was when they last shared it.",
+      });
+    }
+
+    if (name === "create_collection") {
+      const made = await createCollection(ctx.userId, text(input.name, 80));
+      if (!made.ok) return fail(made.error);
+      const wanted = Array.isArray(input.verses) ? input.verses.slice(0, 40) : [];
+      const filed = await fileVerses(ctx, made.id, wanted, {});
+      return ok(
+        {
+          collection: made.name,
+          id: made.id,
+          ...(made.existed ? { note: "They already had a collection by that name, so it was used." } : { created: true }),
+          ...(wanted.length ? said(filed) : {}),
+        },
+        undefined,
+        undefined,
+        "marks"
+      );
+    }
+
+    if (name === "add_to_collection") {
+      const wanted = Array.isArray(input.verses) ? input.verses.slice(0, 40) : [];
+      if (!wanted.length) return fail("Say which verse to add.");
+      const filed = await fileVerses(ctx, text(input.collection, 80), wanted, {
+        label: wanted.length === 1 ? text(input.label, 80) : "",
+        move: input.move === true,
+      });
+      if (filed.error) return fail(filed.error);
+      const changed = filed.added.length + filed.moved.length > 0;
+      return ok(said(filed), undefined, undefined, changed ? "marks" : undefined);
+    }
+
+    if (name === "remove_from_collection") {
+      const ref = await passageOf(input.verse, ctx.lang);
+      if (!ref) return fail("There is no such verse. Check the book's name, the chapter and the verse.");
+      const gone = await removeFromCollection(
+        ctx.userId,
+        text(input.collection, 80),
+        ref,
+        input.unhighlight === true
+      );
+      if (gone.status === "error") return fail(gone.error);
+      if (gone.status === "absent") {
+        return fail(`${refLabel(ref, ctx.lang)} is not in "${gone.collection}". Look at my_collections to see what is.`);
+      }
+      return ok(
+        {
+          removed: refLabel(gone.ref, ctx.lang),
+          from: gone.collection,
+          note: gone.unhighlighted
+            ? "The highlight is gone as well."
+            : "It is still highlighted, under Unsorted in their Journal.",
+          ...(gone.shared ? { shared: SHARED_NOTE } : {}),
+        },
+        undefined,
+        undefined,
+        "marks"
+      );
+    }
+
+    if (name === "my_notes") {
+      let bookNr: number | undefined;
+      if (input.book) {
+        const book = findBook(String(input.book));
+        if (!book) return fail(`There is no book called "${String(input.book)}".`);
+        bookNr = book.nr;
+      }
+      const found = await notesOf(ctx.userId, ctx.lang, bookNr, bookNr ? int(input.chapter) : undefined);
+      return ok(
+        found.notes.length
+          ? found
+          : { notes: [], note: bookNr ? "They have no notes there." : "They have not written any notes yet." }
+      );
+    }
+
+    if (name === "write_note") {
+      const verse = int(input.verse);
+      const read = verse
+        ? await readPassage(ctx.lang, String(input.book ?? ""), Number(input.chapter), verse, verse)
+        : null;
+      if (!read) return fail("There is no such verse. A note is written on one verse: check the book's name, the chapter and the verse.");
+      const body = typeof input.text === "string" ? input.text : "";
+      const done = await writeNote(ctx.userId, read.ref, body);
+      if (done.status === "none") return fail(`There is no note on ${read.label} to remove.`);
+      return ok(
+        {
+          [done.status]: read.label,
+          ...(done.before ? { it_read_before: done.before } : {}),
+          ...(done.cut ? { note: `It was longer than a note can be (${NOTE_MAX} characters) and was cut there. Tell them.` } : {}),
+        },
+        undefined,
+        undefined,
+        "notes"
+      );
+    }
+
+    if (name === "my_reading") {
+      const r = await readingOf(ctx.userId, ctx.lang);
+      return ok({
+        ...r,
+        ...(r.plans.length ? {} : { plans_note: "They are not on a reading plan." }),
+        note: "Days counted are days they read in The Word; the app keeps no other record of visits. A quiet stretch is not a failing: encourage, never scold.",
+      });
+    }
+
+    if (name === "my_wall") {
+      const verses = await wallOf(ctx.userId, ctx.lang);
+      return ok({
+        verses,
+        note: verses.length
+          ? "These are the verses only. Their prayer requests are private: you cannot see them, so do not speak as though you can."
+          : "They have not hung a verse on their wall. Their prayer requests are private: you cannot see them.",
+      });
     }
 
     if (name === "remember") {

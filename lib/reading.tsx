@@ -111,6 +111,14 @@ export const PRESS_STUDY = "communion:press-study";
  */
 export const OPEN_PASSAGE = "communion:open-passage";
 
+/**
+ * Barnabas changed something of the reader's Journal on the server: `detail`
+ * is "marks" (kept verses and collections) or "notes". The Word and the
+ * Journal keep their own copy on the device, so whichever is on the screen
+ * reads the server's again.
+ */
+export const JOURNAL_CHANGED = "communion:journal-changed";
+
 export function useReading(): ReadingContextValue {
   return useContext(ReadingContext);
 }

@@ -438,6 +438,8 @@ export async function POST(req: Request) {
               }
               // a screen he was asked to open: the browser goes there now
               if (result.navigate && !result.isError) send({ navigate: result.navigate });
+              // something of their Journal he changed: a page showing it reads it again
+              if (result.changed && !result.isError) send({ changed: result.changed });
               results.push({
                 type: "tool_result",
                 tool_use_id: block.id,

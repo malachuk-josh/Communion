@@ -56,7 +56,13 @@ import {
   scrollerTop,
   viewportH,
 } from "@/lib/scroller";
-import { OPEN_PASSAGE, PRESS_STUDY, STUDY_WILL_CHANGE, useReading } from "@/lib/reading";
+import {
+  JOURNAL_CHANGED,
+  OPEN_PASSAGE,
+  PRESS_STUDY,
+  STUDY_WILL_CHANGE,
+  useReading,
+} from "@/lib/reading";
 import {
   RED_LETTER_CHANGED,
   fetchRedLetter,
@@ -515,6 +521,19 @@ export default function Reader({
     };
   }, []);
 
+  // Barnabas changed a collection or a note while this page was open: read
+  // the server's again (lib/reading JOURNAL_CHANGED)
+  const [marksTick, setMarksTick] = useState(0);
+  const [notesTick, setNotesTick] = useState(0);
+  useEffect(() => {
+    const onChanged = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === "notes") setNotesTick((n) => n + 1);
+      else setMarksTick((n) => n + 1);
+    };
+    window.addEventListener(JOURNAL_CHANGED, onChanged);
+    return () => window.removeEventListener(JOURNAL_CHANGED, onChanged);
+  }, []);
+
   // bookmarks sync across devices per user (guests: per browser)
   useEffect(() => {
     let cancelled = false;
@@ -563,7 +582,7 @@ export default function Reader({
     };
     // lang only decides the wording of the seeded default collection
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [marksTick]);
 
   // restore last reading position and text size
   useEffect(() => {
@@ -1144,6 +1163,30 @@ export default function Reader({
       cancelled = true;
     };
   }, [bookNr]);
+
+  // a note he wrote for them on this book: taken from the server in place,
+  // without closing a note they are in the middle of writing
+  useEffect(() => {
+    if (!notesTick) return;
+    let cancelled = false;
+    readOutbox()
+      .then((queued) =>
+        queued.some((op) => op.kind === "note.set" && op.book === bookNr)
+          ? null
+          : api<{ notes: Record<string, string> }>(`/api/notes/${bookNr}`)
+      )
+      .then((res) => {
+        if (cancelled || !res) return;
+        setNotes(res.notes);
+        void writeLocalNotes(bookNr, res.notes);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+    // the tick is the whole reason to run; the book is read as it stands
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [notesTick]);
 
   /*
    * Study mode: the King James tagged word by word with Strong's numbers.
