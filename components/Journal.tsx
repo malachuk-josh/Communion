@@ -117,10 +117,10 @@ const CLOSED_KEY = "communion.journalClosed";
 
 export default function Journal() {
   const { lang, t } = useI18n();
-  // Bookmarks first, and so the screen opens on them: keeping a verse is
-  // the commonest thing anyone does here, and the tab that leads is also
-  // the one that opens.
-  const [tab, setTab] = useStickyTab<Tab>("journal", "bookmarks", JOURNAL_TABS);
+  // Plans first, at the owner's asking, and so the screen opens on them: the
+  // tab that leads is also the one that opens. Whoever has chosen a tab
+  // before comes back to the one they chose.
+  const [tab, setTab] = useStickyTab<Tab>("journal", "plans", JOURNAL_TABS);
   const [notes, setNotes] = useState<NoteRow[]>([]);
   const [bookmarks, setBookmarks] = useState<Record<string, BmEntry>>({});
   /** the one highlight colour being shown, or all of them */
@@ -1026,9 +1026,9 @@ export default function Journal() {
   };
 
   const TABS: { id: Tab; icon: IconName; key: MessageKey }[] = [
-    { id: "bookmarks", icon: "bookmark", key: "journal.bookmarks" },
-    { id: "notes", icon: "note", key: "journal.notes" },
     { id: "plans", icon: "plan", key: "journal.plans" },
+    { id: "notes", icon: "note", key: "journal.notes" },
+    { id: "bookmarks", icon: "bookmark", key: "journal.bookmarks" },
   ];
 
   return (
