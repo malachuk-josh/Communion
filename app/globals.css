@@ -10727,6 +10727,175 @@ select.bn-status {
   color: var(--ink-dim);
 }
 
+/* ---- Barnabas: a devotional or sermon edited by hand ---------------------- */
+.bn-day[hidden] {
+  display: none;
+}
+
+.bn-edit-field {
+  margin: 0 0 12px;
+}
+
+.bn-edit-name {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+/* as tall as what is in it (components/PieceEdit), and never small enough
+   for a phone to zoom the page in on */
+.bn-edit-text {
+  display: block;
+  resize: none;
+  overflow: hidden;
+  min-height: 44px;
+  font-size: max(1rem, 16px);
+  line-height: 1.6;
+}
+
+.bn-edit-title {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.bn-edit-heading {
+  margin: 6px 0 14px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.bn-edit-big {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.bn-edit-prayer {
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.bn-edit-point {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.bn-edit-lines {
+  display: grid;
+  gap: 8px;
+}
+
+.bn-edit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bn-edit-row .bn-edit-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bn-edit-x {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+
+.bn-edit-x:hover,
+.bn-edit-x:focus-visible {
+  color: var(--ink);
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.bn-edit-x .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.bn-edit-add {
+  justify-self: start;
+  min-height: 40px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bn-edit-add-point {
+  margin-top: 12px;
+}
+
+.bn-edit-outline > li {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bn-edit-outline .bn-passage {
+  margin-bottom: 0;
+}
+
+.bn-edit-ref {
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+}
+
+.bn-edit-hint {
+  margin-top: 14px;
+}
+
+.bn-edit-saved {
+  margin-top: 16px;
+  color: var(--gold);
+}
+
+/* Save and Cancel stay in reach while a long piece is worked through */
+.bn-edit-bar {
+  position: sticky;
+  /* clear of the tab bar, which floats over the foot of the page on a phone
+     (the same height other things that sit above it use) */
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--bg-1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.bn-edit-bar .btn {
+  min-width: 96px;
+}
+
+@media (min-width: 900px) {
+  .bn-edit-bar {
+    bottom: 16px;
+  }
+}
+
 /* ---- Settings: Barnabas AI (the owner's) --------------------------------- */
 .bn-set-head {
   margin: 22px 0 8px;

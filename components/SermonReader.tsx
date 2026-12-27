@@ -5,10 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AddShared, useShare } from "@/components/BarnabasShare";
 import Icon from "@/components/Icon";
+import { EditBar, Field, GrowText, Lines, refusal, useLeaveGuard } from "@/components/PieceEdit";
 import { getBook } from "@/lib/bible";
 import { api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
+import type { SermonEdit } from "@/lib/barnabasEdit";
 import {
+  SERMON_LIMITS as L,
   SERMON_STATUSES,
   type PassageRef,
   type Sermon,
@@ -20,6 +23,18 @@ function refLabel(ref: PassageRef, lang: "en" | "es"): string {
   const name = book ? (lang === "es" ? book.es : book.en) : "";
   return `${name} ${ref.c}:${ref.v}${ref.end > ref.v ? `-${ref.end}` : ""}`;
 }
+
+/** What is being written over the sermon, while it is being edited by hand. */
+type Draft = Omit<SermonEdit, "base">;
+
+const draftOf = (s: Sermon): Draft => ({
+  title: s.title,
+  bigIdea: s.bigIdea,
+  outline: s.outline.map((p, i) => ({ was: i, text: p.text, subpoints: [...p.subpoints] })),
+  illustrations: s.illustrations,
+  application: s.application,
+  closing: s.closing,
+});
 
 /** What a share link hands the reader, in place of one of their own. */
 export interface SharedSermon {
@@ -41,6 +56,12 @@ export default function SermonReader({ id, shared }: { id: string; shared?: Shar
   const [ai, setAi] = useState(false);
   const [copied, setCopied] = useState(false);
   const share = useShare(id, sermon?.title ?? "");
+  // editing by hand: the words as they are being rewritten, until saved
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const dirty = !!draft && !!sermon && JSON.stringify(draft) !== JSON.stringify(draftOf(sermon));
+  useLeaveGuard(dirty, t("barnabas.editLeave"));
 
   useEffect(() => {
     if (shared) return;
@@ -87,7 +108,13 @@ export default function SermonReader({ id, shared }: { id: string; shared?: Shar
     const before = s.status;
     setSermon({ ...s, status });
     try {
-      await api(`/api/barnabas/sermons/${id}`, { method: "PATCH", body: { status } });
+      // kept as the server now has it: a hand edit is checked against when
+      // the sermon last changed, and this is a change
+      const r = await api<{ sermon: Sermon }>(`/api/barnabas/sermons/${id}`, {
+        method: "PATCH",
+        body: { status },
+      });
+      setSermon(r.sermon);
     } catch (e) {
       setSermon({ ...s, status: before });
       window.alert((e as Error).message);
@@ -103,6 +130,42 @@ export default function SermonReader({ id, shared }: { id: string; shared?: Shar
       window.alert((e as Error).message);
     }
   };
+
+  const cancel = () => {
+    if (dirty && !window.confirm(t("barnabas.editLeave"))) return;
+    setDraft(null);
+  };
+
+  const save = async () => {
+    if (!draft) return;
+    if (!draft.title.trim()) {
+      window.alert(t("barnabas.editNeedsTitle"));
+      return;
+    }
+    setSaving(true);
+    try {
+      const r = await api<{ sermon: Sermon }>(`/api/barnabas/sermons/${id}`, {
+        method: "PUT",
+        body: { ...draft, base: s.updatedAt } satisfies SermonEdit,
+      });
+      setSermon(r.sermon);
+      setDraft(null);
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2400);
+    } catch (e) {
+      window.alert(refusal(e, t));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  /** Change one point of the outline, in the draft. */
+  const setPoint = (i: number, change: Partial<Draft["outline"][number]>) =>
+    setDraft((was) =>
+      was
+        ? { ...was, outline: was.outline.map((p, j) => (j === i ? { ...p, ...change } : p)) }
+        : was
+    );
 
   /** The whole sermon as plain text, to take into notes or a document. */
   const asText = () => {
@@ -137,9 +200,22 @@ export default function SermonReader({ id, shared }: { id: string; shared?: Shar
     !s.bigIdea && !s.outline.length && !s.illustrations && !s.application && !s.closing;
 
   return (
-    <div className="bn">
+    <div className={`bn${draft ? " bn-editing" : ""}`}>
       {back}
-      <h1 className="page-title">{s.title}</h1>
+      {draft ? (
+        <Field name={t("barnabas.editTitle")}>
+          <GrowText
+            oneLine
+            className="bn-edit-title"
+            value={draft.title}
+            max={L.title}
+            label={t("barnabas.editTitle")}
+            onChange={(title) => setDraft({ ...draft, title })}
+          />
+        </Field>
+      ) : (
+        <h1 className="page-title">{s.title}</h1>
+      )}
       {(shared?.sharedBy || s.sharedBy) && (
         <p className="cal-hint bn-from">
           {t("barnabas.sharedLead", { name: shared?.sharedBy || s.sharedBy || "" })}
@@ -172,7 +248,100 @@ export default function SermonReader({ id, shared }: { id: string; shared?: Shar
         ))}
       </div>
 
-      <article className="glass card bn-day">
+      {draft && (
+        <article className="glass card bn-day">
+          <section>
+            <p className="bn-eyebrow">{t("barnabas.bigIdea")}</p>
+            <GrowText
+              className="bn-edit-big"
+              value={draft.bigIdea}
+              max={L.text}
+              label={t("barnabas.bigIdea")}
+              onChange={(bigIdea) => setDraft({ ...draft, bigIdea })}
+            />
+          </section>
+
+          <section>
+            <h3>{t("barnabas.outline")}</h3>
+            <ol className="bn-outline bn-edit-outline">
+              {draft.outline.map((p, i) => {
+                const old = p.was === null ? undefined : s.outline[p.was];
+                return (
+                  <li key={i}>
+                    <div className="bn-edit-row">
+                      <GrowText
+                        oneLine
+                        className="bn-edit-point"
+                        value={p.text}
+                        max={L.point}
+                        label={t("barnabas.editPoint", { n: String(i + 1) })}
+                        onChange={(text) => setPoint(i, { text })}
+                      />
+                      <button
+                        type="button"
+                        className="bn-edit-x"
+                        aria-label={`${t("barnabas.remove")}: ${t("barnabas.editPoint", { n: String(i + 1) })}`}
+                        title={t("barnabas.remove")}
+                        onClick={() =>
+                          setDraft({ ...draft, outline: draft.outline.filter((_, j) => j !== i) })
+                        }
+                      >
+                        <Icon name="close" />
+                      </button>
+                    </div>
+                    {old?.passage && (
+                      <div className="bn-passage">
+                        {old.passageText && <blockquote>{old.passageText}</blockquote>}
+                        <span className="bn-edit-ref">
+                          {refLabel(old.passage, s.lang)}
+                          {old.translation ? ` · ${old.translation}` : ""}
+                        </span>
+                      </div>
+                    )}
+                    <Lines
+                      items={p.subpoints}
+                      max={L.subpoint}
+                      most={L.subpoints}
+                      itemLabel={(n) => t("barnabas.editSub", { n: String(n) })}
+                      removeLabel={t("barnabas.remove")}
+                      addLabel={t("barnabas.editAddSub")}
+                      onChange={(subpoints) => setPoint(i, { subpoints })}
+                    />
+                  </li>
+                );
+              })}
+            </ol>
+            {draft.outline.length < L.points && (
+              <button
+                type="button"
+                className="bn-edit-add bn-edit-add-point"
+                onClick={() =>
+                  setDraft({
+                    ...draft,
+                    outline: [...draft.outline, { was: null, text: "", subpoints: [] }],
+                  })
+                }
+              >
+                + {t("barnabas.editAddPoint")}
+              </button>
+            )}
+          </section>
+
+          {(["illustrations", "application", "closing"] as const).map((part) => (
+            <section key={part}>
+              <h3>{t(`barnabas.${part}`)}</h3>
+              <GrowText
+                value={draft[part]}
+                max={L.text}
+                label={t(`barnabas.${part}`)}
+                onChange={(v) => setDraft({ ...draft, [part]: v })}
+              />
+            </section>
+          ))}
+        </article>
+      )}
+
+      <article className="glass card bn-day" hidden={!!draft}>
         {empty && <p className="cal-hint">{t("barnabas.sermonEmpty")}</p>}
 
         {s.bigIdea && (
@@ -236,9 +405,22 @@ export default function SermonReader({ id, shared }: { id: string; shared?: Shar
 
       {shared ? (
         <AddShared token={shared.token} mine={shared.mine} />
+      ) : draft ? (
+        <>
+          <p className="cal-hint bn-edit-hint">{t("barnabas.editHintSermon")}</p>
+          <EditBar dirty={dirty} saving={saving} onSave={() => void save()} onCancel={cancel} />
+        </>
       ) : (
         <>
+          {saved && (
+            <p className="cal-hint bn-edit-saved" role="status">
+              {t("barnabas.editSaved")}
+            </p>
+          )}
           <div className="bn-actions">
+            <button type="button" className="rsvp-btn" onClick={() => setDraft(draftOf(s))}>
+              <Icon name="note" /> {t("barnabas.edit")}
+            </button>
             {ai && (
               <Link href={`/menu/journal/barnabas?d=${s.id}`} className="rsvp-btn">
                 <Icon name="dove" /> {t("barnabas.work")}

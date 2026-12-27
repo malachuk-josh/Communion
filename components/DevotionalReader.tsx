@@ -6,10 +6,26 @@ import { useEffect, useState } from "react";
 import { AddShared, useShare } from "@/components/BarnabasShare";
 import DevotionalPlan from "@/components/DevotionalPlan";
 import Icon from "@/components/Icon";
+import { EditBar, Field, GrowText, Lines, refusal, useLeaveGuard } from "@/components/PieceEdit";
 import { getBook } from "@/lib/bible";
 import { api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
-import type { Devotional, PassageRef } from "@/lib/barnabasTypes";
+import type { DevotionalEdit } from "@/lib/barnabasEdit";
+import { DEVOTIONAL_LIMITS as L, type Devotional, type PassageRef } from "@/lib/barnabasTypes";
+
+/** What is being written over the devotional, while it is being edited by hand. */
+type Draft = Omit<DevotionalEdit, "base">;
+
+const draftOf = (d: Devotional): Draft => ({
+  title: d.title,
+  summary: d.summary,
+  days: d.days.map((x) => ({
+    title: x.title,
+    reflection: x.reflection,
+    questions: [...x.questions],
+    prayer: x.prayer,
+  })),
+});
 
 function refLabel(ref: PassageRef, lang: "en" | "es"): string {
   const book = getBook(ref.b);
@@ -35,6 +51,12 @@ export default function DevotionalReader({ id, shared }: { id: string; shared?: 
   const [day, setDay] = useState(0);
   const placeKey = `communion.devotional.${id}`;
   const share = useShare(id, dev?.title ?? "");
+  // editing by hand: the words as they are being rewritten, until saved
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const dirty = !!draft && !!dev && JSON.stringify(draft) !== JSON.stringify(draftOf(dev));
+  useLeaveGuard(dirty, t("barnabas.editLeave"));
 
   useEffect(() => {
     if (shared) return;
@@ -106,11 +128,71 @@ export default function DevotionalReader({ id, shared }: { id: string; shared?: 
 
   const at = Math.min(day, dev.days.length - 1);
   const d = dev.days[at];
+  const now = draft?.days[at];
+  /** Change the day on the screen, in the draft. */
+  const setNow = (change: Partial<Draft["days"][number]>) =>
+    setDraft((was) =>
+      was ? { ...was, days: was.days.map((x, i) => (i === at ? { ...x, ...change } : x)) } : was
+    );
+
+  const cancel = () => {
+    if (dirty && !window.confirm(t("barnabas.editLeave"))) return;
+    setDraft(null);
+  };
+
+  const save = async () => {
+    if (!draft) return;
+    if (!draft.title.trim()) {
+      window.alert(t("barnabas.editNeedsTitle"));
+      return;
+    }
+    setSaving(true);
+    try {
+      const r = await api<{ devotional: Devotional }>(`/api/barnabas/devotionals/${id}`, {
+        method: "PUT",
+        body: { ...draft, base: dev.updatedAt } satisfies DevotionalEdit,
+      });
+      setDev(r.devotional);
+      setDraft(null);
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2400);
+    } catch (e) {
+      window.alert(refusal(e, t));
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
-    <div className="bn">
+    <div className={`bn${draft ? " bn-editing" : ""}`}>
       {back}
-      <h1 className="page-title">{dev.title}</h1>
-      {dev.summary && <p className="subtitle">{dev.summary}</p>}
+      {draft ? (
+        <>
+          <Field name={t("barnabas.editTitle")}>
+            <GrowText
+              oneLine
+              className="bn-edit-title"
+              value={draft.title}
+              max={L.title}
+              label={t("barnabas.editTitle")}
+              onChange={(title) => setDraft({ ...draft, title })}
+            />
+          </Field>
+          <Field name={t("barnabas.editSummary")}>
+            <GrowText
+              value={draft.summary}
+              max={L.summary}
+              label={t("barnabas.editSummary")}
+              onChange={(summary) => setDraft({ ...draft, summary })}
+            />
+          </Field>
+        </>
+      ) : (
+        <>
+          <h1 className="page-title">{dev.title}</h1>
+          {dev.summary && <p className="subtitle">{dev.summary}</p>}
+        </>
+      )}
       {(shared?.sharedBy || dev.sharedBy) && (
         <p className="cal-hint bn-from">
           {t("barnabas.sharedLead", { name: shared?.sharedBy || dev.sharedBy || "" })}
@@ -135,7 +217,18 @@ export default function DevotionalReader({ id, shared }: { id: string; shared?: 
 
       <article className="glass card bn-day">
         <p className="bn-eyebrow">{t("barnabas.day", { n: String(at + 1) })}</p>
-        <h2>{d.title}</h2>
+        {now ? (
+          <GrowText
+            oneLine
+            className="bn-edit-heading"
+            value={now.title}
+            max={L.dayTitle}
+            label={t("barnabas.editDayTitle")}
+            onChange={(title) => setNow({ title })}
+          />
+        ) : (
+          <h2>{d.title}</h2>
+        )}
 
         {d.passage && (
           <section className="bn-passage">
@@ -150,24 +243,62 @@ export default function DevotionalReader({ id, shared }: { id: string; shared?: 
           </section>
         )}
 
-        {d.reflection && <p className="bn-reflection">{d.reflection}</p>}
+        {now ? (
+          <>
+            <section>
+              <h3>{t("barnabas.editReflection")}</h3>
+              <GrowText
+                value={now.reflection}
+                max={L.reflection}
+                label={t("barnabas.editReflection")}
+                onChange={(reflection) => setNow({ reflection })}
+              />
+            </section>
+            <section>
+              <h3>{t("barnabas.questions")}</h3>
+              <Lines
+                items={now.questions}
+                max={L.question}
+                most={L.questions}
+                itemLabel={(n) => t("barnabas.editQuestion", { n: String(n) })}
+                removeLabel={t("barnabas.remove")}
+                addLabel={t("barnabas.editAddQuestion")}
+                onChange={(questions) => setNow({ questions })}
+              />
+            </section>
+            <section>
+              <h3>{t("barnabas.prayer")}</h3>
+              <GrowText
+                className="bn-edit-prayer"
+                value={now.prayer}
+                max={L.prayer}
+                label={t("barnabas.prayer")}
+                onChange={(prayer) => setNow({ prayer })}
+              />
+            </section>
+          </>
+        ) : (
+          <>
+            {d.reflection && <p className="bn-reflection">{d.reflection}</p>}
 
-        {d.questions.length > 0 && (
-          <section>
-            <h3>{t("barnabas.questions")}</h3>
-            <ol className="bn-questions">
-              {d.questions.map((q, i) => (
-                <li key={i}>{q}</li>
-              ))}
-            </ol>
-          </section>
-        )}
+            {d.questions.length > 0 && (
+              <section>
+                <h3>{t("barnabas.questions")}</h3>
+                <ol className="bn-questions">
+                  {d.questions.map((q, i) => (
+                    <li key={i}>{q}</li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
-        {d.prayer && (
-          <section>
-            <h3>{t("barnabas.prayer")}</h3>
-            <p className="bn-prayer">{d.prayer}</p>
-          </section>
+            {d.prayer && (
+              <section>
+                <h3>{t("barnabas.prayer")}</h3>
+                <p className="bn-prayer">{d.prayer}</p>
+              </section>
+            )}
+          </>
         )}
       </article>
 
@@ -189,10 +320,23 @@ export default function DevotionalReader({ id, shared }: { id: string; shared?: 
 
       {shared ? (
         <AddShared token={shared.token} mine={shared.mine} />
+      ) : draft ? (
+        <>
+          <p className="cal-hint bn-edit-hint">{t("barnabas.editHintDevotional")}</p>
+          <EditBar dirty={dirty} saving={saving} onSave={() => void save()} onCancel={cancel} />
+        </>
       ) : (
         <>
           <DevotionalPlan dev={dev} day={at} onGo={go} />
+          {saved && (
+            <p className="cal-hint bn-edit-saved" role="status">
+              {t("barnabas.editSaved")}
+            </p>
+          )}
           <div className="bn-actions">
+            <button type="button" className="rsvp-btn" onClick={() => setDraft(draftOf(dev))}>
+              <Icon name="note" /> {t("barnabas.edit")}
+            </button>
             {ai && (
               <Link href={`/menu/journal/barnabas?d=${dev.id}`} className="rsvp-btn">
                 <Icon name="dove" /> {t("barnabas.change")}
