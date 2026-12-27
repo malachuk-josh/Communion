@@ -6,7 +6,7 @@
 // feels like turning to it rather than picking from three dropdowns. It
 // opens already turned to the verse being read.
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BOOKS, DEFAULT_TRANSLATION, LAST_OT_BOOK, getBook, isLicensed } from "@/lib/bible";
 import { readHistory, type Visit } from "@/lib/history";
 import { useI18n } from "@/lib/i18n";
@@ -79,6 +79,28 @@ export default function BookNav({
     // once, as it opens; it is put away again by any move it makes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Folding a testament or a book takes a long stretch out of the list. Left
+  // alone, the scroller is simply clamped to its new end, and the panel is
+  // suddenly showing its foot: the history and the text settings, with what
+  // was just folded nowhere in sight. So what was folded is brought to the
+  // top instead, with whatever follows it underneath. A book stops under its
+  // testament's heading, which rides the top of the scroller.
+  const folded = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const el = folded.current;
+    if (!el) return;
+    folded.current = null;
+    const box = el.closest<HTMLElement>(".sp-body");
+    if (!box) return;
+    const heading = el.parentElement?.querySelector<HTMLElement>(":scope > .bn-testament");
+    const under = heading ? heading.offsetHeight - 1 : 0;
+    const delta = el.getBoundingClientRect().top - box.getBoundingClientRect().top - under;
+    const to = box.scrollTop + delta;
+    // with next to nothing above it (the first testament, or the second when
+    // the first is folded too) go all the way, so the headings are all there
+    box.scrollTop = to < box.clientHeight / 3 ? 0 : to;
+  });
 
   // Bring the place into view, a third of the way down the panel: the verse
   // once the grid is there to hold it, the book until then. Never past the
@@ -209,9 +231,10 @@ export default function BookNav({
         type="button"
         className="bn-testament"
         aria-expanded={openTestaments[key]}
-        onClick={() =>
-          setOpenTestaments((open) => ({ ...open, [key]: !open[key] }))
-        }
+        onClick={(e) => {
+          if (openTestaments[key]) folded.current = e.currentTarget.parentElement;
+          setOpenTestaments((open) => ({ ...open, [key]: !open[key] }));
+        }}
       >
         <span>{label}</span>
         <span className={`bn-caret${openTestaments[key] ? " open" : ""}`}>
@@ -228,7 +251,8 @@ export default function BookNav({
                 type="button"
                 className={`bn-book${here ? " current" : ""}`}
                 aria-expanded={open}
-                onClick={() => {
+                onClick={(e) => {
+                  if (open) folded.current = e.currentTarget.parentElement;
                   setOpenBook(open ? null : book.nr);
                   setOpenChapter(null);
                 }}
