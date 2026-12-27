@@ -101,6 +101,9 @@ export function ReadingProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Sent by a study switch outside the header; the header answers it (components/Nav). */
+export const PRESS_STUDY = "communion:press-study";
+
 export function useReading(): ReadingContextValue {
   return useContext(ReadingContext);
 }

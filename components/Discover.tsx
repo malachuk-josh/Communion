@@ -162,10 +162,10 @@ export default function Discover() {
           <>
             {/* first: whether today has been read in and prayed in */}
             <Trackers />
-            <MyWall />
-            {/* under the verses: what the reader is praying about, which is
+            {/* above the verses: what the reader is praying about, which is
                 theirs alone in the same way the wall is */}
             <MyPrayers />
+            <MyWall />
           </>
         )
       ) : (

@@ -269,6 +269,7 @@ export const cardOf = (d: Devotional): DevotionalCard => ({
   title: d.title,
   summary: d.summary,
   days: d.days.length,
+  ...(d.example ? { example: true } : {}),
   updatedAt: d.updatedAt,
 });
 
@@ -330,6 +331,7 @@ export const sermonCardOf = (s: Sermon): SermonCard => ({
   passages: s.passages,
   points: s.outline.length,
   status: s.status,
+  ...(s.example ? { example: true } : {}),
   updatedAt: s.updatedAt,
 });
 

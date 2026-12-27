@@ -28,6 +28,8 @@ export interface Devotional {
   summary: string;
   lang: "en" | "es";
   days: DevotionalDay[];
+  /** one of the reference pieces the app put there (lib/barnabasExamples) */
+  example?: boolean;
   createdAt: number;
   updatedAt: number;
 }
@@ -59,6 +61,8 @@ export interface Sermon {
   application: string;
   closing: string;
   status: SermonStatus;
+  /** one of the reference pieces the app put there (lib/barnabasExamples) */
+  example?: boolean;
   createdAt: number;
   updatedAt: number;
 }
@@ -70,6 +74,7 @@ export interface SermonCard {
   passages: PassageRef[];
   points: number;
   status: SermonStatus;
+  example?: boolean;
   updatedAt: number;
 }
 
@@ -79,6 +84,7 @@ export interface DevotionalCard {
   title: string;
   summary: string;
   days: number;
+  example?: boolean;
   updatedAt: number;
 }
 

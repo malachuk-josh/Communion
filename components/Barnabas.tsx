@@ -885,6 +885,7 @@ export default function Barnabas() {
                   <strong>{d.title}</strong>
                   {d.summary && <span className="bn-dev-sum">{d.summary}</span>}
                   <small>
+                    {d.example && <span className="bn-example">{t("barnabas.example")}</span>}
                     {t(d.days === 1 ? "barnabas.dayCount" : "barnabas.daysCount", {
                       n: String(d.days),
                     })}
@@ -918,6 +919,7 @@ export default function Barnabas() {
                 <strong>{s.title}</strong>
                 {s.bigIdea && <span className="bn-dev-sum">{s.bigIdea}</span>}
                 <small>
+                  {s.example && <span className="bn-example">{t("barnabas.example")}</span>}
                   <span className={`bn-status bn-status-${s.status}`}>
                     {t(`barnabas.status.${s.status}`)}
                   </span>

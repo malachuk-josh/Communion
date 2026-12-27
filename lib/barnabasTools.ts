@@ -242,7 +242,7 @@ const int = (v: unknown): number | undefined =>
   Number.isInteger(v) ? (v as number) : undefined;
 
 /** One day as it will be kept, with the passage written from the app's text. */
-async function dayFrom(
+export async function dayFrom(
   raw: unknown,
   lang: ScriptureLang,
   notes: string[],
@@ -306,7 +306,7 @@ async function passageFrom(
   return { ref: read.ref, text: quoteOf(read), translation: read.translation };
 }
 
-async function passagesFrom(raw: unknown, lang: ScriptureLang, notes: string[]): Promise<PassageRef[]> {
+export async function passagesFrom(raw: unknown, lang: ScriptureLang, notes: string[]): Promise<PassageRef[]> {
   const out: PassageRef[] = [];
   for (const p of Array.isArray(raw) ? raw.slice(0, S.passages) : []) {
     const got = await passageFrom(p, lang, notes);
@@ -316,7 +316,7 @@ async function passagesFrom(raw: unknown, lang: ScriptureLang, notes: string[]):
 }
 
 /** One outline point as it will be kept, with its verse written from the app's text. */
-async function pointFrom(
+export async function pointFrom(
   raw: unknown,
   lang: ScriptureLang,
   notes: string[],

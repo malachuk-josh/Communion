@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { useI18n } from "@/lib/i18n";
-import { useReading } from "@/lib/reading";
+import { PRESS_STUDY, useReading } from "@/lib/reading";
 import { jumpToTop, scrollsSideways } from "@/lib/scroller";
 import { getBook } from "@/lib/bible";
 import AuthControls from "@/components/AuthControls";
@@ -322,11 +322,22 @@ export default function Nav() {
 
   const pressStudy = () => {
     if (!study && signInNeeded(account)) {
+      // the navigator would sit over the question
+      setPanelOpen(false);
       setAskSignIn(true);
       return;
     }
     toggleStudy();
   };
+  // The Word's navigator carries the same switch in its header. It asks here,
+  // so the rule about who may study is kept in one place.
+  const pressStudyRef = useRef(pressStudy);
+  pressStudyRef.current = pressStudy;
+  useEffect(() => {
+    const press = () => pressStudyRef.current();
+    window.addEventListener(PRESS_STUDY, press);
+    return () => window.removeEventListener(PRESS_STUDY, press);
+  }, []);
 
   const positionBook = position ? getBook(position.bookNr) : undefined;
   const bookName = positionBook

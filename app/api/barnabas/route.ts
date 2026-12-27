@@ -1,3 +1,4 @@
+import { seedExamples } from "@/lib/barnabasExamples";
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { getUserId } from "@/lib/auth";
@@ -110,6 +111,8 @@ export async function GET(req: Request) {
   if (!(await hasBarnabas(userId))) {
     return NextResponse.json({ on: false } satisfies BarnabasStatus);
   }
+  // the reference devotional and sermons, the first time the owner looks
+  await seedExamples(userId!).catch((err) => console.error("barnabas examples:", err));
   const [set, left, conv, memory, devotionals, sermons] = await Promise.all([
     resolvedBarnabas(),
     turnsLeft(userId!),

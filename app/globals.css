@@ -10890,3 +10890,21 @@ select.bn-status {
   padding-top: 14px;
   border-top: 1px solid var(--glass-border);
 }
+
+/* a reference piece the app put in the Journal (lib/barnabasExamples) */
+.bn-example {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* the study star in the navigator's header, sized for its smaller button */
+.sp-icon-btn.study-toggle {
+  font-size: 18px;
+}

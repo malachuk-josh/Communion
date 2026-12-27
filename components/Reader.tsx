@@ -56,7 +56,7 @@ import {
   scrollerTop,
   viewportH,
 } from "@/lib/scroller";
-import { STUDY_WILL_CHANGE, useReading } from "@/lib/reading";
+import { PRESS_STUDY, STUDY_WILL_CHANGE, useReading } from "@/lib/reading";
 import {
   RED_LETTER_CHANGED,
   fetchRedLetter,
@@ -4376,6 +4376,20 @@ export default function Reader({
                   the passage and study mode — but the reader who wants it is
                   the one reading in bed, and they should not have to leave the
                   chapter to reach it. */}
+              {/* Study mode, the same star the header carries: the navigator
+                  covers that one on a phone, and this is where a reader is
+                  looking when they decide they want the tools. */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={study}
+                className={`sp-icon-btn study-toggle${study ? " on" : ""}`}
+                onClick={() => window.dispatchEvent(new Event(PRESS_STUDY))}
+                aria-label={t("reader.study")}
+                title={t("reader.study")}
+              >
+                <StudyStar />
+              </button>
               <ThemeToggle className="sp-icon-btn" />
               {/* the same menu the header carries, opened from inside the
                   navigator — the one place on this tab a reader looks for it */}

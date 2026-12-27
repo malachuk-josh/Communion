@@ -128,7 +128,7 @@ const dictionaries = {
     "wall.takeDown": "Take {ref} down",
     "wall.hungBy": "Hung by {name}",
     "wall.mineEmpty": "Nothing on your wall yet. Keep a verse anywhere in Communion, then hang it here to have it in front of you.",
-    "wall.mineLead": "The verses you want in front of you, and what you are praying about.",
+    "wall.mineLead": "What you are praying about, and the verses you want in front of you.",
     "wall.signIn":
       "Your wall and your prayer list are kept with your account, so they are there on every device. Sign in to start them.",
     "prayer.title": "Prayer",
@@ -1146,6 +1146,7 @@ const dictionaries = {
     "barnabas.voice.unavailable": "Listening isn't available right now. You can still type.",
     "barnabas.voice.fellBack": "Hands-free listening isn't available right now, so your device is listening instead. Tap the microphone when you're done.",
     "barnabas.voice.sentence": "His voice didn't load for one sentence. The words are on the screen.",
+    "barnabas.example": "Example",
     "common.done": "Done",
     "common.close": "Close",
     "common.notNow": "Not now",
@@ -1326,7 +1327,7 @@ const dictionaries = {
     "wall.hungBy": "Colgada por {name}",
     "wall.mineEmpty": "Todavía no hay nada en tu pared. Guarda un versículo en cualquier parte de Communion y cuélgalo aquí para tenerlo delante.",
     "wall.mineLead":
-      "Los versículos que quieres tener delante, y aquello por lo que estás orando.",
+      "Aquello por lo que estás orando, y los versículos que quieres tener delante.",
     "wall.signIn":
       "Tu pared y tu lista de oración se guardan con tu cuenta, así están en todos tus dispositivos. Inicia sesión para empezarlas.",
     "prayer.title": "Oración",
@@ -2346,6 +2347,7 @@ const dictionaries = {
     "barnabas.voice.unavailable": "La escucha no está disponible ahora. Todavía puedes escribir.",
     "barnabas.voice.fellBack": "La escucha manos libres no está disponible ahora, así que tu dispositivo está escuchando. Toca el micrófono cuando termines.",
     "barnabas.voice.sentence": "Su voz no cargó en una frase. Las palabras están en la pantalla.",
+    "barnabas.example": "Ejemplo",
     "common.done": "Listo",
     "common.close": "Cerrar",
     "common.notNow": "Ahora no",
