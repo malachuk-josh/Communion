@@ -40,6 +40,10 @@ export default function Welcome() {
     // The page a shared link opens (app/get) is a welcome of its own, with
     // one thing to do; the tour can wait for the app, where it belongs.
     if (pathname?.startsWith("/get")) return;
+    // Nor does it stand in front of something a person was sent: a shared
+    // devotional, sermon, verse or collection opens as itself. The tour is
+    // still owed, and is given when they step from there into the app.
+    if (pathname?.startsWith("/shared")) return;
     try {
       if (readLocal(WELCOMED_KEY) === "1") return;
     } catch {
