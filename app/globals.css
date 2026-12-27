@@ -10782,3 +10782,111 @@ select.bn-status {
 .bn-set-foot {
   margin-top: 18px !important;
 }
+
+/* ---- Barnabas: speaking with him ------------------------------------------ */
+.bn-mic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: none;
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.bn-mic.on {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--bg-0);
+  animation: bn-mic-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes bn-mic-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--gold) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-mic.on {
+    animation: none;
+  }
+}
+
+.bn-live {
+  margin-bottom: 10px;
+}
+
+.bn-live-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+}
+
+.bn-live-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.bn-live-dot.speaking {
+  background: var(--ink-dim);
+}
+
+.bn-hush {
+  margin-left: auto;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  padding: 0;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.bn-heard {
+  margin: 6px 0 0;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.bn-voice-note {
+  margin: 6px 0 0;
+}
+
+.bn-hands {
+  min-height: 0;
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--ink-dim);
+}
+
+.bn-hands small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+}
+
+.bn-set-ready {
+  margin: 4px 0 18px !important;
+}
+
+.bn-set-switch-after {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-border);
+}

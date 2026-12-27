@@ -29,7 +29,7 @@ import { BARNABAS_SYSTEM, CRISIS_NOTE, detectCrisis, readerContext } from "@/lib
 import { TOOLS, runTool, toolLabel } from "@/lib/barnabasTools";
 import type { BarnabasStatus, ShownTurn } from "@/lib/barnabasTypes";
 import { resolvedBarnabas, toneNote, webTools, type ResolvedBarnabas } from "@/lib/barnabasSettings";
-import { voice } from "@/lib/barnabasVoice";
+import { MAX_SENTENCE, SentenceChunker, listening, signSay, voice } from "@/lib/barnabasVoice";
 import { db, keys } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -53,25 +53,40 @@ const MAX_TOKENS = 32000;
  */
 const BINDING_BETA = "thinking-binding-controls-2026-08-01";
 const BINDING_ERROR = /block_binding|thinking-binding|prefix_mismatch/i;
+const QUICK_ERROR = /between_tools|thinking\.type/i;
 let binding = true;
+/*
+ * A spoken turn goes to the voice model with the least thinking it allows,
+ * so his first words come fast: on Claude Sonnet 5.5 that is `between_tools`
+ * (no extended thinking), as in the Barnabas app. Typed turns keep the main
+ * model with adaptive thinking. Changing models inside one conversation is
+ * fine: thinking blocks go back unchanged and the API drops any a model
+ * cannot read. Turned off, like the option above, if the API ever refuses it.
+ */
+let quick = true;
 
 function params(
   ai: ResolvedBarnabas,
   context: string,
-  messages: Param[]
+  messages: Param[],
+  spoken: boolean
 ): Beta.MessageCreateParamsStreaming {
   const tone = toneNote(ai.tone);
+  const model = spoken ? ai.voiceModel : ai.model;
+  const light = spoken && quick && model.startsWith("claude-sonnet-5-5");
   return {
-    model: ai.model,
+    model,
     max_tokens: MAX_TOKENS,
     stream: true,
-    thinking: binding
-      ? { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } }
-      : { type: "adaptive" },
-    output_config: { effort: ai.effort },
+    thinking: light
+      ? ({ type: "between_tools" } as unknown as Beta.BetaThinkingConfigParam)
+      : binding
+        ? { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } }
+        : { type: "adaptive" },
+    output_config: { effort: spoken ? ai.voiceEffort : ai.effort },
     // the growing conversation, after the two breakpoints in the system blocks
     cache_control: { type: "ephemeral" },
-    tools: [...TOOLS, ...webTools(ai.model, ai)] as unknown as Beta.BetaToolUnion[],
+    tools: [...TOOLS, ...webTools(model, ai)] as unknown as Beta.BetaToolUnion[],
     system: [
       // the same for everyone: cached across every reader
       { type: "text", text: BARNABAS_SYSTEM, cache_control: { type: "ephemeral" } },
@@ -81,7 +96,7 @@ function params(
       { type: "text", text: context, cache_control: { type: "ephemeral" } },
     ],
     messages,
-    ...(binding ? { betas: [BINDING_BETA] } : {}),
+    ...(binding && !light ? { betas: [BINDING_BETA] } : {}),
   };
 }
 
@@ -95,7 +110,8 @@ export async function GET(req: Request) {
   if (!(await hasBarnabas(userId))) {
     return NextResponse.json({ on: false } satisfies BarnabasStatus);
   }
-  const [left, conv, memory, devotionals, sermons] = await Promise.all([
+  const [set, left, conv, memory, devotionals, sermons] = await Promise.all([
+    resolvedBarnabas(),
     turnsLeft(userId!),
     readConversation(userId!),
     readMemory(userId!),
@@ -110,7 +126,9 @@ export async function GET(req: Request) {
     devotionals: devotionals.length,
     sermons: sermons.length,
     memory,
-    voice: voice.configured() && (await resolvedBarnabas()).voice,
+    voice: voice.configured() && set.voice,
+    ...(set.talk ? { listen: listening.configured() ? ("cloud" as const) : ("device" as const) } : {}),
+    fillers: voice.configured() && set.voice && set.fillers,
     talk: conv?.id,
     turns: conv?.shown ?? [],
   } satisfies BarnabasStatus);
@@ -136,6 +154,10 @@ interface TurnBody {
   fresh?: boolean;
   /** the devotional or sermon they opened him from, if any */
   devotional?: string;
+  /** they said this aloud, and will hear the reply */
+  spoken?: boolean;
+  /** they cut his last reply short: the last sentence of it they heard */
+  heard?: string;
 }
 
 /**
@@ -162,6 +184,9 @@ export async function POST(req: Request) {
   }
   const lang = body?.lang === "es" ? "es" : "en";
   const ai = await resolvedBarnabas();
+  const spokenTurn = body?.spoken === true && ai.talk;
+  // said aloud as it is written, when the owner lets him be heard
+  const aloud = spokenTurn && ai.voice;
 
   let conv = body?.fresh ? null : await readConversation(userId);
   if (conv && !roomLeft(conv)) {
@@ -209,6 +234,21 @@ export async function POST(req: Request) {
       text: `[From the app: they opened you from their sermon "${sermon.title}" (id ${sermon.id}, ${sermon.status}). What they say next is probably about it; read it with read_sermon before changing it.]`,
     });
   }
+  if (spokenTurn) {
+    blocks.push({
+      type: "text",
+      text: `[From the app: they said this aloud${aloud ? " and will hear your reply read to them" : ""}. Answer as under "When you are heard".]`,
+    });
+  }
+  if (typeof body?.heard === "string" && ai.talk) {
+    const heard = body.heard.replace(/\s+/g, " ").trim().slice(0, 300);
+    blocks.push({
+      type: "text",
+      text: heard
+        ? `[From the app: they interrupted your last reply while it was being read to them. The last of it they heard was: "${heard.replace(/"/g, "'")}" They did not hear what came after.]`
+        : "[From the app: they interrupted your last reply before hearing any of it.]",
+    });
+  }
   blocks.push({ type: "text", text: said });
 
   const working: Param[] = [...(conv.messages as Param[]), { role: "user", content: blocks }];
@@ -227,6 +267,18 @@ export async function POST(req: Request) {
         }
       };
       let spoken = "";
+      // his sentences as they finish, each signed for this reader so the
+      // page can ask for it in his voice
+      const chunker = aloud ? new SentenceChunker() : null;
+      const sayAloud = (sentences: string[]) => {
+        for (const sentence of sentences) {
+          const text = sentence.slice(0, MAX_SENTENCE);
+          send({
+            say: text,
+            ...(voice.configured() ? { sig: signSay(userId, talk.lang, text) } : {}),
+          });
+        }
+      };
       const links: NonNullable<ShownTurn["links"]> = [];
       let reached = false;
       try {
@@ -235,7 +287,7 @@ export async function POST(req: Request) {
           let message: Beta.BetaMessage;
           let piece = "";
           const ask = async () => {
-            const stream = client.beta.messages.stream(params(ai, talk.context, working), {
+            const stream = client.beta.messages.stream(params(ai, talk.context, working, spokenTurn), {
               signal: req.signal,
             });
             stream.on("text", (delta) => {
@@ -243,6 +295,7 @@ export async function POST(req: Request) {
               if (!piece && spoken) send({ t: "\n\n" });
               piece += delta;
               send({ t: delta });
+              if (chunker) sayAloud(chunker.push(delta));
             });
             stream.on("streamEvent", (event) => {
               // as soon as he reaches for a tool, before its input is written
@@ -271,17 +324,31 @@ export async function POST(req: Request) {
             // it once more the plain way. When the refusal names the option,
             // this server stops sending it; otherwise it is only this once.
             const refused =
-              err instanceof Anthropic.APIError && err.status === 400 && binding && !piece;
+              err instanceof Anthropic.APIError &&
+              err.status === 400 &&
+              (binding || (spokenTurn && quick)) &&
+              !piece;
             if (!refused) throw err;
-            const named = BINDING_ERROR.test((err as Error)?.message ?? "");
-            console.error("barnabas: refused with thinking binding; sending without it", named);
+            const said400 = (err as Error)?.message ?? "";
+            const named = BINDING_ERROR.test(said400);
+            const namedQuick = QUICK_ERROR.test(said400);
+            console.error(
+              "barnabas: refused with a newer thinking option; sending without it",
+              named,
+              namedQuick
+            );
+            const was = { binding, quick };
             binding = false;
+            quick = false;
             try {
               message = await ask();
             } finally {
-              binding = !named;
+              binding = was.binding && !named;
+              quick = was.quick && !namedQuick;
             }
           }
+          // the end of what he said before a lookup is the end of a sentence
+          if (chunker) sayAloud(chunker.flush());
           reached = true;
           const u = message.usage;
           used.input += u.input_tokens ?? 0;

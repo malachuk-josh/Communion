@@ -4,13 +4,14 @@ import { isOwner, sameOrigin } from "@/lib/admin";
 import { barnabasConfigured } from "@/lib/barnabas";
 import type { BarnabasSettingsChange } from "@/lib/barnabasChoices";
 import { barnabasSettingsView, saveBarnabasSettings } from "@/lib/barnabasSettings";
-import { voice } from "@/lib/barnabasVoice";
+import { listening, voice } from "@/lib/barnabasVoice";
 
 export const dynamic = "force-dynamic";
 
 const ready = () => ({
   anthropic: barnabasConfigured(),
   elevenLabs: voice.configured(),
+  deepgram: listening.configured(),
   voiceId: voice.id(),
 });
 const gone = () => NextResponse.json({ error: "Not found" }, { status: 404 });

@@ -7,7 +7,9 @@ import { api } from "@/lib/client";
 import { useI18n } from "@/lib/i18n";
 import {
   EFFORT_CHOICES,
+  MAX_PAUSE_MS,
   MAX_WEB_DOMAINS,
+  MIN_PAUSE_MS,
   MODEL_CHOICES,
   toneLabel,
   type BarnabasSettingsChange,
@@ -42,6 +44,11 @@ export default function BarnabasSettings({
   const [voiceOn, setVoiceOn] = useState(true);
   const [stability, setStability] = useState<number | null>(null);
   const [style, setStyle] = useState<number | null>(null);
+  const [talkOn, setTalkOn] = useState(true);
+  const [voiceModel, setVoiceModel] = useState<string | null>(null);
+  const [voiceEffort, setVoiceEffort] = useState<string | null>(null);
+  const [pause, setPause] = useState<number | null>(null);
+  const [fillers, setFillers] = useState(true);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState("");
@@ -58,6 +65,11 @@ export default function BarnabasSettings({
     setVoiceOn(v.voice);
     setStability(v.chosen.voiceStability ? v.voiceStability : null);
     setStyle(v.chosen.voiceStyle ? v.voiceStyle : null);
+    setTalkOn(v.talk);
+    setVoiceModel(v.chosen.voiceModel ? v.voiceModel : null);
+    setVoiceEffort(v.chosen.voiceEffort ? v.voiceEffort : null);
+    setPause(v.chosen.pauseMs ? v.pauseMs : null);
+    setFillers(v.fillers);
     setDirty(false);
   };
 
@@ -121,6 +133,11 @@ export default function BarnabasSettings({
       voice: voiceOn,
       voiceStability: stability,
       voiceStyle: style,
+      talk: talkOn,
+      voiceModel,
+      voiceEffort,
+      pauseMs: pause,
+      fillers,
     };
     try {
       show(await api<BarnabasSettingsView>("/api/admin/barnabas/settings", { method: "POST", body: change }));
@@ -221,7 +238,7 @@ export default function BarnabasSettings({
       <div className="glass card">
         <div className="set-field">
           <label htmlFor="bn-model" className="bn-set-label">
-            Model
+            Model for typed messages
           </label>
           <select
             id="bn-model"
@@ -243,7 +260,7 @@ export default function BarnabasSettings({
         </div>
         <div className="set-field">
           <label htmlFor="bn-effort" className="bn-set-label">
-            Thinking
+            Thinking on typed messages
           </label>
           <select
             id="bn-effort"
@@ -262,6 +279,125 @@ export default function BarnabasSettings({
             {EFFORT_CHOICES.find((x) => x.id === (effort ?? d.effort))?.note}
           </small>
         </div>
+      </div>
+
+      <h2 className="bn-set-head">Speaking with him</h2>
+      <div className="glass card">
+        <label className="set-switch bn-set-switch">
+          <span>
+            Let readers speak to him
+            <br />
+            <small className="cal-hint">
+              A microphone beside the message box. What they say is turned into words, and he
+              answers aloud.
+            </small>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={talkOn}
+            onChange={(e) => touch(setTalkOn)(e.target.checked)}
+          />
+        </label>
+        <p className="cal-hint bn-set-ready">
+          {view.ready.deepgram
+            ? "Live listening is set up: readers can talk hands-free and interrupt him."
+            : "This deployment has no DEEPGRAM_API_KEY, so each reader's own device does the listening, one tap a turn, where the browser can (not in an iPhone home-screen app). Add the key in Vercel and redeploy for hands-free listening everywhere."}
+        </p>
+        <div className="set-field">
+          <label htmlFor="bn-voice-model" className="bn-set-label">
+            Model for spoken messages
+          </label>
+          <select
+            id="bn-voice-model"
+            className="bn-set-select"
+            value={voiceModel ?? ""}
+            onChange={(e) => touch(setVoiceModel)(e.target.value || null)}
+          >
+            <option value="">Default ({modelLabel(d.voiceModel)})</option>
+            {MODEL_CHOICES.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+          <small className="cal-hint">
+            A quicker model here means less of a wait before he starts to speak.
+          </small>
+        </div>
+        <div className="set-field">
+          <label htmlFor="bn-voice-effort" className="bn-set-label">
+            Thinking on spoken messages
+          </label>
+          <select
+            id="bn-voice-effort"
+            className="bn-set-select"
+            value={voiceEffort ?? ""}
+            onChange={(e) => touch(setVoiceEffort)(e.target.value || null)}
+          >
+            <option value="">Default ({effortLabel(d.voiceEffort)})</option>
+            {EFFORT_CHOICES.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.label}
+              </option>
+            ))}
+          </select>
+          <small className="cal-hint">
+            {EFFORT_CHOICES.find((x) => x.id === (voiceEffort ?? d.voiceEffort))?.note}
+          </small>
+        </div>
+        <div className="set-field">
+          <label htmlFor="bn-pause" className="bn-set-label">
+            Wait before answering: {((pause ?? d.pauseMs) / 1000).toFixed(2)} s
+            {pause === null && <small> (default)</small>}
+          </label>
+          <input
+            id="bn-pause"
+            className="bn-set-range"
+            type="range"
+            min={MIN_PAUSE_MS}
+            max={MAX_PAUSE_MS}
+            step={50}
+            value={pause ?? d.pauseMs}
+            onChange={(e) => touch(setPause)(Number(e.target.value))}
+          />
+          <div className="bn-set-ends">
+            <span>Quick</span>
+            <span>Patient</span>
+          </div>
+          <small className="cal-hint">
+            How long a pause ends a reader&rsquo;s turn. Short feels quick; long is kinder to slow
+            speakers. Used by live listening.
+            {pause !== null && (
+              <>
+                {" "}
+                <button
+                  type="button"
+                  className="passage-link bn-set-reset"
+                  onClick={() => touch(setPause)(null)}
+                >
+                  Use the default ({(d.pauseMs / 1000).toFixed(2)} s)
+                </button>
+              </>
+            )}
+          </small>
+        </div>
+        <label className="set-switch bn-set-switch bn-set-switch-after">
+          <span>
+            Small sounds while he thinks
+            <br />
+            <small className="cal-hint">
+              A short &ldquo;Mm.&rdquo; or &ldquo;Let me think.&rdquo; in his voice if his first
+              words are not back almost at once, so there is no dead air.
+            </small>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={fillers}
+            onChange={(e) => touch(setFillers)(e.target.checked)}
+          />
+        </label>
       </div>
 
       <h2 className="bn-set-head">His tone</h2>
@@ -352,8 +488,8 @@ export default function BarnabasSettings({
                 Let readers hear his replies
                 <br />
                 <small className="cal-hint">
-                  A Listen button under each reply, in his own voice. Each listen spends
-                  ElevenLabs credit.
+                  Spoken replies when they talk to him, and a Listen button under each typed
+                  reply, in his own voice. Every sentence spends ElevenLabs credit.
                 </small>
               </span>
               <input

@@ -214,6 +214,12 @@ const PATHS = {
   // a story played, paused, and stepped through
   play: ["M7.5 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"],
   pause: ["M8 5v14", "M16 5v14"],
+  mic: [
+    "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z",
+    "M5.5 11.5a6.5 6.5 0 0 0 13 0",
+    "M12 18v3",
+    "M9 21h6",
+  ],
   prev: ["M15 5.5L8.5 12l6.5 6.5"],
   next: ["M9 5.5l6.5 6.5L9 18.5"],
   // the buttons a phone's browser uses, drawn as the phone draws them, for

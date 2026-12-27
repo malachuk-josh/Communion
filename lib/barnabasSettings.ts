@@ -7,9 +7,14 @@ import { db } from "@/lib/db";
 import {
   DEFAULT_EFFORT,
   DEFAULT_MODEL,
+  DEFAULT_PAUSE_MS,
   DEFAULT_STABILITY,
   DEFAULT_STYLE,
   DEFAULT_TONE,
+  DEFAULT_VOICE_EFFORT,
+  DEFAULT_VOICE_MODEL,
+  MAX_PAUSE_MS,
+  MIN_PAUSE_MS,
   EFFORT_CHOICES,
   HOST_RE,
   MAX_WEB_DOMAINS,
@@ -32,6 +37,13 @@ interface Stored {
   voice?: boolean;
   voiceStability?: number;
   voiceStyle?: number;
+  /** only ever stored as false: speaking to him is on unless it is turned off */
+  talk?: boolean;
+  voiceModel?: ModelId;
+  voiceEffort?: Effort;
+  pauseMs?: number;
+  /** only ever stored as false */
+  fillers?: boolean;
   updatedAt?: number;
 }
 
@@ -65,6 +77,9 @@ function deploymentDefaults() {
     tone: DEFAULT_TONE,
     voiceStability: unit(process.env.ELEVENLABS_STABILITY) ?? DEFAULT_STABILITY,
     voiceStyle: unit(process.env.ELEVENLABS_STYLE) ?? DEFAULT_STYLE,
+    voiceModel: process.env.BARNABAS_VOICE_MODEL?.trim() || DEFAULT_VOICE_MODEL,
+    voiceEffort: DEFAULT_VOICE_EFFORT as string,
+    pauseMs: DEFAULT_PAUSE_MS,
   };
 }
 
@@ -77,6 +92,11 @@ export interface ResolvedBarnabas {
   voice: boolean;
   voiceStability: number;
   voiceStyle: number;
+  talk: boolean;
+  voiceModel: string;
+  voiceEffort: Effort;
+  pauseMs: number;
+  fillers: boolean;
 }
 
 /** What he runs on for the next reply. */
@@ -92,6 +112,11 @@ export async function resolvedBarnabas(): Promise<ResolvedBarnabas> {
     voice: s.voice !== false,
     voiceStability: s.voiceStability ?? d.voiceStability,
     voiceStyle: s.voiceStyle ?? d.voiceStyle,
+    talk: s.talk !== false,
+    voiceModel: s.voiceModel ?? d.voiceModel,
+    voiceEffort: s.voiceEffort ?? DEFAULT_VOICE_EFFORT,
+    pauseMs: s.pauseMs ?? d.pauseMs,
+    fillers: s.fillers !== false,
   };
 }
 
@@ -108,6 +133,9 @@ export async function barnabasSettingsView(
       tone: s.tone !== undefined,
       voiceStability: s.voiceStability !== undefined,
       voiceStyle: s.voiceStyle !== undefined,
+      voiceModel: !!s.voiceModel,
+      voiceEffort: !!s.voiceEffort,
+      pauseMs: s.pauseMs !== undefined,
     },
     defaults: deploymentDefaults(),
     ready,
@@ -135,6 +163,40 @@ export async function saveBarnabasSettings(next: BarnabasSettingsChange): Promis
       if (!effort) return "That is not one of his thinking levels.";
       value.effort = effort;
     }
+  }
+  if (next.voiceModel !== undefined) {
+    if (next.voiceModel === null || next.voiceModel === "") delete value.voiceModel;
+    else {
+      const model = MODEL_CHOICES.find((m) => m.id === next.voiceModel)?.id;
+      if (!model) return "That is not one of his models.";
+      value.voiceModel = model;
+    }
+  }
+  if (next.voiceEffort !== undefined) {
+    if (next.voiceEffort === null || next.voiceEffort === "") delete value.voiceEffort;
+    else {
+      const effort = EFFORT_CHOICES.find((e) => e.id === next.voiceEffort)?.id;
+      if (!effort) return "That is not one of his thinking levels.";
+      value.voiceEffort = effort;
+    }
+  }
+  if (next.pauseMs !== undefined) {
+    if (next.pauseMs === null) delete value.pauseMs;
+    else {
+      const ms = Number(next.pauseMs);
+      if (!Number.isFinite(ms) || ms < MIN_PAUSE_MS || ms > MAX_PAUSE_MS) {
+        return `The wait is between ${MIN_PAUSE_MS} and ${MAX_PAUSE_MS} milliseconds.`;
+      }
+      value.pauseMs = Math.round(ms);
+    }
+  }
+  if (next.talk !== undefined) {
+    if (next.talk) delete value.talk;
+    else value.talk = false;
+  }
+  if (next.fillers !== undefined) {
+    if (next.fillers) delete value.fillers;
+    else value.fillers = false;
   }
   for (const field of ["tone", "voiceStability", "voiceStyle"] as const) {
     const given = next[field];

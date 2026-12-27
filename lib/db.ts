@@ -233,6 +233,8 @@ export const keys = {
   // what he remembers, the devotionals they have built, and a day's tally
   barnabasUsers: "barnabas:users",
   barnabasDay: (day: string) => `barnabas:day:${day}`,
+  // one of his short thinking sounds, already spoken: { v: base64 mp3 }
+  barnabasFiller: (hash: string) => `barnabas:filler:${hash}`,
   userBarnabas: (userId: string) => `user:${userId}:barnabas`,
   userDevotionals: (userId: string) => `user:${userId}:devotionals`,
   userSermons: (userId: string) => `user:${userId}:sermons`,

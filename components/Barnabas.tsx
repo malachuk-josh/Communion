@@ -5,6 +5,23 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { api, guestId } from "@/lib/client";
+import { readLocal, writeLocal } from "@/lib/storage";
+import {
+  CloudListener,
+  CloudSpeaker,
+  DeviceListener,
+  DeviceSpeaker,
+  ListenFailure,
+  chime,
+  deviceListeningAvailable,
+  deviceVoiceAvailable,
+  releaseMic,
+  unlockChimes,
+  type ListenError,
+  type Listener,
+  type ListenerEvents,
+  type Speaker,
+} from "@/lib/barnabasTalk";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { getBook } from "@/lib/bible";
 import type {
@@ -37,6 +54,30 @@ const STARTERS: MessageKey[] = [
   "barnabas.start4",
 ];
 
+const HEARING: Record<ListenError, MessageKey> = {
+  blocked: "barnabas.voice.blocked",
+  unheard: "barnabas.voice.unheard",
+  lost: "barnabas.voice.lost",
+  limit: "barnabas.voice.limit",
+  unavailable: "barnabas.voice.unavailable",
+};
+
+/** How many thinking sounds he has in each language (lib/barnabasVoice FILLERS). */
+const FILLER_COUNT = { en: 7, es: 5 };
+/** Wait this long before a thinking sound; if his words come sooner, skip it. */
+const FILLER_DELAY_MS = 250;
+/** Hands-free: let the microphone go after this long with nothing said. */
+const QUIET_MS = 3 * 60 * 1000;
+const HANDS_FREE = "communion.barnabas.handsFree";
+
+interface SayOptions {
+  fresh?: boolean;
+  /** said aloud, and to be answered aloud */
+  spoken?: boolean;
+  /** they cut his last reply short: the last of it they heard */
+  heard?: string;
+}
+
 const REASONS: Record<string, MessageKey> = {
   busy: "barnabas.busy",
   "not-ready": "barnabas.notReady",
@@ -65,6 +106,27 @@ export default function Barnabas() {
   const [full, setFull] = useState(false);
   const endRef = useRef<HTMLDivElement | null>(null);
   const aboutSent = useRef(false);
+  // ---- speaking with him ----
+  const speaker = useRef<Speaker | null>(null);
+  const listener = useRef<Listener | null>(null);
+  const [canTalk, setCanTalk] = useState(false);
+  const [micOn, setMicOn] = useState(false);
+  /** his voice is sounding now */
+  const [aloud, setAloud] = useState(false);
+  const [interim, setInterim] = useState("");
+  const [handsFree, setHandsFree] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<MessageKey | null>(null);
+  const busyRef = useRef(false);
+  /** the reply now being written is one that is being read aloud */
+  const aloudTurn = useRef(false);
+  /** they interrupted: say no more of the reply now being written */
+  const cutOff = useRef(false);
+  const pendingHeard = useRef<string | null>(null);
+  /** said while he was still answering: sent as soon as he is done */
+  const queued = useRef<string | null>(null);
+  const pushBuffer = useRef<string[]>([]);
+  const lastFiller = useRef(-1);
+  const quiet = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const loadDevotionals = useCallback(() => {
     api<{ devotionals: DevotionalCard[] }>("/api/barnabas/devotionals")
@@ -124,10 +186,94 @@ export default function Barnabas() {
     if (turns.length > 0) endRef.current?.scrollIntoView({ block: "end" });
   }, [turns]);
 
-  const say = async (text: string, fresh = false) => {
+  const cloud = status?.listen === "cloud";
+
+  // What they can speak with: the listening service, or this device's own.
+  useEffect(() => {
+    setCanTalk(
+      status?.listen === "cloud" || (status?.listen === "device" && deviceListeningAvailable())
+    );
+    setHandsFree(status?.listen === "cloud" && readLocal(HANDS_FREE) === "1");
+  }, [status?.listen]);
+
+  // One voice for his spoken replies: his own when it is set up, the
+  // device's otherwise.
+  useEffect(() => {
+    if (!status?.listen) return;
+    const opts = {
+      lang,
+      onStart: () => setAloud(true),
+      onIdle: () => setAloud(false),
+      onError: () => setVoiceNote("barnabas.voice.sentence"),
+    };
+    const made: Speaker | null = status.voice
+      ? new CloudSpeaker(opts)
+      : deviceVoiceAvailable()
+        ? new DeviceSpeaker(opts)
+        : null;
+    speaker.current = made;
+    // have the thinking sounds ready, so the first one plays at once
+    if (status.fillers) made?.warmFillers?.(FILLER_COUNT[lang]);
+    return () => {
+      made?.stop();
+      if (speaker.current === made) speaker.current = null;
+    };
+  }, [status?.listen, status?.voice, status?.fillers, lang]);
+
+  // Leaving Barnabas lets the microphone go.
+  useEffect(
+    () => () => {
+      if (quiet.current) clearTimeout(quiet.current);
+      listener.current?.close();
+      listener.current = null;
+      releaseMic();
+    },
+    []
+  );
+
+  /** Stop him mid-reply, and remember how far they heard. */
+  const interrupt = () => {
+    const sp = speaker.current;
+    if ((busyRef.current && aloudTurn.current) || sp?.busy()) {
+      cutOff.current = true;
+      pendingHeard.current = sp?.lastHeard ?? "";
+    }
+    sp?.stop();
+  };
+
+  const stopListening = () => {
+    if (quiet.current) clearTimeout(quiet.current);
+    if (!listener.current) return;
+    listener.current.close();
+    listener.current = null;
+    setMicOn(false);
+    setInterim("");
+    chime("off");
+  };
+
+  /** Hands-free: an open microphone nobody is speaking into is closed. */
+  const stayAwake = () => {
+    if (quiet.current) clearTimeout(quiet.current);
+    quiet.current = setTimeout(() => {
+      if (busyRef.current || speaker.current?.busy()) return stayAwake();
+      stopListening();
+    }, QUIET_MS);
+  };
+
+  const say = async (text: string, opts: SayOptions = {}) => {
+    const { fresh = false, spoken = false } = opts;
     const said = text.trim();
-    if (!said || busy || !status?.on) return;
+    if (!said || busyRef.current || !status?.on) return;
     hush();
+    // a typed turn is answered on the screen: whatever he was saying stops
+    if (!spoken) interrupt();
+    const heard = opts.heard ?? pendingHeard.current ?? undefined;
+    pendingHeard.current = null;
+    cutOff.current = false;
+    aloudTurn.current = spoken;
+    if (speaker.current) speaker.current.lastHeard = "";
+    setVoiceNote(null);
+    busyRef.current = true;
     setBusy(true);
     setDraft("");
     const before = fresh ? [] : turns;
@@ -144,12 +290,27 @@ export default function Barnabas() {
         )
       );
     const failed = (note: MessageKey) => {
-      // put their words back so nothing typed is lost
+      // put their words back so nothing said is lost
       setTurns(before);
       setDraft(said);
       setStatus((s) => (s ? { ...s } : s));
-      window.alert(t(note));
+      // a spoken turn is not answered with a dialog to tap away
+      if (spoken) setVoiceNote(note);
+      else window.alert(t(note));
     };
+    // a short "Mm." in his voice if his first words are not back almost at once
+    let gotText = false;
+    const fillerTimer =
+      spoken && status.fillers && speaker.current?.filler
+        ? setTimeout(() => {
+            if (gotText || cutOff.current) return;
+            const count = FILLER_COUNT[lang];
+            let i = Math.floor(Math.random() * count);
+            if (i === lastFiller.current) i = (i + 1) % count;
+            lastFiller.current = i;
+            speaker.current?.filler?.(i);
+          }, FILLER_DELAY_MS)
+        : null;
     try {
       const res = await fetch("/api/barnabas", {
         method: "POST",
@@ -160,6 +321,8 @@ export default function Barnabas() {
           fresh,
           // only the first thing said after opening him from a devotional
           devotional: about && !aboutSent.current ? about : undefined,
+          ...(spoken ? { spoken: true } : {}),
+          ...(heard !== undefined ? { heard } : {}),
         }),
       });
       if (!res.ok || !res.body) {
@@ -203,6 +366,8 @@ export default function Barnabas() {
           if (!line) continue;
           const msg = JSON.parse(line) as {
             t?: string;
+            say?: string;
+            sig?: string;
             tool?: string;
             label?: string;
             link?: { id: string; title: string };
@@ -213,7 +378,11 @@ export default function Barnabas() {
           };
           if (msg.t) {
             const piece = msg.t;
+            gotText = true;
             update((x) => ({ text: x.text + piece, state: undefined, doing: undefined }));
+          } else if (msg.say) {
+            // a whole sentence of his, ready to be heard
+            if (spoken && !cutOff.current) speaker.current?.speak({ text: msg.say, sig: msg.sig });
           } else if (msg.tool) {
             const doing =
               msg.tool === "read_scripture"
@@ -258,14 +427,142 @@ export default function Barnabas() {
     } catch {
       update({ doing: undefined, state: "failed", note: "barnabas.failed" });
     } finally {
+      if (fillerTimer) clearTimeout(fillerTimer);
+      busyRef.current = false;
       setBusy(false);
     }
+  };
+  const sayRef = useRef(say);
+  sayRef.current = say;
+
+  /** Something they said aloud: sent now, or as soon as he has finished. */
+  const sendSpoken = (text: string) => {
+    if (busyRef.current) {
+      queued.current = queued.current ? `${queued.current} ${text}` : text;
+      return;
+    }
+    void sayRef.current(text, { spoken: true });
+  };
+
+  // what they said while he was still answering
+  useEffect(() => {
+    if (busy || !queued.current) return;
+    const text = queued.current;
+    queued.current = null;
+    void sayRef.current(text, { spoken: true });
+  }, [busy]);
+
+  const startListening = async (continuous: boolean) => {
+    setVoiceNote(null);
+    hush();
+    // both from inside the tap, which is the only time a phone allows sound
+    speaker.current?.unlock();
+    unlockChimes();
+    pushBuffer.current = [];
+    let fellBack = false;
+    let mine: Listener | null = null;
+    const live = () => continuous && !fellBack;
+    const events: ListenerEvents = {
+      onInterim: (words) => {
+        setInterim(words);
+        if (!live()) return;
+        stayAwake();
+        // speaking over him interrupts him (two words, so a cough does not)
+        if (
+          words.split(/\s+/).filter(Boolean).length >= 2 &&
+          (speaker.current?.busy() || (busyRef.current && aloudTurn.current)) &&
+          !cutOff.current
+        ) {
+          interrupt();
+        }
+      },
+      onUtterance: (words) => {
+        if (!live()) {
+          pushBuffer.current.push(words);
+          return;
+        }
+        stayAwake();
+        if (speaker.current?.busy() || busyRef.current) interrupt();
+        sendSpoken(words);
+      },
+      onError: (reason) => setVoiceNote(HEARING[reason]),
+      onClose: () => {
+        if (listener.current !== mine) return;
+        listener.current = null;
+        setMicOn(false);
+        setInterim("");
+        chime("off");
+        const words = pushBuffer.current.join(" ").trim();
+        pushBuffer.current = [];
+        if (words) sendSpoken(words);
+      },
+    };
+    mine = cloud ? new CloudListener(lang, events) : new DeviceListener(lang, events);
+    listener.current = mine;
+    setMicOn(true);
+    try {
+      await mine.start();
+      if (listener.current !== mine) return;
+      chime("on");
+      if (live()) stayAwake();
+    } catch (err) {
+      const stillMine = listener.current === mine;
+      mine.close();
+      if (!stillMine) return;
+      const reason = err instanceof ListenFailure ? err.reason : "unavailable";
+      // the listening service is out of reach: this device's own, a tap a turn
+      if (cloud && reason !== "blocked" && deviceListeningAvailable()) {
+        fellBack = true;
+        mine = new DeviceListener(lang, events);
+        listener.current = mine;
+        try {
+          await mine.start();
+          chime("on");
+          if (continuous) setVoiceNote("barnabas.voice.fellBack");
+          return;
+        } catch {
+          // fall through
+        }
+      }
+      listener.current = null;
+      setMicOn(false);
+      setVoiceNote(HEARING[reason]);
+    }
+  };
+
+  const onMic = () => {
+    if (handsFree && cloud) {
+      if (listener.current) {
+        interrupt();
+        stopListening();
+      } else {
+        void startListening(true);
+      }
+      return;
+    }
+    // one tap to speak, one when done
+    if (listener.current) {
+      listener.current.finish();
+      return;
+    }
+    if (speaker.current?.busy() || busyRef.current) interrupt();
+    void startListening(false);
+  };
+
+  const setFree = (on: boolean) => {
+    stopListening();
+    setHandsFree(on);
+    writeLocal(HANDS_FREE, on ? "1" : "0");
   };
 
   const startOver = async () => {
     if (busy) return;
     if (turns.length > 0 && !window.confirm(t("barnabas.freshConfirm"))) return;
     hush();
+    speaker.current?.stop();
+    stopListening();
+    pendingHeard.current = null;
+    queued.current = null;
     await api("/api/barnabas?what=talk", { method: "DELETE" }).catch(() => {});
     setTurns([]);
     setTalk("");
@@ -408,7 +705,8 @@ export default function Barnabas() {
                       !turn.state &&
                       !turn.doing &&
                       kept[i] >= 0 &&
-                      !(busy && i === turns.length - 1) && (
+                      !(busy && i === turns.length - 1) &&
+                      !(aloud && i === turns.length - 1) && (
                         <button
                           type="button"
                           className={`bn-speak${speaking === i ? " on" : ""}`}
@@ -450,6 +748,27 @@ export default function Barnabas() {
                 </button>
               </div>
             ) : (
+              <>
+              {(micOn || aloud || interim || voiceNote) && (
+                <div className="bn-live" aria-live="polite">
+                  {aloud ? (
+                    <p className="bn-live-line">
+                      <span className="bn-live-dot speaking" aria-hidden />
+                      {t(micOn && handsFree ? "barnabas.speakingFree" : "barnabas.speakingNow")}
+                      <button type="button" className="passage-link bn-hush" onClick={interrupt}>
+                        {t("barnabas.stop")}
+                      </button>
+                    </p>
+                  ) : micOn ? (
+                    <p className="bn-live-line">
+                      <span className="bn-live-dot" aria-hidden />
+                      {t(handsFree && cloud ? "barnabas.listeningFree" : "barnabas.listening")}
+                    </p>
+                  ) : null}
+                  {interim && <p className="bn-heard">{interim}</p>}
+                  {voiceNote && <p className="cal-hint bn-voice-note">{t(voiceNote)}</p>}
+                </div>
+              )}
               <form
                 className="ask-row"
                 onSubmit={(e) => {
@@ -473,6 +792,24 @@ export default function Barnabas() {
                     }
                   }}
                 />
+                {canTalk && (
+                  <button
+                    type="button"
+                    className={`bn-mic${micOn ? " on" : ""}`}
+                    aria-pressed={micOn}
+                    aria-label={t(
+                      micOn
+                        ? handsFree && cloud
+                          ? "barnabas.micStop"
+                          : "barnabas.micDone"
+                        : "barnabas.mic"
+                    )}
+                    title={t(micOn ? "barnabas.micStop" : "barnabas.mic")}
+                    onClick={onMic}
+                  >
+                    <Icon name="mic" />
+                  </button>
+                )}
                 <button
                   type="submit"
                   className="ask-send"
@@ -483,6 +820,21 @@ export default function Barnabas() {
                   <Icon name="send" />
                 </button>
               </form>
+              {canTalk && cloud && (
+                <label className="set-switch bn-hands">
+                  <span>
+                    {t("barnabas.handsFree")}
+                    <small>{t("barnabas.handsFreeHint")}</small>
+                  </span>
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={handsFree}
+                    onChange={(e) => setFree(e.target.checked)}
+                  />
+                </label>
+              )}
+              </>
             )}
             <p className="ask-hint">
               {t("barnabas.credit")}

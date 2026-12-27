@@ -104,6 +104,10 @@ export interface BarnabasStatus {
   memory?: string;
   /** whether his replies can be heard */
   voice?: boolean;
+  /** how they may speak to him: live listening, or the device's own, one tap a turn */
+  listen?: "cloud" | "device";
+  /** a short sound while a spoken reply is being written */
+  fillers?: boolean;
   /** the conversation's id, which a reply's audio is asked for by */
   talk?: string;
   turns?: ShownTurn[];

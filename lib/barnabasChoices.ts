@@ -40,6 +40,17 @@ export type Effort = (typeof EFFORT_CHOICES)[number]["id"];
 
 export const DEFAULT_MODEL: ModelId = "claude-opus-5-6";
 export const DEFAULT_EFFORT: Effort = "low";
+/** Spoken turns go to a quicker model, so his first words come fast. */
+export const DEFAULT_VOICE_MODEL: ModelId = "claude-sonnet-5-5";
+export const DEFAULT_VOICE_EFFORT: Effort = "low";
+/** How long a pause ends a spoken turn, in milliseconds. */
+export const DEFAULT_PAUSE_MS = 600;
+export const MIN_PAUSE_MS = 200;
+export const MAX_PAUSE_MS = 2000;
+export const clampPause = (ms: number) =>
+  Math.round(
+    Math.min(MAX_PAUSE_MS, Math.max(MIN_PAUSE_MS, Number.isFinite(ms) ? ms : DEFAULT_PAUSE_MS))
+  );
 export const DEFAULT_TONE = 0.5;
 export const DEFAULT_STABILITY = 0.6;
 export const DEFAULT_STYLE = 0.6;
@@ -69,12 +80,24 @@ export interface BarnabasSettingsView {
   voice: boolean;
   voiceStability: number;
   voiceStyle: number;
+  /** whether readers may speak to him */
+  talk: boolean;
+  /** the model and thinking for a turn that was spoken */
+  voiceModel: string;
+  voiceEffort: string;
+  /** how long a pause ends a spoken turn */
+  pauseMs: number;
+  /** a short sound ("Mm.") while a spoken reply is being written */
+  fillers: boolean;
   chosen: {
     model: boolean;
     effort: boolean;
     tone: boolean;
     voiceStability: boolean;
     voiceStyle: boolean;
+    voiceModel: boolean;
+    voiceEffort: boolean;
+    pauseMs: boolean;
   };
   defaults: {
     model: string;
@@ -82,9 +105,12 @@ export interface BarnabasSettingsView {
     tone: number;
     voiceStability: number;
     voiceStyle: number;
+    voiceModel: string;
+    voiceEffort: string;
+    pauseMs: number;
   };
   /** what the deployment has to work with */
-  ready: { anthropic: boolean; elevenLabs: boolean; voiceId: string };
+  ready: { anthropic: boolean; elevenLabs: boolean; deepgram: boolean; voiceId: string };
   updatedAt?: number;
 }
 
@@ -98,4 +124,9 @@ export interface BarnabasSettingsChange {
   voice?: boolean;
   voiceStability?: number | null;
   voiceStyle?: number | null;
+  talk?: boolean;
+  voiceModel?: string | null;
+  voiceEffort?: string | null;
+  pauseMs?: number | null;
+  fillers?: boolean;
 }

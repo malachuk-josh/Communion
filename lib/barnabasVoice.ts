@@ -6,6 +6,7 @@
 // only his own replies in the reader's own conversation can be spoken, so
 // this is not a way to have the voice say whatever a caller likes.
 
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { isOwner } from "@/lib/admin";
 import { BOOKS } from "@/lib/bible";
 import { db, keys } from "@/lib/db";
@@ -132,3 +133,121 @@ export async function giveBackSpeech(userId: string, chars: number): Promise<voi
   await db().hincrby(key, `v:${userId}`, -chars);
   await db().hincrby(key, "v", -chars);
 }
+
+// ---- Speaking with him ----------------------------------------------------
+//
+// In a spoken turn his reply is said sentence by sentence as it is written,
+// before any of it is kept, so there is no stored reply to point at. Instead
+// the server that streams the reply signs each sentence for the reader it is
+// for, and the route that speaks will say only a sentence that carries that
+// signature: still nothing but his own words, to the person he said them to.
+
+/** The longest single sentence that is spoken. */
+export const MAX_SENTENCE = 800;
+
+const sayKey = () => `barnabas-say:${voice.key()}`;
+
+export function signSay(userId: string, lang: "en" | "es", text: string): string {
+  return createHmac("sha256", sayKey())
+    .update(`${userId}\n${lang}\n${text}`)
+    .digest("hex")
+    .slice(0, 40);
+}
+
+export function saySigned(userId: string, lang: "en" | "es", text: string, sig: string): boolean {
+  const want = Buffer.from(signSay(userId, lang, text));
+  const got = Buffer.from(String(sig));
+  return want.length === got.length && timingSafeEqual(want, got);
+}
+
+/**
+ * Splits a reply into sentences as it is written, so the first can be spoken
+ * while the rest is still arriving. Whole sentences only: an opening clause
+ * said on its own comes out flat.
+ */
+export class SentenceChunker {
+  private buffer = "";
+
+  /** Add text as it arrives; returns the sentences that are now complete. */
+  push(text: string): string[] {
+    this.buffer += text;
+    const out: string[] = [];
+    const re = /[^.!?\n]+(?:[.!?]+["'”’)\]]*|\n+)/g;
+    let match: RegExpExecArray | null;
+    let consumed = 0;
+    while ((match = re.exec(this.buffer))) {
+      const end = match.index + match[0].length;
+      // "Dr." and "St." and a verse like "3:16." are not ends: an end has a
+      // space after it
+      const next = this.buffer[end];
+      if (next !== undefined && !/\s/.test(next)) continue;
+      if (/\b(Dr|Mr|Mrs|Ms|St|Rev|Jr|Sr|vs|e\.g|i\.e|U\.S|Sra?|Srta)\.$/i.test(this.buffer.slice(0, end).trimEnd())) {
+        continue;
+      }
+      if (next === undefined) break; // wait to see what follows
+      const sentence = this.buffer.slice(consumed, end).trim();
+      if (sentence) out.push(sentence);
+      consumed = end;
+    }
+    this.buffer = this.buffer.slice(consumed);
+    return out;
+  }
+
+  /** Whatever is left when he stops. */
+  flush(): string[] {
+    const rest = this.buffer.trim();
+    this.buffer = "";
+    return rest ? [rest] : [];
+  }
+}
+
+/**
+ * Short sounds he makes right after someone finishes speaking, so there is
+ * no dead air while the reply is written. Calm on purpose: they have to fit
+ * any moment, a hard one included.
+ */
+export const FILLERS: Record<"en" | "es", string[]> = {
+  en: ["Mm.", "Okay.", "Mm-hmm.", "Let me think.", "Alright.", "Let's see.", "Mm, okay."],
+  es: ["Mm.", "Bueno.", "A ver.", "Déjame pensar.", "Está bien."],
+};
+
+// ---- Hearing the reader ---------------------------------------------------
+
+/**
+ * Deepgram turns speech into words as it is spoken, which is what lets a
+ * reader talk hands-free and interrupt. Without a key the page falls back on
+ * the phone's own speech recognition, one tap for each thing said.
+ */
+export const listening = {
+  key: () => process.env.DEEPGRAM_API_KEY?.trim() ?? "",
+  base: () => process.env.DEEPGRAM_BASE_URL?.trim() || "https://api.deepgram.com",
+  configured: () => !!process.env.DEEPGRAM_API_KEY?.trim(),
+};
+
+/** Times a day a reader may open the microphone to the listening service. */
+export const LISTENS_PER_DAY = 150;
+
+export async function takeListen(userId: string): Promise<boolean> {
+  const kv = db();
+  const key = keys.barnabasDay(utcDay());
+  const mine = await kv.hincrby(key, `l:${userId}`, 1);
+  if (!isOwner(userId) && mine > LISTENS_PER_DAY) return false;
+  await kv.hincrby(key, "l", 1);
+  return true;
+}
+
+/** Names he should hear correctly: his own, and the books people stumble over. */
+export const KEYTERMS = [
+  "Barnabas",
+  "Habakkuk",
+  "Zephaniah",
+  "Haggai",
+  "Nehemiah",
+  "Ecclesiastes",
+  "Philemon",
+  "Thessalonians",
+  "Colossians",
+  "Deuteronomy",
+  "Philippians",
+  "Lamentations",
+];
