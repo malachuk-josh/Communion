@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUserId } from "@/lib/auth";
-import { hasBarnabas, readConversation } from "@/lib/barnabas";
+import { hasBarnabasVoice, readConversation } from "@/lib/barnabas";
 import { resolvedBarnabas } from "@/lib/barnabasSettings";
 import { giveBackSpeech, say, speechText, takeSpeech, voice } from "@/lib/barnabasVoice";
 
@@ -20,7 +20,7 @@ const sorry = (error: string, status: number) => NextResponse.json({ error }, { 
  */
 export async function GET(req: Request) {
   const userId = await getUserId(req);
-  if (!(await hasBarnabas(userId))) return sorry("Not found", 404);
+  if (!(await hasBarnabasVoice(userId))) return sorry("Not found", 404);
   const site = req.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return sorry("Not found", 404);
   const set = await resolvedBarnabas();

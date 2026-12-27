@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getUserId } from "@/lib/auth";
 import { sameOrigin } from "@/lib/admin";
-import { hasBarnabas } from "@/lib/barnabas";
+import { hasBarnabasVoice } from "@/lib/barnabas";
 import { resolvedBarnabas } from "@/lib/barnabasSettings";
 import {
   MAX_SENTENCE,
@@ -28,7 +28,7 @@ const sorry = (error: string, status: number) => NextResponse.json({ error }, { 
  */
 export async function POST(req: Request) {
   const userId = await getUserId(req);
-  if (!(await hasBarnabas(userId)) || !sameOrigin(req)) return sorry("Not found", 404);
+  if (!(await hasBarnabasVoice(userId)) || !sameOrigin(req)) return sorry("Not found", 404);
   const set = await resolvedBarnabas();
   if (!voice.configured() || !set.voice) return sorry("not-ready", 503);
 

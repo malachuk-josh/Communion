@@ -4,10 +4,12 @@
 //
 // This file is what the server keeps for him:
 //
-//   who has him     switched on per account by the owner, from the dashboard.
-//                   The owner always has him. Nobody else does until they are
-//                   given him — every turn is paid for from the owner's key,
-//                   on a far dearer model than Illumination's.
+//   who has him     every signed-in account, in writing, out of the day of
+//                   questions it already has (lib/ask). His voice, speaking
+//                   to him, and a larger day of his own are switched on per
+//                   account by the owner, from the dashboard; the owner
+//                   always has them. Every turn is paid for from the owner's
+//                   key, on a far dearer model than Illumination's.
 //   a day's tally   turns and tokens, so the owner can see what he is used
 //                   for; and a ceiling on turns a day for each reader.
 //   the talk        one conversation per reader, whole, because his turns
@@ -19,6 +21,14 @@
 
 import { randomUUID } from "crypto";
 import { isOwner } from "@/lib/admin";
+import {
+  giveBack as giveBackQuestion,
+  questionsLeft,
+  takeQuestion,
+  tierLimit,
+  tierOf,
+  type AskTier,
+} from "@/lib/ask";
 import { resolvedBarnabas } from "@/lib/barnabasSettings";
 import { getBook } from "@/lib/bible";
 import {
@@ -42,7 +52,12 @@ import {
   type ShownTurn,
 } from "@/lib/barnabasTypes";
 
-/** Turns a day for a reader who has him. The owner has no ceiling. */
+/**
+ * Turns a day for a reader the owner has chosen, who also has his voice. The
+ * owner has no ceiling. Everyone else talks with him out of the day's
+ * questions their account already has (lib/ask), the same ones a question
+ * about a verse is taken from.
+ */
 export const TURNS_PER_DAY = 40;
 /** A reader's message, at most. */
 export const MAX_MESSAGE = 4000;
@@ -71,11 +86,34 @@ export async function barnabasIds(): Promise<string[]> {
   return db().smembers(keys.barnabasUsers);
 }
 
+/**
+ * How an account has him.
+ *
+ * Every signed-in account may talk with him in writing, build with him and
+ * share what they build. `full` is the owner's choice, made per account on
+ * the dashboard: his voice, speaking to him, and a day of turns of its own.
+ * Without it the turns come out of the account's ordinary day of questions,
+ * at whatever tier the owner has set for it.
+ */
+export type BarnabasAccess = { full: true } | { full: false; tier: AskTier };
+
+export async function barnabasAccess(userId: string | null): Promise<BarnabasAccess | null> {
+  if (!userId) return null;
+  if (isOwner(userId)) return { full: true };
+  if (!signedIn(userId)) return null;
+  if ((await barnabasIds()).includes(userId)) return { full: true };
+  const tier = await tierOf(userId);
+  return tier ? { full: false, tier } : null;
+}
+
+/** Whether they may talk with him at all. A guest may not: see `signedIn`. */
 export async function hasBarnabas(userId: string | null): Promise<boolean> {
-  if (!userId) return false;
-  if (isOwner(userId)) return true;
-  if (!signedIn(userId)) return false;
-  return (await barnabasIds()).includes(userId);
+  return (await barnabasAccess(userId)) !== null;
+}
+
+/** Whether the owner has chosen them: his voice, and speaking to him. */
+export async function hasBarnabasVoice(userId: string | null): Promise<boolean> {
+  return (await barnabasAccess(userId))?.full === true;
 }
 
 /**
@@ -104,20 +142,66 @@ export function nextReset(at = Date.now()): number {
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
 }
 
-/** Turns left today, or null for no ceiling. */
-export async function turnsLeft(userId: string): Promise<number | null> {
-  if (isOwner(userId)) return null;
+/**
+ * Turns left today and out of how many; `left` and `perDay` are null where
+ * there is no ceiling. `shared` says the day is the account's day of
+ * questions, spent here and on questions about verses alike.
+ */
+export async function turnsLeft(
+  userId: string,
+  access: BarnabasAccess
+): Promise<{ left: number | null; perDay: number | null; shared: boolean }> {
+  if (isOwner(userId)) return { left: null, perDay: null, shared: false };
+  if (!access.full) {
+    const { left } = await questionsLeft(userId, access.tier);
+    return { left, perDay: tierLimit(access.tier), shared: true };
+  }
   const day = (await db().hgetall(keys.barnabasDay(utcDay()))) ?? {};
-  return Math.max(0, TURNS_PER_DAY - (Number(day[`t:${userId}`]) || 0));
+  return {
+    left: Math.max(0, TURNS_PER_DAY - (Number(day[`t:${userId}`]) || 0)),
+    perDay: TURNS_PER_DAY,
+    shared: false,
+  };
 }
 
-/** Take one turn out of today, or say there are none. */
-export async function takeTurn(
-  userId: string
-): Promise<{ ok: true; day: string; left: number | null } | { ok: false }> {
+export type TakenTurn =
+  | { ok: true; day: string; left: number | null; giveBack: () => Promise<void> }
+  | { ok: false };
+
+/**
+ * Take one turn out of today, or say there are none. `giveBack` undoes it,
+ * for a turn that never reached him.
+ *
+ * Every turn is written to his own day's tally, whoever took it, so the
+ * dashboard's count of turns is all of them. Which day it is taken out of is
+ * the difference: his own for an account the owner chose, the account's day
+ * of questions for everyone else.
+ */
+export async function takeTurn(userId: string, access: BarnabasAccess): Promise<TakenTurn> {
   const kv = db();
   const day = utcDay();
   const key = keys.barnabasDay(day);
+  const tally = async (by: 1 | -1) => {
+    await kv.hincrby(key, `t:${userId}`, by);
+    await kv.hincrby(key, "t", by);
+  };
+
+  if (!access.full) {
+    const taken = await takeQuestion(userId, access.tier);
+    if (!taken.ok) return { ok: false };
+    await tally(1);
+    await kv.expire(key, DAY_TTL_SECONDS);
+    return {
+      ok: true,
+      day,
+      left: taken.left,
+      giveBack: async () => {
+        await giveBackQuestion(userId, taken);
+        await tally(-1);
+      },
+    };
+  }
+
   const mine = await kv.hincrby(key, `t:${userId}`, 1);
   if (!isOwner(userId) && mine > TURNS_PER_DAY) {
     await kv.hincrby(key, `t:${userId}`, -1);
@@ -125,14 +209,12 @@ export async function takeTurn(
   }
   await kv.hincrby(key, "t", 1);
   await kv.expire(key, DAY_TTL_SECONDS);
-  return { ok: true, day, left: isOwner(userId) ? null : TURNS_PER_DAY - mine };
-}
-
-/** A turn that never reached him is not counted. */
-export async function giveBackTurn(userId: string, day: string): Promise<void> {
-  const key = keys.barnabasDay(day);
-  await db().hincrby(key, `t:${userId}`, -1);
-  await db().hincrby(key, "t", -1);
+  return {
+    ok: true,
+    day,
+    left: isOwner(userId) ? null : TURNS_PER_DAY - mine,
+    giveBack: () => tally(-1),
+  };
 }
 
 export interface BarnabasUsage {

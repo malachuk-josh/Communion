@@ -121,7 +121,7 @@ export type SharedPiece = (
 };
 
 export interface BarnabasStatus {
-  /** whether this reader may talk with Barnabas, and so build with him */
+  /** whether this reader may talk with Barnabas, and so build with him: any signed-in account */
   on: boolean;
   /** whether they have a library of devotionals and sermons: every account does */
   library?: boolean;
@@ -130,11 +130,13 @@ export interface BarnabasStatus {
   /** turns left today; absent for no limit */
   left?: number;
   perDay?: number;
+  /** the day is the account's day of questions, spent on verses too */
+  shared?: boolean;
   resetsAt?: number;
   devotionals?: number;
   sermons?: number;
   memory?: string;
-  /** whether his replies can be heard */
+  /** whether his replies can be heard: for the accounts the owner has chosen */
   voice?: boolean;
   /** how they may speak to him: live listening, or the device's own, one tap a turn */
   listen?: "cloud" | "device";

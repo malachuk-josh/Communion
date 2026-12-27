@@ -428,7 +428,7 @@ export default function AdminDashboard() {
         <div className="admin-totals">
           <div className="admin-stat">
             <strong>{data.barnabas.people}</strong>
-            <small>Accounts with him</small>
+            <small>Accounts with his voice</small>
           </div>
           <div className="admin-stat">
             <strong>{data.barnabas.today.turns}</strong>
@@ -449,12 +449,15 @@ export default function AdminDashboard() {
           </div>
         </div>
         <p className="admin-sub">
-          Every account has his Devotionals and Sermons tabs, with the
-          example pieces, and can add what is shared with it by a link.
-          Talking with him, his voice, building and sharing are off until you
-          turn him on for an account in the table below; owners always have
-          him. Each account he is on for has{" "}
-          {data.barnabas.perDay} turns a day. Model: {data.barnabas.model}, which
+          Every signed-in account can talk with him in writing, build with
+          him and share what it builds. Those turns come out of the
+          account&rsquo;s day of Illumination questions, at the tier set for
+          it in the table below, and count toward the app&rsquo;s day. His
+          voice and speaking to him are off until you turn him on for an
+          account in the table; owners always have them. An account he is on
+          for has {data.barnabas.perDay} turns a day of its own instead, and
+          its questions about verses are counted apart. Model:{" "}
+          {data.barnabas.model}, which
           is set in Settings, under Barnabas AI. The larger models cost far
           more a turn than Illumination, so watch the bill in Anthropic&rsquo;s
           console.
@@ -499,7 +502,7 @@ export default function AdminDashboard() {
               <th>Last seen</th>
               <th>Trusted</th>
               <th>Illumination</th>
-              <th>Barnabas</th>
+              <th>Barnabas voice</th>
               {data.viewerIsOwner && <th />}
             </tr>
           </thead>
@@ -583,8 +586,8 @@ export default function AdminDashboard() {
                         aria-pressed={u.barnabas}
                         title={
                           u.barnabas
-                            ? `Take Barnabas back from ${u.displayName}`
-                            : `Give ${u.displayName} Barnabas`
+                            ? `Take Barnabas’s voice back from ${u.displayName}`
+                            : `Give ${u.displayName} Barnabas’s voice`
                         }
                         onClick={() => toggleBarnabas(u)}
                       >

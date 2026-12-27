@@ -5,11 +5,10 @@ import { getUserId } from "@/lib/auth";
 import { sameOrigin } from "@/lib/admin";
 import {
   MAX_MESSAGE,
-  TURNS_PER_DAY,
   barnabasConfigured,
   clearConversation,
   clearMemory,
-  giveBackTurn,
+  barnabasAccess,
   hasBarnabas,
   hasLibrary,
   listDevotionals,
@@ -113,8 +112,9 @@ export async function GET(req: Request) {
   if (!hasLibrary(userId)) return NextResponse.json({ on: false } satisfies BarnabasStatus);
   // the reference devotional and sermons, the first time a reader looks
   await seedExamples(userId).catch((err) => console.error("barnabas examples:", err));
-  if (!(await hasBarnabas(userId))) {
-    // no conversation and no voice, but the same shelves as everyone
+  const access = await barnabasAccess(userId);
+  if (!access) {
+    // not signed in: no conversation and no voice, but the same shelves
     const [devotionals, sermons] = await Promise.all([
       listDevotionals(userId),
       listSermons(userId),
@@ -126,27 +126,32 @@ export async function GET(req: Request) {
       sermons: sermons.length,
     } satisfies BarnabasStatus);
   }
-  const [set, left, conv, memory, devotionals, sermons] = await Promise.all([
+  const [set, day, conv, memory, devotionals, sermons] = await Promise.all([
     resolvedBarnabas(),
-    turnsLeft(userId!),
+    turnsLeft(userId!, access),
     readConversation(userId!),
     readMemory(userId!),
     listDevotionals(userId!),
     listSermons(userId!),
   ]);
+  const heard = access.full && voice.configured() && set.voice;
   return NextResponse.json({
     on: true,
     library: true,
     ready: barnabasConfigured(),
-    ...(left === null ? {} : { left, perDay: TURNS_PER_DAY }),
+    ...(day.left === null ? {} : { left: day.left, perDay: day.perDay ?? undefined }),
+    ...(day.shared ? { shared: true } : {}),
     resetsAt: nextReset(),
     devotionals: devotionals.length,
     sermons: sermons.length,
     memory,
-    voice: voice.configured() && set.voice,
-    ...(set.talk ? { listen: listening.configured() ? ("cloud" as const) : ("device" as const) } : {}),
-    fillers: voice.configured() && set.voice && set.fillers,
-    ...(voice.configured() && set.voice ? { voiceTag: voice.tag(set.voiceId) } : {}),
+    // his voice and speaking to him: for the accounts the owner has chosen
+    voice: heard,
+    ...(access.full && set.talk
+      ? { listen: listening.configured() ? ("cloud" as const) : ("device" as const) }
+      : {}),
+    fillers: heard && set.fillers,
+    ...(heard ? { voiceTag: voice.tag(set.voiceId) } : {}),
     talk: conv?.id,
     turns: conv?.shown ?? [],
   } satisfies BarnabasStatus);
@@ -228,9 +233,8 @@ function placeNote(at: TurnBody["at"]): string | null {
 export async function POST(req: Request) {
   const userId = await getUserId(req);
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!(await hasBarnabas(userId))) {
-    return NextResponse.json({ error: "not-allowed" }, { status: 403 });
-  }
+  const access = await barnabasAccess(userId);
+  if (!access) return NextResponse.json({ error: "not-allowed" }, { status: 403 });
   if (!sameOrigin(req)) return NextResponse.json({ error: "Not found" }, { status: 404 });
   if (!barnabasConfigured()) {
     return NextResponse.json({ error: "not-ready" }, { status: 503 });
@@ -243,7 +247,8 @@ export async function POST(req: Request) {
   }
   const lang = body?.lang === "es" ? "es" : "en";
   const ai = await resolvedBarnabas();
-  const spokenTurn = body?.spoken === true && ai.talk;
+  // speaking to him and hearing him are the owner's to give, per account
+  const spokenTurn = body?.spoken === true && ai.talk && access.full;
   // said aloud as it is written, when the owner lets him be heard
   const aloud = spokenTurn && ai.voice;
 
@@ -271,7 +276,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const taken = await takeTurn(userId);
+  const taken = await takeTurn(userId, access);
   if (!taken.ok) {
     return NextResponse.json({ error: "day-limit", resetsAt: nextReset() }, { status: 429 });
   }
@@ -299,7 +304,7 @@ export async function POST(req: Request) {
       text: `[From the app: they said this aloud${aloud ? " and will hear your reply read to them" : ""}. Answer as under "When you are heard".]`,
     });
   }
-  if (typeof body?.heard === "string" && ai.talk) {
+  if (typeof body?.heard === "string" && ai.talk && access.full) {
     const heard = body.heard.replace(/\s+/g, " ").trim().slice(0, 300);
     blocks.push({
       type: "text",
@@ -472,7 +477,7 @@ export async function POST(req: Request) {
           ...(taken.left === null ? {} : { left: Math.max(0, taken.left) }),
         });
       } catch (err) {
-        if (!reached) await giveBackTurn(userId, taken.day).catch(() => {});
+        if (!reached) await taken.giveBack().catch(() => {});
         if (!req.signal.aborted) {
           const status = err instanceof Anthropic.APIError ? err.status : undefined;
           console.error("barnabas: turn failed", status, (err as Error)?.message);

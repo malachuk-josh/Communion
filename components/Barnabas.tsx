@@ -975,7 +975,10 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
               <p className="cal-hint">{t("barnabas.notReady")}</p>
             ) : out ? (
               <p className="cal-hint">
-                {t("barnabas.dayLimit", { n: String(status.perDay ?? ""), time: resetTime })}
+                {t(status.shared ? "barnabas.dayLimitShared" : "barnabas.dayLimit", {
+                  n: String(status.perDay ?? ""),
+                  time: resetTime,
+                })}
               </p>
             ) : full ? (
               <div className="ask-full">
