@@ -333,6 +333,8 @@ export async function deleteAccount(userId: string): Promise<Erasure> {
     keys.userWall(userId),
     keys.userPrayers(userId),
     keys.userDays(userId),
+    keys.userBarnabas(userId),
+    keys.userDevotionals(userId),
     keys.prayerRate(userId),
     keys.messageRate(userId),
     keys.inviteRate(userId),
@@ -349,6 +351,7 @@ export async function deleteAccount(userId: string): Promise<Erasure> {
   await kv.srem(keys.votdUsers, userId);
   await kv.srem(keys.trustedAdmins, userId);
   await kv.srem(keys.askUsers, userId);
+  await kv.srem(keys.barnabasUsers, userId);
   await kv.srem(keys.deactivatedUsers, userId);
 
   // ---- and the profile itself, last --------------------------------------

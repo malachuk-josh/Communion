@@ -229,6 +229,12 @@ export const keys = {
   userWall: (userId: string) => `user:${userId}:wall`,
   /** the days the reader read and prayed (lib/tracker.ts) */
   userDays: (userId: string) => `user:${userId}:days`,
+  // Barnabas (lib/barnabas): who has him, what he and a reader have said and
+  // what he remembers, the devotionals they have built, and a day's tally
+  barnabasUsers: "barnabas:users",
+  barnabasDay: (day: string) => `barnabas:day:${day}`,
+  userBarnabas: (userId: string) => `user:${userId}:barnabas`,
+  userDevotionals: (userId: string) => `user:${userId}:devotionals`,
   /** the reader's own prayer list, beside the wall (lib/prayers.ts) */
   userPrayers: (userId: string) => `user:${userId}:prayers`,
   /** Whom the owner has handed the dashboard to, beyond the owner. */

@@ -1,0 +1,346 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { NextResponse } from "next/server";
+import { getUserId } from "@/lib/auth";
+import { sameOrigin } from "@/lib/admin";
+import {
+  BARNABAS_EFFORT,
+  BARNABAS_MODEL,
+  MAX_MESSAGE,
+  TURNS_PER_DAY,
+  barnabasConfigured,
+  clearConversation,
+  clearMemory,
+  giveBackTurn,
+  hasBarnabas,
+  listDevotionals,
+  newConversation,
+  nextReset,
+  readConversation,
+  readDevotional,
+  readMemory,
+  recordBarnabasUsage,
+  roomLeft,
+  takeTurn,
+  turnsLeft,
+  writeConversation,
+  type BarnabasUsage,
+} from "@/lib/barnabas";
+import { BARNABAS_SYSTEM, CRISIS_NOTE, detectCrisis, readerContext } from "@/lib/barnabasPrompt";
+import { TOOLS, runTool, toolLabel } from "@/lib/barnabasTools";
+import type { BarnabasStatus, ShownTurn } from "@/lib/barnabasTypes";
+import { db, keys } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+// a turn may read several passages and write a whole devotional, and a long
+// one is a few minutes of writing
+export const maxDuration = 300;
+
+import Beta = Anthropic.Beta;
+type Param = Beta.BetaMessageParam;
+
+/** Lookups and saves in one turn, after which he has to answer. */
+const MAX_STEPS = 10;
+const MAX_TOKENS = 32000;
+
+/*
+ * A thinking block belongs to the exact instructions and tools it was made
+ * with. A conversation here outlives deployments, and a deployment can change
+ * either, so each request says to let go of a block that no longer fits
+ * rather than refuse the turn. If the API ever turns that option down, this
+ * server stops sending it and the turn is sent again the plain way.
+ */
+const BINDING_BETA = "thinking-binding-controls-2026-08-01";
+const BINDING_ERROR = /block_binding|thinking-binding|prefix_mismatch/i;
+let binding = true;
+
+function params(context: string, messages: Param[]): Beta.MessageCreateParamsStreaming {
+  return {
+    model: BARNABAS_MODEL,
+    max_tokens: MAX_TOKENS,
+    stream: true,
+    thinking: binding
+      ? { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } }
+      : { type: "adaptive" },
+    output_config: { effort: BARNABAS_EFFORT },
+    // the growing conversation, after the two breakpoints in the system blocks
+    cache_control: { type: "ephemeral" },
+    tools: TOOLS as unknown as Beta.BetaToolUnion[],
+    system: [
+      // the same for everyone: cached across every reader
+      { type: "text", text: BARNABAS_SYSTEM, cache_control: { type: "ephemeral" } },
+      // this reader's, as it was when the conversation began
+      { type: "text", text: context, cache_control: { type: "ephemeral" } },
+    ],
+    messages,
+    ...(binding ? { betas: [BINDING_BETA] } : {}),
+  };
+}
+
+async function nameOf(userId: string): Promise<string> {
+  return ((await db().hgetall(keys.user(userId)))?.displayName ?? "").trim();
+}
+
+/** Whether this reader has Barnabas, and what is waiting for them. */
+export async function GET(req: Request) {
+  const userId = await getUserId(req);
+  if (!(await hasBarnabas(userId))) {
+    return NextResponse.json({ on: false } satisfies BarnabasStatus);
+  }
+  const [left, conv, memory, devotionals] = await Promise.all([
+    turnsLeft(userId!),
+    readConversation(userId!),
+    readMemory(userId!),
+    listDevotionals(userId!),
+  ]);
+  return NextResponse.json({
+    on: true,
+    ready: barnabasConfigured(),
+    ...(left === null ? {} : { left, perDay: TURNS_PER_DAY }),
+    resetsAt: nextReset(),
+    devotionals: devotionals.length,
+    memory,
+    turns: conv?.shown ?? [],
+  } satisfies BarnabasStatus);
+}
+
+/** Begin again, or have him forget what he was keeping. */
+export async function DELETE(req: Request) {
+  const userId = await getUserId(req);
+  if (!(await hasBarnabas(userId)) || !sameOrigin(req)) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+  const what = new URL(req.url).searchParams.get("what");
+  if (what === "memory") await clearMemory(userId!);
+  else if (what === "talk") await clearConversation(userId!);
+  else return NextResponse.json({ error: "Which?" }, { status: 400 });
+  return NextResponse.json({ ok: true });
+}
+
+interface TurnBody {
+  text?: string;
+  lang?: string;
+  /** begin a new conversation rather than carry the last one on */
+  fresh?: boolean;
+  /** the devotional they opened him from, if any */
+  devotional?: string;
+}
+
+/**
+ * One turn. The reply is lines of JSON: {"t"} for each piece of what he
+ * says, {"tool", "label"} while he looks something up or saves, {"link"} for
+ * a devotional he saved or changed, then one {"end"} with what is left today.
+ * Anything that goes wrong after the first line is an {"error"} line.
+ */
+export async function POST(req: Request) {
+  const userId = await getUserId(req);
+  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await hasBarnabas(userId))) {
+    return NextResponse.json({ error: "not-allowed" }, { status: 403 });
+  }
+  if (!sameOrigin(req)) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!barnabasConfigured()) {
+    return NextResponse.json({ error: "not-ready" }, { status: 503 });
+  }
+
+  const body = (await req.json().catch(() => null)) as TurnBody | null;
+  const said = String(body?.text ?? "").trim();
+  if (!said || said.length > MAX_MESSAGE) {
+    return NextResponse.json({ error: "bad-message" }, { status: 400 });
+  }
+  const lang = body?.lang === "es" ? "es" : "en";
+
+  let conv = body?.fresh ? null : await readConversation(userId);
+  if (conv && !roomLeft(conv)) {
+    return NextResponse.json({ error: "too-long" }, { status: 409 });
+  }
+  if (!conv) {
+    const [memory, devotionals, name] = await Promise.all([
+      readMemory(userId),
+      listDevotionals(userId),
+      nameOf(userId),
+    ]);
+    conv = newConversation(
+      readerContext({
+        name,
+        lang,
+        today: new Date().toISOString().slice(0, 10),
+        memory,
+        devotionals: devotionals.map((d) => ({ id: d.id, title: d.title, days: d.days.length })),
+      }),
+      lang
+    );
+  }
+
+  const taken = await takeTurn(userId);
+  if (!taken.ok) {
+    return NextResponse.json({ error: "day-limit", resetsAt: nextReset() }, { status: 429 });
+  }
+
+  // what he is handed: the app's notes first, then what they said
+  const blocks: Beta.BetaTextBlockParam[] = [];
+  if (detectCrisis(said)) blocks.push({ type: "text", text: CRISIS_NOTE });
+  const opened = body?.devotional ? await readDevotional(userId, body.devotional) : null;
+  if (opened) {
+    blocks.push({
+      type: "text",
+      text: `[From the app: they opened you from their devotional "${opened.title}" (id ${opened.id}, ${opened.days.length} days). What they say next is probably about it; read it with read_devotional before changing it.]`,
+    });
+  }
+  blocks.push({ type: "text", text: said });
+
+  const working: Param[] = [...(conv.messages as Param[]), { role: "user", content: blocks }];
+  const client = new Anthropic({ maxRetries: 2, timeout: 280_000 });
+  const encoder = new TextEncoder();
+  const used: BarnabasUsage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  const talk = conv;
+
+  const reply = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (line: unknown) => {
+        try {
+          controller.enqueue(encoder.encode(`${JSON.stringify(line)}\n`));
+        } catch {
+          // the reader has gone
+        }
+      };
+      let spoken = "";
+      const links: NonNullable<ShownTurn["links"]> = [];
+      let reached = false;
+      try {
+        let done = false;
+        for (let step = 0; step < MAX_STEPS && !done; step++) {
+          let message: Beta.BetaMessage;
+          let piece = "";
+          const ask = async () => {
+            const stream = client.beta.messages.stream(params(talk.context, working), {
+              signal: req.signal,
+            });
+            stream.on("text", (delta) => {
+              // a gap between what he said before a lookup and after it
+              if (!piece && spoken) send({ t: "\n\n" });
+              piece += delta;
+              send({ t: delta });
+            });
+            stream.on("streamEvent", (event) => {
+              // as soon as he reaches for a tool, before its input is written
+              if (
+                event.type === "content_block_start" &&
+                event.content_block.type === "tool_use"
+              ) {
+                send({ tool: event.content_block.name, label: "" });
+              }
+            });
+            stream.on("contentBlock", (block) => {
+              if (block.type === "tool_use") {
+                send({
+                  tool: block.name,
+                  label: toolLabel(block.name, (block.input ?? {}) as Record<string, unknown>),
+                });
+              }
+            });
+            return stream.finalMessage();
+          };
+          try {
+            message = await ask();
+          } catch (err) {
+            // Refused before a word was sent, with the newer option on: send
+            // it once more the plain way. When the refusal names the option,
+            // this server stops sending it; otherwise it is only this once.
+            const refused =
+              err instanceof Anthropic.APIError && err.status === 400 && binding && !piece;
+            if (!refused) throw err;
+            const named = BINDING_ERROR.test((err as Error)?.message ?? "");
+            console.error("barnabas: refused with thinking binding; sending without it", named);
+            binding = false;
+            try {
+              message = await ask();
+            } finally {
+              binding = !named;
+            }
+          }
+          reached = true;
+          const u = message.usage;
+          used.input += u.input_tokens ?? 0;
+          used.output += u.output_tokens ?? 0;
+          used.cacheRead += u.cache_read_input_tokens ?? 0;
+          used.cacheWrite += u.cache_creation_input_tokens ?? 0;
+          if (piece) spoken += (spoken ? "\n\n" : "") + piece;
+          if (message.stop_reason === "max_tokens") {
+            // cut off mid-thought: a tool call in it may be half written, so
+            // none is run, and only what he said is kept
+            if (!piece) throw new Error("cut off");
+            working.push({ role: "assistant", content: [{ type: "text", text: piece }] });
+            break;
+          }
+          working.push({ role: "assistant", content: message.content as Beta.BetaContentBlockParam[] });
+
+          if (message.stop_reason === "tool_use") {
+            const results: Beta.BetaToolResultBlockParam[] = [];
+            for (const block of message.content) {
+              if (block.type !== "tool_use") continue;
+              const result = await runTool(block.name, block.input, { userId, lang: talk.lang });
+              if (result.link && !links.some((l) => l.id === result.link!.id)) {
+                links.push(result.link);
+                send({ link: result.link });
+              } else if (result.link) {
+                // the same devotional, changed again: its title may have too
+                links.find((l) => l.id === result.link!.id)!.title = result.link.title;
+              }
+              results.push({
+                type: "tool_result",
+                tool_use_id: block.id,
+                content: result.content,
+                ...(result.isError ? { is_error: true } : {}),
+              });
+            }
+            working.push({ role: "user", content: results });
+          } else {
+            done = true;
+            if (message.stop_reason === "refusal" && !spoken) throw new Error("declined");
+          }
+        }
+        if (!spoken.trim()) throw new Error("nothing said");
+
+        talk.messages = working;
+        talk.shown.push(
+          { role: "user", text: said },
+          { role: "assistant", text: spoken, ...(links.length ? { links } : {}) }
+        );
+        talk.updatedAt = Date.now();
+        await writeConversation(userId, talk);
+        send({ end: true, ...(taken.left === null ? {} : { left: Math.max(0, taken.left) }) });
+      } catch (err) {
+        if (!reached) await giveBackTurn(userId, taken.day).catch(() => {});
+        if (!req.signal.aborted) {
+          const status = err instanceof Anthropic.APIError ? err.status : undefined;
+          console.error("barnabas: turn failed", status, (err as Error)?.message);
+          send({
+            error:
+              status === 429 || status === 529
+                ? "busy"
+                : status === 401 || status === 403
+                  ? "not-ready"
+                  : (err as Error)?.message === "declined"
+                    ? "declined"
+                    : "failed",
+          });
+        }
+      } finally {
+        await recordBarnabasUsage(taken.day, used).catch(() => {});
+        try {
+          controller.close();
+        } catch {
+          // already closed by the reader leaving
+        }
+      }
+    },
+  });
+
+  return new Response(reply, {
+    headers: {
+      "content-type": "application/x-ndjson; charset=utf-8",
+      "cache-control": "no-store",
+      "x-accel-buffering": "no",
+    },
+  });
+}

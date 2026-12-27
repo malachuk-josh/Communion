@@ -22,6 +22,7 @@ import { nanoid } from "nanoid";
 import { db, keys } from "@/lib/db";
 import { impersonationEnabled } from "@/lib/impersonate";
 import { askSummary, askTiers, type AskSummary, type AskTier } from "@/lib/ask";
+import { barnabasIds, barnabasSummary, type BarnabasSummary } from "@/lib/barnabas";
 
 const DEFAULT_OWNERS = ["user_3GNx7nrvGoTT4MowltjVNjsttb2"];
 
@@ -241,6 +242,8 @@ export interface AdminUser {
    * the owner always unlimited — and null for a guest, who has none.
    */
   tier: AskTier | null;
+  /** Barnabas: given by the owner; the owner's own row reads true and is fixed */
+  barnabas: boolean;
 }
 
 export interface AdminSummary {
@@ -265,6 +268,7 @@ export interface AdminSummary {
   users: AdminUser[];
   /** questions asked in study mode, and what they are costing */
   ask: AskSummary;
+  barnabas: BarnabasSummary;
 }
 
 async function countFor(userId: string) {
@@ -328,6 +332,8 @@ export async function buildSummary(viewerId: string): Promise<AdminSummary> {
   const tiers = await askTiers();
   const asking = Object.keys(tiers);
   const ask = await askSummary();
+  const barnabas = await barnabasSummary();
+  const withBarnabas = new Set(await barnabasIds());
 
   /*
    * Who there is to list. Accounts come from Clerk, below; a guest has no
@@ -343,6 +349,7 @@ export async function buildSummary(viewerId: string): Promise<AdminSummary> {
     ...trusted,
     ...deactivated,
     ...asking,
+    ...withBarnabas,
   ]);
 
   // Clerk accounts, when configured — these carry email and sign-in data
@@ -395,6 +402,7 @@ export async function buildSummary(viewerId: string): Promise<AdminSummary> {
           : userId.startsWith("user_")
             ? (tiers[userId] ?? "standard")
             : null,
+        barnabas: isOwner(userId) || withBarnabas.has(userId),
         ...counts,
       };
     })
@@ -435,5 +443,6 @@ export async function buildSummary(viewerId: string): Promise<AdminSummary> {
     },
     users,
     ask,
+    barnabas,
   };
 }

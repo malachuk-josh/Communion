@@ -10314,3 +10314,271 @@ input.one-slider {
 .set-seg.set-seg-four button {
   flex: 1 1 50%;
 }
+
+/* ---- Barnabas -------------------------------------------------------------
+   The companion in the Journal: the card that leads to him, the conversation,
+   and the devotionals the two of them have built. */
+.bn-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bn-card-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.bn-card-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.bn-card-text small {
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+}
+
+.bn-card-go {
+  color: var(--ink-faint);
+  font-size: 1.3rem;
+}
+
+.bn-talk {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bn-hello {
+  display: grid;
+  gap: 12px;
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.bn-hello p {
+  margin: 0;
+}
+
+.bn-hello .ask-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.bn-hello .chip {
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  line-height: 1.35;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.bn-thread {
+  display: grid;
+  gap: 14px;
+}
+
+.bn-a .ask-a {
+  margin-top: 0;
+}
+
+.bn-a .ask-a + .ask-a {
+  margin-top: 8px;
+}
+
+.bn-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  margin-right: 8px;
+  max-width: 100%;
+  text-align: left;
+}
+
+.bn-fresh {
+  display: block;
+  margin: 8px auto 0;
+  background: none;
+  border: 0;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.bn-fresh:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.bn-dev {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bn-dev-sum {
+  color: var(--ink-dim);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.bn-dev small {
+  color: var(--ink-faint);
+  font-size: 0.74rem;
+}
+
+.bn .jr-list {
+  margin-top: 14px;
+}
+
+.bn-memory {
+  margin-top: 18px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+
+.bn-memory summary {
+  cursor: pointer;
+  color: var(--ink-dim);
+}
+
+.bn-memory ul {
+  margin: 10px 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  line-height: 1.45;
+}
+
+.bn-memory .cal-hint {
+  margin: 10px 0 0;
+}
+
+.bn-days {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 6px;
+  margin-top: 10px;
+  scrollbar-width: none;
+}
+
+.bn-days::-webkit-scrollbar {
+  display: none;
+}
+
+.bn-days .chip {
+  flex: none;
+}
+
+.bn-day {
+  margin-top: 10px;
+  padding: 18px 16px;
+}
+
+.bn-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.bn-day h2 {
+  margin: 4px 0 14px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.bn-day h3 {
+  margin: 20px 0 8px;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.bn-passage {
+  border-left: 2px solid var(--gold);
+  padding: 2px 0 2px 14px;
+  margin-bottom: 16px;
+}
+
+.bn-passage blockquote {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.bn-passage .passage-link {
+  font-size: 0.82rem;
+}
+
+.bn-reflection,
+.bn-prayer {
+  margin: 0;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bn-prayer {
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.bn-questions {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.bn-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.bn-actions .rsvp-btn {
+  text-decoration: none;
+}
+
+.bn-end {
+  height: 0;
+  margin-top: -10px;
+  scroll-margin-bottom: 120px;
+}

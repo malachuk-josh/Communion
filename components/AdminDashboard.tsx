@@ -23,6 +23,18 @@ interface AdminUser {
   deactivated: boolean;
   /** Illumination: null for a guest, who has none */
   tier: Tier | null;
+  barnabas: boolean;
+}
+
+interface BarnabasSummary {
+  configured: boolean;
+  model: string;
+  perDay: number;
+  accountsOnly: boolean;
+  people: number;
+  today: { turns: number; tokensIn: number; tokensOut: number };
+  month: { turns: number; tokensIn: number; tokensOut: number };
+  turns: Record<string, number>;
 }
 
 type Tier = "standard" | "plus" | "unlimited";
@@ -63,6 +75,7 @@ interface Summary {
   totals: Record<string, number>;
   users: AdminUser[];
   ask: AskSummary;
+  barnabas: BarnabasSummary;
 }
 
 const TOTALS: { key: string; label: string }[] = [
@@ -98,6 +111,37 @@ export default function AdminDashboard() {
       .then(setData)
       .catch(() => setDenied(true));
   }, []);
+
+  /**
+   * Give someone Barnabas, or take him back.
+   *
+   * Every turn with him is paid for from the owner's key, on a much dearer
+   * model than Illumination, so he is given one account at a time.
+   */
+  const toggleBarnabas = async (u: AdminUser) => {
+    const next = !u.barnabas;
+    setBusyUser(u.userId);
+    try {
+      await api("/api/admin/barnabas", {
+        method: "POST",
+        body: { userId: u.userId, on: next },
+      });
+      setData((prev) =>
+        prev
+          ? {
+              ...prev,
+              users: prev.users.map((x) =>
+                x.userId === u.userId ? { ...x, barnabas: next } : x
+              ),
+            }
+          : prev
+      );
+    } catch (e) {
+      window.alert((e as Error).message);
+    } finally {
+      setBusyUser(null);
+    }
+  };
 
   /**
    * Erase the guests nobody named.
@@ -374,6 +418,45 @@ export default function AdminDashboard() {
         </p>
       </div>
 
+      {/* Barnabas, the devotional companion in the Journal. Turns and tokens
+          rather than dollars: he runs on a different model from Illumination,
+          and Anthropic's console has the bill. */}
+      <div className="section-head">
+        <h2>Barnabas</h2>
+      </div>
+      <div className="glass card admin-ask">
+        <div className="admin-totals">
+          <div className="admin-stat">
+            <strong>{data.barnabas.people}</strong>
+            <small>Accounts with him</small>
+          </div>
+          <div className="admin-stat">
+            <strong>{data.barnabas.today.turns}</strong>
+            <small>Turns today</small>
+          </div>
+          <div className="admin-stat">
+            <strong>{data.barnabas.month.turns}</strong>
+            <small>Turns, 30 days</small>
+          </div>
+          <div className="admin-stat">
+            <strong>
+              {Math.round(
+                (data.barnabas.month.tokensIn + data.barnabas.month.tokensOut) / 1000
+              ).toLocaleString()}
+              k
+            </strong>
+            <small>Tokens, 30 days</small>
+          </div>
+        </div>
+        <p className="admin-sub">
+          Off for everyone until you turn him on for an account in the table
+          below; owners always have him. Each account has{" "}
+          {data.barnabas.perDay} turns a day. Model: {data.barnabas.model}, which
+          costs far more a turn than Illumination, so watch the bill in
+          Anthropic&rsquo;s console.
+        </p>
+      </div>
+
       <div className="section-head">
         <h2>People ({data.users.length})</h2>
         {data.viewerIsOwner && unnamedGuestCount > 0 && (
@@ -412,6 +495,7 @@ export default function AdminDashboard() {
               <th>Last seen</th>
               <th>Trusted</th>
               <th>Illumination</th>
+              <th>Barnabas</th>
               {data.viewerIsOwner && <th />}
             </tr>
           </thead>
@@ -482,6 +566,37 @@ export default function AdminDashboard() {
                         {dollars(data.ask.people[u.userId].spend)}
                       </div>
                     )}
+                  </td>
+                  <td>
+                    {/* accounts only, and the owner's own is always on */}
+                    {data.viewerIsOwner &&
+                    !isMe &&
+                    (!u.guest || !data.barnabas.accountsOnly) ? (
+                      <button
+                        type="button"
+                        className={`rsvp-btn${u.barnabas ? " going" : ""}`}
+                        disabled={busyUser === u.userId}
+                        aria-pressed={u.barnabas}
+                        title={
+                          u.barnabas
+                            ? `Take Barnabas back from ${u.displayName}`
+                            : `Give ${u.displayName} Barnabas`
+                        }
+                        onClick={() => toggleBarnabas(u)}
+                      >
+                        <Icon name={u.barnabas ? "check" : "lock"} />{" "}
+                        {u.barnabas ? "On" : "Off"}
+                      </button>
+                    ) : (
+                      <span className="admin-sub">
+                        {u.barnabas ? `On${isMe ? " (you)" : ""}` : "—"}
+                      </span>
+                    )}
+                    {data.barnabas.turns[u.userId] ? (
+                      <div className="admin-sub">
+                        {data.barnabas.turns[u.userId]} turns today
+                      </div>
+                    ) : null}
                   </td>
                   {data.viewerIsOwner && (
                     <td className="admin-row-actions">

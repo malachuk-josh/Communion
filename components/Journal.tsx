@@ -14,6 +14,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon, { type IconName } from "@/components/Icon";
 import BackToMenu from "@/components/BackToMenu";
+import BarnabasCard from "@/components/BarnabasCard";
 import Devotional from "@/components/Devotional";
 import CommentaryGuide from "@/components/CommentaryGuide";
 import PlanReminderSheet, { reminderSummary } from "@/components/PlanReminderSheet";
@@ -1018,6 +1019,9 @@ export default function Journal() {
       <BackToMenu />
       <h1 className="page-title">{t("journal.title")}</h1>
       <p className="subtitle">{t("journal.subtitle")}</p>
+
+      {/* Barnabas, for a reader who has been given him; nothing otherwise */}
+      <BarnabasCard />
 
       {/* The same control the home screen uses, and the same classes: three
           chips that wrapped onto two rows are three segments of one switch
