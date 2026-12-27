@@ -11063,3 +11063,16 @@ body:has(.bn-dock) .back-pill {
     bottom: 88px;
   }
 }
+
+/* ---- Barnabas: a long conversation, folded to its last exchange ------------ */
+.bn-fold {
+  justify-self: center;
+  background: none;
+  border: 0;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.bn-fold-foot {
+  margin-top: 10px;
+}

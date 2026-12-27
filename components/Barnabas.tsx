@@ -71,6 +71,7 @@ const FILLER_DELAY_MS = 250;
 /** Hands-free: let the microphone go after this long with nothing said. */
 const QUIET_MS = 3 * 60 * 1000;
 const HANDS_FREE = "communion.barnabas.handsFree";
+const FOLDED = "communion.barnabas.folded";
 
 interface SayOptions {
   fresh?: boolean;
@@ -105,6 +106,13 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
   const [about, setAbout] = useState("");
   /** he moved the screen, or was left talking: the dock stays until dismissed */
   const [docked, setDocked] = useState(false);
+  /** a long conversation shown as its last exchange only, the rest folded away */
+  const [folded, setFolded] = useState(false);
+  useEffect(() => setFolded(readLocal(FOLDED) === "1"), []);
+  const fold = (on: boolean) => {
+    setFolded(on);
+    writeLocal(FOLDED, on ? "1" : "0");
+  };
   const [status, setStatus] = useState<BarnabasStatus | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [devotionals, setDevotionals] = useState<DevotionalCard[] | null>(null);
@@ -734,6 +742,12 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
       )
     : null;
 
+  // Folded, a conversation is its last exchange: what they last said and his
+  // answer to it. Everything before stays where it is, a tap away.
+  const lastAsked = turns.map((x) => x.role).lastIndexOf("user");
+  const canFold = lastAsked > 0;
+  const hideBefore = folded && canFold ? lastAsked : 0;
+
   const out = typeof status.left === "number" && status.left <= 0;
   const resetTime = status.resetsAt
     ? new Date(status.resetsAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
@@ -821,8 +835,13 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
             </div>
           ) : (
             <div className="bn-thread">
+              {hideBefore > 0 && (
+                <button type="button" className="passage-link bn-fold" onClick={() => fold(false)}>
+                  ↑ {t("barnabas.unfold", { n: String(hideBefore) })}
+                </button>
+              )}
               {turns.map((turn, i) =>
-                turn.role === "user" ? (
+                i < hideBefore ? null : turn.role === "user" ? (
                   <div key={i} className="ask-q">
                     {turn.text}
                   </div>
@@ -980,6 +999,16 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
                 <> · {t("barnabas.left", { n: String(status.left) })}</>
               )}
             </p>
+            {canFold && (
+              <button
+                type="button"
+                className="passage-link bn-fresh bn-fold-foot"
+                aria-pressed={folded}
+                onClick={() => fold(!folded)}
+              >
+                {t(folded ? "barnabas.unfoldAll" : "barnabas.fold")}
+              </button>
+            )}
             {turns.length > 0 && !full && (
               <button
                 type="button"
