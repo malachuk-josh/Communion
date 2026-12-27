@@ -1,12 +1,18 @@
 // What the owner can choose for Barnabas, and what he is set to when nothing
 // has been chosen. The same choices and the same defaults as in the Barnabas
-// app. No server code, so the Settings screen can import it.
+// app, but for the model: here he starts on the newest Opus. No server code,
+// so the Settings screen can import it.
 
 export const MODEL_CHOICES = [
   {
+    id: "claude-opus-5-6",
+    label: "Claude Opus 5.6",
+    note: "The newest Opus, and his default here. Deepest and warmest; the most expensive.",
+  },
+  {
     id: "claude-opus-5-5",
     label: "Claude Opus 5.5",
-    note: "Deepest and warmest. A little slower to start, and the most expensive.",
+    note: "The Opus he runs on in the Barnabas app. A little slower to start.",
   },
   {
     id: "claude-sonnet-5-5",
@@ -32,7 +38,7 @@ export const EFFORT_CHOICES = [
 ] as const;
 export type Effort = (typeof EFFORT_CHOICES)[number]["id"];
 
-export const DEFAULT_MODEL: ModelId = "claude-opus-5-5";
+export const DEFAULT_MODEL: ModelId = "claude-opus-5-6";
 export const DEFAULT_EFFORT: Effort = "low";
 export const DEFAULT_TONE = 0.5;
 export const DEFAULT_STABILITY = 0.6;
