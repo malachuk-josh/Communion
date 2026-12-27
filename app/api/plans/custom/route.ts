@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDisplayName, getUserId, nameNotAddress } from "@/lib/auth";
 import { db, keys } from "@/lib/db";
-import { isPlanId, planFields } from "@/lib/planReminders";
 import {
   MAX_DAYS,
   MAX_PLANS,
@@ -11,10 +10,9 @@ import {
   newCustomId,
   listPlan,
   publishPlan,
-  readCustomPlan,
   readCustomPlans,
+  removeCustomPlan,
   unlistPlan,
-  unpublishPlan,
   writeCustomPlan,
   type CustomPlan,
 } from "@/lib/customPlans";
@@ -72,7 +70,9 @@ export async function POST(req: Request) {
   }
   // Only new plans count against the ceiling: somebody at the limit must
   // still be able to correct what they already have.
-  if (!editing && Object.keys(mine).length >= MAX_PLANS) {
+  // nor do the plans made from devotionals, which are counted with those
+  const written = Object.values(mine).filter((p) => !p.devotional).length;
+  if (!editing && written >= MAX_PLANS) {
     return NextResponse.json(
       { error: `You can keep ${MAX_PLANS} plans of your own.` },
       { status: 409 }
@@ -90,6 +90,10 @@ export async function POST(req: Request) {
     // reader a second copy of a plan they had only renamed.
     ...(editing?.fromToken ? { fromToken: editing.fromToken } : {}),
   };
+  // a plan made from a devotional follows the devotional, not the builder
+  if (editing?.devotional) {
+    return NextResponse.json({ error: "No such plan." }, { status: 404 });
+  }
 
   /*
    * Listing is publishing plus a card on the shelf.
@@ -211,22 +215,6 @@ export async function DELETE(req: Request) {
   if (!isCustomId(id)) {
     return NextResponse.json({ error: "No such plan." }, { status: 400 });
   }
-  const kv = db();
-  const plan = await readCustomPlan(userId, id);
-  await kv.hdel(keys.userCustomPlans(userId), id);
-  for (const field of [id, ...planFields(id)]) {
-    await kv.hdel(keys.userPlans(userId), field);
-  }
-  // The published copy goes with it. "This cannot be undone" has to mean the
-  // plan is gone, not that it is gone from the author's account and still
-  // readable by anybody holding the link they sent last week.
-  if (plan?.share) await unpublishPlan(plan.share);
-
-  // Nothing left to be nudged about: come out of the set the sweep reads, the
-  // same way leaving a catalogue plan does (app/api/sync/route.ts).
-  const left = (await kv.hgetall(keys.userPlans(userId))) ?? {};
-  if (!Object.keys(left).some(isPlanId)) {
-    await kv.srem(keys.planUsers, userId);
-  }
+  await removeCustomPlan(userId, id);
   return NextResponse.json({ ok: true });
 }

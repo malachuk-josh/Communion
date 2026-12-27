@@ -100,6 +100,21 @@ async function sweepPlanReminders(): Promise<{ notified: number }> {
       if (done >= plan.days.length) continue;
       if (fields[`${field}:on`] === today) continue; // read today already
 
+      // A plan made from a devotional asks for the devotional: the day by its
+      // own name, and a tap that opens that day rather than the chapter.
+      if (plan.devotional) {
+        const title = plan.days[done].title;
+        await sendPushToUser(userId, {
+          title: plan.name,
+          body: title ? `Day ${done + 1} — ${title}` : `Day ${done + 1}`,
+          url: `/menu/journal/barnabas/${plan.devotional}?day=${done + 1}`,
+          tag: `plan-${plan.id}-${today}`,
+        }).catch(() => {});
+        await markNudged(userId, field, today);
+        notified++;
+        continue;
+      }
+
       const readings = plan.days[done].readings;
       const first = readings[0];
       const last = readings[readings.length - 1];

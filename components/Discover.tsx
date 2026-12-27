@@ -365,7 +365,9 @@ function PlansSection({ open }: { open: string | null }) {
   useEffect(() => {
     if (filter !== "custom" || mine !== null) return;
     api<{ plans: CustomPlanRow[] }>("/api/plans/custom")
-      .then((res) => setMine(res.plans))
+      // the ones written here: a plan made from a devotional follows the
+      // devotional, and is managed from it and from the Journal
+      .then((res) => setMine(res.plans.filter((p) => !p.devotional)))
       .catch(() => setMine([]));
   }, [filter, mine]);
 

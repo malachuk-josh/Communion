@@ -20,6 +20,16 @@
 import { randomUUID } from "crypto";
 import { isOwner } from "@/lib/admin";
 import { resolvedBarnabas } from "@/lib/barnabasSettings";
+import { getBook } from "@/lib/bible";
+import {
+  MAX_DAYS,
+  cleanName,
+  newCustomId,
+  readCustomPlan,
+  removeCustomPlan,
+  writeCustomPlan,
+  type Ref,
+} from "@/lib/customPlans";
 import { db, keys } from "@/lib/db";
 import {
   DEVOTIONAL_LIMITS,
@@ -311,14 +321,86 @@ export async function saveDevotional(
     updatedAt: now,
   };
   await db().hset(keys.userDevotionals(userId), { [saved.id]: JSON.stringify(saved) });
+  // the reading plan made from it says what the devotional now says
+  if (saved.plan) {
+    await writeDevotionalPlan(userId, saved, saved.plan).catch((err) =>
+      console.error("barnabas plan:", err)
+    );
+  }
   return saved;
+}
+
+// ---- a devotional as a reading plan -----------------------------------------
+//
+// A devotional can be walked as one of the reader's reading plans: a day of
+// it a day, with the hour it asks at, the reminder and the count of days all
+// kept where every other plan keeps them. The plan is a row of the reader's
+// own plans that names the devotional; this file writes it, and writes it
+// again whenever the devotional changes, so the two do not drift.
+
+/**
+ * The chapter each day is read from. A day that was left without a passage
+ * keeps company with its neighbour, so that day five of the plan is day five
+ * of the devotional whatever happened to day three.
+ */
+function planDaysOf(d: Devotional): Ref[][] {
+  const refs = d.days.map((day): Ref | null =>
+    day.passage && getBook(day.passage.b) ? [day.passage.b, day.passage.c] : null
+  );
+  let near = refs.find((r) => r !== null) ?? null;
+  if (!near) return [];
+  return refs.map((r) => {
+    if (r) near = r;
+    return [r ?? near!];
+  });
+}
+
+async function writeDevotionalPlan(userId: string, d: Devotional, planId: string): Promise<boolean> {
+  const days = planDaysOf(d).slice(0, MAX_DAYS);
+  if (days.length === 0) return false;
+  const had = await readCustomPlan(userId, planId);
+  await writeCustomPlan(userId, {
+    id: planId,
+    name: cleanName(d.title) || "Devotional",
+    days,
+    createdAt: had?.createdAt ?? Date.now(),
+    devotional: d.id,
+    titles: d.days.slice(0, MAX_DAYS).map((day) => day.title.slice(0, 80)),
+  });
+  return true;
+}
+
+/**
+ * Put one of their devotionals among their reading plans, at day nought, or
+ * pick it up again if they had left it. Null when it is not theirs, or has no
+ * passage to read on any day.
+ */
+export async function planFromDevotional(
+  userId: string,
+  id: string
+): Promise<{ planId: string; total: number } | null> {
+  const d = await readDevotional(userId, id);
+  if (!d) return null;
+  const planId = d.plan ?? newCustomId();
+  if (!(await writeDevotionalPlan(userId, d, planId))) return null;
+  const kv = db();
+  if (!d.plan) {
+    // written as it is, so this does not count as changing the devotional
+    await kv.hset(keys.userDevotionals(userId), { [id]: JSON.stringify({ ...d, plan: planId }) });
+  }
+  if ((await kv.hgetall(keys.userPlans(userId)))?.[planId] === undefined) {
+    await kv.hset(keys.userPlans(userId), { [planId]: 0 });
+  }
+  await kv.sadd(keys.planUsers, userId);
+  return { planId, total: Math.min(d.days.length, MAX_DAYS) };
 }
 
 export async function deleteDevotional(userId: string, id: string): Promise<boolean> {
   const d = await readDevotional(userId, id);
   if (!d) return false;
-  // its link goes with it
+  // its link goes with it, and so does the reading plan made from it
   if (d.share) await db().del(keys.sharedBarnabas(d.share));
+  if (d.plan) await removeCustomPlan(userId, d.plan);
   await db().hdel(keys.userDevotionals(userId), id);
   return true;
 }
@@ -402,6 +484,8 @@ const SHARE_TOKEN = /^[a-f0-9]{16}$/;
 /** What does not travel with a piece: where it is kept, and whose it was. */
 function bare<T extends Devotional | Sermon>(piece: T): T {
   const { share: _share, from: _from, sharedBy: _by, example: _example, ...rest } = piece;
+  // nor does the reading plan a devotional was made into
+  delete (rest as { plan?: string }).plan;
   return rest as T;
 }
 

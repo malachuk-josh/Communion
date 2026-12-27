@@ -903,9 +903,11 @@ export default function Journal() {
           icon: "plan" as IconName,
           category: "foundations" as const,
           name: own.name,
-          days: own.days.map((day) => ({
+          days: own.days.map((day, i) => ({
             readings: day.map(([b, c]) => ({ b, c })),
+            ...(own.titles?.[i] ? { title: own.titles[i] } : {}),
           })),
+          ...(own.devotional ? { devotional: own.devotional } : {}),
         },
         name: own.name,
         // Clamped, because a plan can be edited shorter than the reader has
@@ -1577,10 +1579,10 @@ function PlanRow({
       </div>
       <p className="jr-plan-meta">
         {next && target
-          ? `${t("journal.next", { n: String(done + 1) })} · ${readingLabel(
-              target,
-              bookName(target.b, lang)
-            )}`
+          ? `${t("journal.next", { n: String(done + 1) })} · ${
+              // a devotional's day goes by its own name
+              next.title ?? readingLabel(target, bookName(target.b, lang))
+            }`
           : t("discover.planDone")}
       </p>
     </>
@@ -1593,7 +1595,15 @@ function PlanRow({
       {/* from=journal so the reader lands with a way back — see the Reader's
           back pill. The Word is a whole screen with its own bottom bar and no
           other route home. */}
-      {target ? (
+      {plan.devotional ? (
+        // a plan made from a devotional opens the devotional, at its next day
+        <Link
+          href={`/menu/journal/barnabas/${plan.devotional}?day=${Math.min(done + 1, total)}`}
+          className="jr-go"
+        >
+          {body}
+        </Link>
+      ) : target ? (
         <Link href={readingHref(target, "journal")} className="jr-go">
           {body}
         </Link>

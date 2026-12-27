@@ -28,6 +28,8 @@ export interface Reading {
 export interface PlanDay {
   /** Chapters to read today — usually one, sometimes a short run */
   readings: Reading[];
+  /** what the day is called, in a plan made from a devotional */
+  title?: string;
 }
 
 export type PlanCategory =
@@ -54,6 +56,8 @@ export interface Plan {
   days: PlanDay[];
   /** set on the plans read with a commentary; see components/CommentaryGuide */
   guide?: PlanGuide;
+  /** the reader's devotional this plan walks, when it was made from one */
+  devotional?: string;
 }
 
 export const PLAN_CATEGORIES: PlanCategory[] = [

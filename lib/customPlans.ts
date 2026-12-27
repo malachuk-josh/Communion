@@ -23,6 +23,7 @@ import type {
   PublicPlanCard,
   Ref,
 } from "@/lib/customPlanTypes";
+import { isPlanId, planFields } from "@/lib/planReminders";
 import { getPlan, type Plan, type PlanDay } from "@/lib/plans";
 
 // The shapes themselves live in lib/customPlanTypes.ts, which the browser can
@@ -87,8 +88,9 @@ export function cleanName(input: unknown): string {
 
 /** The stored shape, in the shape the rest of the app understands. */
 export function toPlan(custom: CustomPlan): Plan {
-  const days: PlanDay[] = custom.days.map((day) => ({
+  const days: PlanDay[] = custom.days.map((day, i) => ({
     readings: day.map(([b, c]) => ({ b, c })),
+    ...(custom.titles?.[i] ? { title: custom.titles[i] } : {}),
   }));
   return {
     id: custom.id,
@@ -102,6 +104,7 @@ export function toPlan(custom: CustomPlan): Plan {
     // the reader's own browser.
     name: custom.name,
     days,
+    ...(custom.devotional ? { devotional: custom.devotional } : {}),
   };
 }
 
@@ -164,6 +167,31 @@ export async function resolvePlan(
   if (!isCustomId(planId)) return undefined;
   const custom = await readCustomPlan(userId, planId);
   return custom ? toPlan(custom) : undefined;
+}
+
+/**
+ * Take one of a reader's own plans away outright: the plan, where they stood
+ * in it, the hour it asked at, and the copy published under its link.
+ */
+export async function removeCustomPlan(userId: string, id: string): Promise<void> {
+  if (!isCustomId(id)) return;
+  const kv = db();
+  const plan = await readCustomPlan(userId, id);
+  await kv.hdel(keys.userCustomPlans(userId), id);
+  for (const field of [id, ...planFields(id)]) {
+    await kv.hdel(keys.userPlans(userId), field);
+  }
+  // The published copy goes with it. "This cannot be undone" has to mean the
+  // plan is gone, not that it is gone from the author's account and still
+  // readable by anybody holding the link they sent last week.
+  if (plan?.share) await unpublishPlan(plan.share);
+
+  // Nothing left to be nudged about: come out of the set the sweep reads, the
+  // same way leaving a catalogue plan does (app/api/sync/route.ts).
+  const left = (await kv.hgetall(keys.userPlans(userId))) ?? {};
+  if (!Object.keys(left).some(isPlanId)) {
+    await kv.srem(keys.planUsers, userId);
+  }
 }
 
 // ---- sharing -------------------------------------------------------------

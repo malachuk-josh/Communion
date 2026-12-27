@@ -22,6 +22,14 @@ export interface CustomPlanRow {
   fromToken?: string;
   /** listed in the public directory for anyone to find */
   listed?: boolean;
+  /**
+   * The devotional this plan walks, a day of it a day, when it was made from
+   * one of the reader's devotionals (lib/barnabas.ts). Such a plan is kept in
+   * step with the devotional rather than edited in the builder.
+   */
+  devotional?: string;
+  /** and what each of its days is called, for the row and the reminder */
+  titles?: string[];
 }
 
 /**

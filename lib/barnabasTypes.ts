@@ -28,6 +28,8 @@ export interface Devotional {
   summary: string;
   lang: "en" | "es";
   days: DevotionalDay[];
+  /** the reading plan made from it, a day of it a day, once there is one */
+  plan?: string;
   /** one of the reference pieces the app put there (lib/barnabasExamples) */
   example?: boolean;
   /** the link it is shared by, once it has been shared */

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AddShared, useShare } from "@/components/BarnabasShare";
+import DevotionalPlan from "@/components/DevotionalPlan";
 import Icon from "@/components/Icon";
 import { getBook } from "@/lib/bible";
 import { api } from "@/lib/client";
@@ -43,9 +44,13 @@ export default function DevotionalReader({ id, shared }: { id: string; shared?: 
         if (!live) return;
         setDev(r.devotional);
         setAi(!!r.ai);
-        // open on the day they were last on
+        // open on the day a reminder or their reading plan asked for, or
+        // else on the day they were last on
+        const asked = Number(new URLSearchParams(window.location.search).get("day")) - 1;
         const kept = Number(window.localStorage.getItem(placeKey));
-        if (Number.isInteger(kept) && kept > 0 && kept < r.devotional.days.length) setDay(kept);
+        const within = (n: number) => Number.isInteger(n) && n >= 0 && n < r.devotional.days.length;
+        if (within(asked)) setDay(asked);
+        else if (within(kept)) setDay(kept);
       })
       .catch(() => live && setDev(null));
     return () => {
@@ -186,6 +191,7 @@ export default function DevotionalReader({ id, shared }: { id: string; shared?: 
         <AddShared token={shared.token} mine={shared.mine} />
       ) : (
         <>
+          <DevotionalPlan dev={dev} day={at} onGo={go} />
           <div className="bn-actions">
             {ai && (
               <Link href={`/menu/journal/barnabas?d=${dev.id}`} className="rsvp-btn">

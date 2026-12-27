@@ -10957,3 +10957,27 @@ select.bn-status {
   color: var(--ink-dim);
   font-size: 0.9rem;
 }
+
+/* ---- Barnabas: a devotional as a reading plan ------------------------------ */
+.bn-plan {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.bn-plan strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bn-plan .cal-hint {
+  margin: 0;
+}
+
+.bn-plan .jr-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
