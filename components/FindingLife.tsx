@@ -104,6 +104,7 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
         <Verse verse={w.news.verse} />
       </section>
 
+      <div className="fl-tomb" aria-hidden />
       <section className="fl-plain">
         <p className="fl-label">{w.restored.label}</p>
         <h2>{w.restored.heading}</h2>

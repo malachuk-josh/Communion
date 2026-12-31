@@ -11416,6 +11416,12 @@ body:has(.bn-dock) .back-pill {
   background: linear-gradient(rgba(4, 54, 82, 0.1), rgba(4, 54, 82, 0.28)), url("/finding-life/lake.webp") center / cover;
 }
 
+/* the open tomb and the crosses, at its own shape so neither is cut off */
+.fl-tomb {
+  aspect-ratio: 2 / 1;
+  background: url("/finding-life/tomb.webp") center / cover;
+}
+
 .fl-asks {
   margin: 0;
   padding: 0;
