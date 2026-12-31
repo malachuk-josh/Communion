@@ -56,6 +56,7 @@ export default function PushPrompt() {
       typeof window === "undefined" ||
       // not over the page a shared link opens: that page asks one thing
       window.location.pathname.startsWith("/get") ||
+      window.location.pathname.startsWith("/finding-life") ||
       !("serviceWorker" in navigator) ||
       !("PushManager" in window) ||
       !("Notification" in window)

@@ -396,7 +396,8 @@ export default function Nav() {
   };
   const isMenu =
     (!isJournal && pathname.startsWith("/menu")) ||
-    pathname.startsWith("/settings");
+    pathname.startsWith("/settings") ||
+    pathname.startsWith("/finding-life");
 
   return (
     <>

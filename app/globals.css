@@ -11284,3 +11284,287 @@ body:has(.bn-dock) .back-pill {
 .bn-fold-foot {
   margin-top: 10px;
 }
+
+/* ---------- Finding Life (components/FindingLife) ----------
+   The church's own colours, the same in every theme: this page is handed
+   from person to person and looks alike to whoever opens it. */
+.fl {
+  --fl-deep: #063f61;
+  --fl-blue: #07547f;
+  --fl-ink: #123f56;
+  --fl-text: #38505d;
+  --fl-aqua: #0cc4c6;
+  --fl-pale: #8eeaf0;
+  overflow: hidden;
+  max-width: 720px;
+  margin: 0 auto;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--fl-text);
+  font-family: var(--fl-body), Georgia, serif;
+  font-size: 1.22rem;
+  line-height: 1.55;
+  box-shadow: 0 12px 40px rgba(3, 39, 62, 0.28);
+}
+
+.fl section,
+.fl-hero {
+  padding: 44px 26px;
+}
+
+.fl h1,
+.fl h2,
+.fl h3 {
+  margin: 0 0 18px;
+  font-family: var(--fl-heading), "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0;
+  color: var(--fl-ink);
+  text-wrap: balance;
+}
+
+.fl h1 {
+  font-size: clamp(2.3rem, 9.5vw, 3.4rem);
+}
+
+.fl h2 {
+  font-size: clamp(1.75rem, 7vw, 2.4rem);
+}
+
+.fl h3 {
+  font-size: 1.5rem;
+}
+
+.fl p {
+  margin: 0 0 16px;
+}
+
+.fl .fl-label {
+  margin-bottom: 12px;
+  font-family: var(--fl-heading), "Trebuchet MS", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #0b7285;
+}
+
+.fl-hero {
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(145deg, #2bb8c8 0%, #0f7f9f 38%, var(--fl-blue) 68%, var(--fl-deep) 100%);
+}
+
+.fl-hero h1,
+.fl-hero h2,
+.fl-photo h2,
+.fl-band h2 {
+  color: #fff;
+}
+
+.fl .fl-hero .fl-label {
+  color: #fff;
+}
+
+.fl .fl-photo .fl-label,
+.fl .fl-response > .fl-label {
+  color: var(--fl-pale);
+}
+
+.fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fl-deep);
+  font-family: var(--fl-heading), "Trebuchet MS", sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.fl-btn:hover,
+.fl-btn:focus-visible {
+  background: #ddf8fa;
+}
+
+.fl-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.fl-photo {
+  color: #fff;
+  background-position: center;
+  background-size: cover;
+}
+
+.fl-stars {
+  background-color: var(--fl-deep);
+  background-image: linear-gradient(90deg, rgba(3, 39, 62, 0.92) 0%, rgba(4, 54, 82, 0.68) 45%, rgba(4, 54, 82, 0.1) 100%),
+    url("/finding-life/stars.webp");
+}
+
+.fl-lake {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(rgba(4, 54, 82, 0.1), rgba(4, 54, 82, 0.28)), url("/finding-life/lake.webp") center / cover;
+}
+
+.fl-asks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fl-asks li {
+  margin: 0 0 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--fl-aqua);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.fl .fl-answer {
+  margin: 26px 0 0;
+  padding: 24px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ddf8fa, #a8edf1);
+  color: var(--fl-ink);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.fl-tint {
+  background: #f3fbfc;
+}
+
+.fl-band {
+  color: #fff;
+  background: linear-gradient(135deg, var(--fl-blue), var(--fl-deep));
+}
+
+.fl-verse {
+  margin: 0;
+  text-align: center;
+}
+
+.fl-verse blockquote {
+  margin: 0 0 12px;
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.fl-verse a {
+  font-family: var(--fl-heading), "Trebuchet MS", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #0b7285;
+}
+
+.fl-band .fl-verse a {
+  color: var(--fl-pale);
+}
+
+.fl-tint .fl-verse {
+  margin-top: 28px;
+  padding: 26px 0 4px;
+  border-top: 2px solid var(--fl-aqua);
+  color: var(--fl-ink);
+}
+
+.fl-response .fl-verse {
+  margin: 28px 0 32px;
+}
+
+.fl-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fl;
+}
+
+.fl-steps li {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 4px 0 4px 52px;
+  counter-increment: fl;
+}
+
+.fl-steps li::before {
+  content: counter(fl);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fl-blue);
+  color: #fff;
+  font-family: var(--fl-heading), "Trebuchet MS", sans-serif;
+  font-size: 1rem;
+  line-height: 36px;
+  text-align: center;
+}
+
+.fl-prayer {
+  padding: 28px 22px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--fl-text);
+}
+
+.fl-prayer blockquote {
+  margin: 18px 0 0;
+  padding: 20px 20px 6px;
+  border-left: 4px solid var(--fl-aqua);
+  border-radius: 0 12px 12px 0;
+  background: #edf9fb;
+  color: var(--fl-ink);
+  font-size: 1.28rem;
+}
+
+.fl-help {
+  text-align: center;
+}
+
+.fl-help address {
+  font-style: normal;
+}
+
+.fl-help address a {
+  color: var(--fl-blue);
+}
+
+.fl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fl-btn-line {
+  border: 2px solid var(--fl-blue);
+  color: var(--fl-blue);
+}
+
+@media (min-width: 700px) {
+  .fl section,
+  .fl-hero {
+    padding: 60px 64px;
+  }
+}

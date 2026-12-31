@@ -23,6 +23,7 @@ export default function ThemePrompt() {
 
   useEffect(() => {
     if (window.location.pathname.startsWith("/get")) return;
+    if (window.location.pathname.startsWith("/finding-life")) return;
     if (readLocal(WELCOMED_KEY) !== "1") return;
     if (readLocal(THEME_ASKED_KEY) === "1") return;
     if (document.documentElement.dataset.theme === "white") {

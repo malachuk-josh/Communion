@@ -37,6 +37,8 @@ export const TABS_AT: Record<string, { page: string; tabs: readonly string[] }> 
 export const MENU_ITEMS: MenuItem[] = [
   { href: "/settings", icon: "gear", key: "settings" },
   { href: "/menu/about", icon: "dove", key: "about" },
+  // "Share the Gospel": the Finding Life page (components/FindingLife)
+  { href: "/finding-life", icon: "cross", key: "gospel" },
 ];
 
 /**

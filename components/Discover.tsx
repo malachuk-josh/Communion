@@ -170,6 +170,12 @@ export default function Discover() {
       ) : (
         <>
           <VerseOfDay />
+          {/* to Finding Life: the gospel in one page, to read and to send */}
+          <div className="share-pill-row">
+            <Link href="/finding-life" className="share-pill">
+              <Icon name="cross" /> {t("menu.gospel")}
+            </Link>
+          </div>
           <TopicsSection />
           {/* the books, above the plans: reading materials sit together, and
               the covers are seen before the long list of plans */}

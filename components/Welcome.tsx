@@ -44,6 +44,8 @@ export default function Welcome() {
     // devotional, sermon, verse or collection opens as itself. The tour is
     // still owed, and is given when they step from there into the app.
     if (pathname?.startsWith("/shared")) return;
+    // The gospel, sent to someone (components/FindingLife): the same.
+    if (pathname?.startsWith("/finding-life")) return;
     try {
       if (readLocal(WELCOMED_KEY) === "1") return;
     } catch {

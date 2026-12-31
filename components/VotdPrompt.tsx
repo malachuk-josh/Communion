@@ -39,6 +39,7 @@ export default function VotdPrompt() {
   useEffect(() => {
     if (!ready || !pushSupported()) return;
     if (window.location.pathname.startsWith("/get")) return;
+    if (window.location.pathname.startsWith("/finding-life")) return;
     if (Notification.permission === "denied") return;
     let cancelled = false;
     let timer = 0;
