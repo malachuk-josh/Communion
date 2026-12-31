@@ -11399,6 +11399,25 @@ body:has(.bn-dock) .back-pill {
   height: 18px;
 }
 
+.fl-film {
+  margin: 26px 0 18px;
+}
+
+.fl-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: #03273e;
+  box-shadow: 0 10px 30px rgba(3, 39, 62, 0.4);
+}
+
+.fl-film figcaption {
+  margin-top: 10px;
+  font-size: 1.05rem;
+}
+
 .fl-photo {
   color: #fff;
   background-position: center;

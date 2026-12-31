@@ -88,6 +88,19 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
         <p className="fl-label">{w.kicker}</p>
         <h1>{w.title}</h1>
         <p>{w.lead}</p>
+        {/* tap to play, with sound; only the still is fetched until then */}
+        <figure className="fl-film">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster="/finding-life/film-poster.jpg"
+            aria-label={w.film}
+          >
+            <source src="/finding-life/film.mp4" type="video/mp4" />
+          </video>
+          <figcaption>{w.film}</figcaption>
+        </figure>
         {share}
       </header>
 
