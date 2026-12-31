@@ -1,5 +1,6 @@
 import Reader from "@/components/Reader";
 import { getBook } from "@/lib/bible";
+import { asCameFrom } from "@/lib/cameFrom";
 
 export default async function ReaderPage({
   searchParams,
@@ -19,9 +20,8 @@ export default async function ReaderPage({
       initialVerse={
         valid && Number.isInteger(verse) && verse >= 1 ? verse : undefined
       }
-      // where the reader was sent from, so the way back is offered. An
-      // allowlist and not the raw value: this ends up in an href.
-      initialFrom={from === "journal" ? "journal" : undefined}
+      // where the reader was sent from, so the way back is offered
+      initialFrom={asCameFrom(typeof from === "string" ? from : null) ?? undefined}
     />
   );
 }

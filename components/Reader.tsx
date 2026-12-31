@@ -42,6 +42,7 @@ import { HL_COLORS, HL_SWATCH, hlColor, type HlColor } from "@/lib/highlight";
 import { markRead } from "@/lib/tracker";
 import { api, guestId } from "@/lib/client";
 import BookNav from "@/components/BookNav";
+import { asCameFrom, wayBack, type CameFrom, type Landing } from "@/lib/cameFrom";
 import Icon from "@/components/Icon";
 import ChapterMap from "@/components/ChapterMap";
 import StudyPictures from "@/components/StudyPictures";
@@ -207,7 +208,7 @@ export default function Reader({
   initialChapter?: number;
   initialVerse?: number;
   /** the screen that sent the reader here, if it wants a way back offered */
-  initialFrom?: "journal";
+  initialFrom?: CameFrom;
 } = {}) {
   const { lang, t } = useI18n();
   const deepLinked = initialBook !== undefined;
@@ -226,8 +227,14 @@ export default function Reader({
    * reader may read on past the chapter they landed on and the way home does
    * not stop being the way home.
    */
-  const [cameFrom, setCameFrom] = useState<"journal" | null>(
+  const [cameFrom, setCameFrom] = useState<CameFrom | null>(
     initialFrom ?? null
+  );
+  // the verse they were sent to, for a page that takes them back to its place
+  const [landed, setLanded] = useState<Landing | null>(
+    initialBook && initialChapter
+      ? { b: initialBook, c: initialChapter, v: initialVerse }
+      : null
   );
   const [translation, setTranslation] = useState(DEFAULT_TRANSLATION);
   const [bookNr, setBookNr] = useState(initialBook ?? DEFAULT_BOOK);
@@ -2031,8 +2038,11 @@ export default function Reader({
   // the address bar, for the visit the cached shell could not know about
   useEffect(() => {
     if (cameFrom) return;
-    const from = new URLSearchParams(window.location.search).get("from");
-    if (from === "journal") setCameFrom("journal");
+    const from = asCameFrom(new URLSearchParams(window.location.search).get("from"));
+    if (!from) return;
+    setCameFrom(from);
+    const at = deepLinkFromUrl();
+    if (at) setLanded({ b: at.bookNr, c: at.chapter, v: at.verse });
     // once, on arrival
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -4021,10 +4031,10 @@ export default function Reader({
         /* Only with the cross-reference stack empty. A reader following a
            chain of references wants the step back before the way out, and two
            pills in the same place would be one pill too many. */
-        cameFrom === "journal" && (
-          <Link className="glass back-pill" href="/menu/journal">
+        cameFrom && (
+          <Link className="glass back-pill" href={wayBack(cameFrom, landed).href}>
             <Icon name="back" />
-            {t("reader.backToJournal")}
+            {t(wayBack(cameFrom, landed).label)}
           </Link>
         )
       )}

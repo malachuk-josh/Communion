@@ -8,11 +8,13 @@
 
 import { EB_Garamond, Spinnaker } from "next/font/google";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import ShareSheet from "@/components/ShareSheet";
+import { verseAnchor, type CameFrom } from "@/lib/cameFrom";
 import { CHURCH, FINDING_LIFE, findingLifeUrl, type TractVerse } from "@/lib/findingLife";
 import { useI18n, type Lang } from "@/lib/i18n";
+import { scrollToY, scrollY, scrollerTop, viewportH } from "@/lib/scroller";
 
 const heading = Spinnaker({
   weight: "400",
@@ -29,13 +31,14 @@ const body = EB_Garamond({
   variable: "--fl-body",
 });
 
-function Verse({ verse }: { verse: TractVerse }) {
+/** A verse, whose reference opens it in The Word with the way back offered. */
+function Verse({ verse, from }: { verse: TractVerse; from: CameFrom }) {
   const { b, c, v } = verse.at;
   return (
-    <figure className="fl-verse">
+    <figure className="fl-verse" id={verseAnchor(verse.at)}>
       <blockquote>“{verse.text}”</blockquote>
       <figcaption>
-        <Link href={`/?b=${b}&c=${c}&v=${v}`}>{verse.ref}</Link>
+        <Link href={`/?b=${b}&c=${c}&v=${v}&from=${from}`}>{verse.ref}</Link>
       </figcaption>
     </figure>
   );
@@ -49,6 +52,30 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
   const lang = fixed ?? mine;
   const w = FINDING_LIFE[lang];
   const [sharing, setSharing] = useState(false);
+  // back from The Word to this same page, whichever address it was read at
+  const from: CameFrom = fixed === "es" ? "finding-life-es" : "finding-life";
+
+  // Coming back from a verse, land on that verse and not at the top. The app
+  // starts every new screen at its top over a few frames (lib/scroller), so
+  // this waits for them, and gives way to a reader already scrolling.
+  useEffect(() => {
+    const verse = /^#(verse-[\d-]+)$/.exec(window.location.hash)?.[1];
+    if (!verse) return;
+    let frame = 0;
+    let left = 4;
+    const step = () => {
+      if (left-- > 0) {
+        frame = requestAnimationFrame(step);
+        return;
+      }
+      const el = document.getElementById(verse);
+      if (!el || scrollY() > 40) return;
+      const box = el.getBoundingClientRect();
+      scrollToY(scrollY() + box.top - scrollerTop() - Math.max(24, (viewportH() - box.height) / 3));
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const share = (
     <button type="button" className="fl-btn" onClick={() => setSharing(true)}>
       <Icon name="share" /> {w.share.button}
@@ -82,7 +109,7 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
         <p className="fl-label">{w.made.label}</p>
         <h2>{w.made.heading}</h2>
         {paragraphs(w.made.body)}
-        <Verse verse={w.made.verse} />
+        <Verse verse={w.made.verse} from={from} />
       </section>
 
       <div className="fl-lake" aria-hidden />
@@ -92,7 +119,7 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
         {paragraphs(w.wrong.body)}
       </section>
       <section className="fl-band">
-        <Verse verse={w.wrong.verse} />
+        <Verse verse={w.wrong.verse} from={from} />
       </section>
 
       <section className="fl-tint">
@@ -101,7 +128,7 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
         {paragraphs(w.news.body)}
       </section>
       <section className="fl-band">
-        <Verse verse={w.news.verse} />
+        <Verse verse={w.news.verse} from={from} />
       </section>
 
       <div className="fl-tomb" aria-hidden />
@@ -120,7 +147,7 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
         <p className="fl-label">{w.response.label}</p>
         <h2>{w.response.heading}</h2>
         {paragraphs(w.response.body)}
-        <Verse verse={w.response.verse} />
+        <Verse verse={w.response.verse} from={from} />
         <div className="fl-prayer">
           <p className="fl-label">{w.faith.label}</p>
           <h3>{w.faith.heading}</h3>
