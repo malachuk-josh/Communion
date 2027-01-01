@@ -11393,6 +11393,16 @@ body:has(.bn-dock) .back-pill {
   color: var(--fl-pale);
 }
 
+/* the home screen's gold button, in the app's lettering rather than the tract's */
+.fl .share-pill {
+  margin-top: 8px;
+  /* the gold lets a little through: white behind it, not the tract's blue */
+  background-color: #fff;
+  font-family: var(--sans);
+  font-size: 15.04px;
+  line-height: 1.55;
+}
+
 .fl-btn {
   display: inline-flex;
   align-items: center;

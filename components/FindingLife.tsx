@@ -76,9 +76,10 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, []);
+  // the same gold button that brings people here from the home screen
   const share = (
-    <button type="button" className="fl-btn" onClick={() => setSharing(true)}>
-      <Icon name="share" /> {w.share.button}
+    <button type="button" className="share-pill" onClick={() => setSharing(true)}>
+      <Icon name="cross" /> {w.share.title}
     </button>
   );
 

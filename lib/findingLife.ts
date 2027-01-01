@@ -32,7 +32,6 @@ export interface Tract {
   faith: { label: string; heading: string; body: string; prayer: string[] };
   help: { heading: string; body: string; text: string; visit: string };
   share: {
-    button: string;
     title: string;
     scan: string;
     send: string;
@@ -140,7 +139,6 @@ const en: Tract = {
     visit: "Plan Your Visit",
   },
   share: {
-    button: "Share Finding Life",
     title: "Share the Gospel",
     scan: "Show this to someone: they point their phone’s camera at it, and Finding Life opens.",
     send: "Send the link",
@@ -252,7 +250,6 @@ const es: Tract = {
     visit: "Planea tu visita",
   },
   share: {
-    button: "Comparte Encuentra la vida",
     title: "Comparte el evangelio",
     scan: "Muéstraselo a alguien: apunta la cámara de su teléfono al código, y se abre Encuentra la vida.",
     send: "Enviar el enlace",
