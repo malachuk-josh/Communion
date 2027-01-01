@@ -47,7 +47,7 @@ const en: Tract = {
   kicker: "A message about purpose, life, and Jesus",
   title: "Finding the Life You Were Made For",
   lead: "We all carry deep questions about why we are here, what gives life meaning, and what happens after death. The Bible gives a clear and hope-filled answer.",
-  film: "Watch the message · 3½ minutes",
+  film: "Watch the message · 3 minutes",
   questions: {
     label: "The Big Questions",
     heading: "We all sense that life should mean something.",
@@ -159,7 +159,7 @@ const es: Tract = {
   kicker: "Un mensaje sobre el propósito, la vida y Jesús",
   title: "Encuentra la vida para la que fuiste creado",
   lead: "Todos llevamos dentro preguntas profundas: por qué estamos aquí, qué le da sentido a la vida y qué sucede después de la muerte. La Biblia da una respuesta clara y llena de esperanza.",
-  film: "Mira el mensaje · 3½ minutos (en inglés)",
+  film: "Mira el mensaje · 3 minutos (en inglés)",
   questions: {
     label: "Las grandes preguntas",
     heading: "Todos sentimos que la vida debe tener un significado.",
