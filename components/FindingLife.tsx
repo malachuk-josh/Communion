@@ -76,10 +76,11 @@ export default function FindingLife({ lang: fixed }: { lang?: Lang }) {
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, []);
-  // the same gold button that brings people here from the home screen
+  // the same gold button that brings people here from the home screen, with
+  // the share symbol added: here it opens the share sheet
   const share = (
     <button type="button" className="share-pill" onClick={() => setSharing(true)}>
-      <Icon name="cross" /> {w.share.title}
+      <Icon name="cross" /> {w.share.title} <Icon name="share" />
     </button>
   );
 
