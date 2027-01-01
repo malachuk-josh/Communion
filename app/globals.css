@@ -11076,6 +11076,28 @@ select.bn-status {
   margin: 6px 0 0;
 }
 
+.bn-mics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--ink-dim);
+}
+
+.bn-mics select {
+  flex: 1;
+  min-width: 0;
+  max-width: 22rem;
+  font: inherit;
+  color: var(--ink);
+}
+
+.bn-mics meter {
+  width: 72px;
+}
+
 .bn-hands {
   min-height: 0;
   margin-top: 12px;

@@ -428,9 +428,29 @@ export interface ListenerEvents {
   /** why listening failed, as a key the page has words for */
   onError: (reason: ListenError) => void;
   onClose: () => void;
+  /** how loud the microphone is right now, 0 to 1 */
+  onLevel?: (level: number) => void;
+  /** a microphone opened, or listening moved to another one */
+  onMic?: () => void;
 }
 
-export type ListenError = "blocked" | "unheard" | "lost" | "limit" | "unavailable";
+export type ListenError =
+  | "blocked"
+  | "missing"
+  | "busy"
+  | "silent"
+  | "unheard"
+  | "lost"
+  | "limit"
+  | "unavailable";
+
+/** Why a microphone would not open, from the browser's own name for it. */
+function micProblem(err: unknown): "blocked" | "missing" | "busy" {
+  const name = (err as { name?: string } | null)?.name;
+  if (name === "NotAllowedError" || name === "SecurityError") return "blocked";
+  if (name === "NotFoundError" || name === "OverconstrainedError") return "missing";
+  return "busy";
+}
 
 export interface Listener {
   start(): Promise<void>;
@@ -447,6 +467,14 @@ export interface Listener {
  * Barnabas, or when they leave the app.
  */
 const MIC_HOLD_MS = 5 * 60 * 1000;
+/** Quieter than this is an empty room, or a microphone nobody is near. Speech is ten times louder. */
+const QUIET_LEVEL = 0.015;
+/** Seconds of that from the start before the other microphones are tried, and before saying so. */
+const TRY_OTHERS_AFTER = 2;
+const SAY_SILENT_AFTER = 8;
+/** Not microphones: these hear the computer's own sound, Barnabas included. */
+const LOOPBACK = /stereo mix|loopback|blackhole/i;
+const MIC_CHOICE = "communion.barnabas.mic";
 let heldMic: MediaStream | null = null;
 let micTimer: ReturnType<typeof setTimeout> | null = null;
 let watchingMic = false;
@@ -462,7 +490,39 @@ async function takeMic(constraints: MediaStreamConstraints): Promise<MediaStream
     held.getAudioTracks().forEach((t) => (t.enabled = true));
     return held;
   }
-  return navigator.mediaDevices.getUserMedia(constraints);
+  return openMic(constraints);
+}
+
+/*
+ * A computer can have several microphones, and the one it calls its own may be
+ * unplugged, in use, or unable to take the sound clean-up asked for. So when
+ * the usual way fails, it is asked for plainly, and then each other microphone
+ * is tried. A refusal is an answer, and is not asked again.
+ */
+async function openMic(constraints: MediaStreamConstraints): Promise<MediaStream> {
+  const media = navigator.mediaDevices;
+  let first: unknown;
+  try {
+    return await media.getUserMedia(constraints);
+  } catch (err) {
+    if (micProblem(err) === "blocked") throw err;
+    first = err;
+  }
+  const others = (await media.enumerateDevices?.().catch(() => [])) ?? [];
+  const tries: MediaStreamConstraints[] = [
+    { audio: true },
+    ...others
+      .filter((d) => d.kind === "audioinput" && d.deviceId && d.deviceId !== "default" && !LOOPBACK.test(d.label))
+      .map((d) => ({ audio: { deviceId: { exact: d.deviceId } } })),
+  ];
+  for (const t of tries) {
+    try {
+      return await media.getUserMedia(t);
+    } catch (err) {
+      if (micProblem(err) === "blocked") throw err;
+    }
+  }
+  throw first;
 }
 
 function holdMic(stream: MediaStream) {
@@ -483,6 +543,41 @@ function holdMic(stream: MediaStream) {
     window.addEventListener("pagehide", releaseMic);
   }
 }
+
+/** A computer, where there can be several microphones to choose from. A phone picks its own. */
+const choosesMic = () =>
+  typeof window !== "undefined" &&
+  !("audioSession" in navigator) &&
+  !!window.matchMedia?.("(pointer: fine)").matches;
+
+/**
+ * Which microphone to use on this computer. An id is one they picked; "~" and
+ * an id is the one the search below settled on; "" is the computer's own.
+ */
+export function savedMic(id?: string): string {
+  try {
+    if (id !== undefined) localStorage.setItem(MIC_CHOICE, id);
+    return localStorage.getItem(MIC_CHOICE) ?? "";
+  } catch {
+    return ""; // no storage: found again next time
+  }
+}
+
+/** This computer's microphones, once it has let the page see their names. */
+export async function listMics(): Promise<MediaDeviceInfo[]> {
+  if (!choosesMic()) return [];
+  const all = (await navigator.mediaDevices?.enumerateDevices?.().catch(() => null)) ?? [];
+  // "default" and "communications" repeat a real one
+  return all.filter(
+    (d) => d.kind === "audioinput" && d.label && !/^(default|communications)$/.test(d.deviceId)
+  );
+}
+
+const loudest = (samples: Float32Array) => {
+  let m = 0;
+  for (const v of samples) m = Math.max(m, Math.abs(v));
+  return m;
+};
 
 /** Let the held microphone go. */
 export function releaseMic() {
@@ -505,6 +600,13 @@ interface DGResult {
   channel?: { alternatives?: { transcript?: string }[] };
 }
 
+interface Spare {
+  id: string;
+  stream: MediaStream;
+  source: MediaStreamAudioSourceNode;
+  meter: AnalyserNode;
+}
+
 /** Live speech-to-text: words as they are spoken, and the end of each thought. */
 export class CloudListener implements Listener {
   private ws: WebSocket | null = null;
@@ -515,6 +617,8 @@ export class CloudListener implements Listener {
   private finals: string[] = [];
   private interim = "";
   private closed = false;
+  /** the computer's other microphones, while this one has yet to hear anyone; null once it has */
+  private spares: Spare[] | null = [];
 
   constructor(
     private readonly lang: "en" | "es",
@@ -535,6 +639,19 @@ export class CloudListener implements Listener {
     if (!Ctor || !navigator.mediaDevices?.getUserMedia) throw new ListenFailure("unavailable");
     this.ctx = new Ctor();
     void this.ctx.resume();
+    // How far listening got, how loud the microphone was and how many answers
+    // came back (never the words), for the server's log: from there, a computer
+    // that cannot hear looks the same as one nobody is using.
+    let step = "pass";
+    let peak = 0;
+    let answers = 0;
+    const rate = this.ctx.sampleRate;
+    if (choosesMic()) {
+      setTimeout(() => {
+        const r = [step, rate, Math.round(peak * 1000), answers].join(".");
+        void fetch(`/api/barnabas/listen?report=${r}`, { headers: { "x-guest-id": guestId() } }).catch(() => {});
+      }, 7000);
+    }
     const pass = await fetch("/api/barnabas/listen", { headers: { "x-guest-id": guestId() } });
     if (!pass.ok) throw new ListenFailure(pass.status === 429 ? "limit" : "unavailable");
     const { token, keyterms, pauseMs } = (await pass.json()) as {
@@ -544,14 +661,16 @@ export class CloudListener implements Listener {
     };
     const pause = clampPause(pauseMs ?? DEFAULT_PAUSE_MS);
 
+    step = "mic";
+    // echo cancellation keeps him from hearing himself, which is what makes
+    // interrupting work
+    const audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
     try {
-      this.stream = await takeMic({
-        // echo cancellation keeps him from hearing himself, which is what
-        // makes interrupting work
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
-    } catch {
-      throw new ListenFailure("blocked");
+      const chosen = choosesMic() ? savedMic().replace("~", "") : "";
+      this.stream = await takeMic({ audio: chosen ? { ...audio, deviceId: chosen } : audio });
+    } catch (err) {
+      step = `mic-${(err as Error)?.name ?? "error"}`;
+      throw new ListenFailure(micProblem(err));
     }
     // closed while the phone was asking for the microphone
     if (this.closed || !this.ctx) {
@@ -578,6 +697,7 @@ export class CloudListener implements Listener {
     for (const k of keyterms ?? []) q.append("keyterm", k);
     const ws = new WebSocket(`wss://api.deepgram.com/v1/listen?${q}`, ["bearer", token]);
     this.ws = ws;
+    step = "connect";
 
     ws.onmessage = (msg) => {
       let data: DGResult;
@@ -587,6 +707,7 @@ export class CloudListener implements Listener {
         return;
       }
       if (data.type === "Results") {
+        answers++;
         const text = data.channel?.alternatives?.[0]?.transcript ?? "";
         if (data.is_final) {
           if (text) this.finals.push(text);
@@ -600,6 +721,20 @@ export class CloudListener implements Listener {
         this.flush();
       }
     };
+    await new Promise<void>((resolve, reject) => {
+      const fail = () => reject(new ListenFailure("unavailable"));
+      const timer = setTimeout(fail, 8000);
+      ws.onopen = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      ws.onclose = () => {
+        clearTimeout(timer);
+        fail();
+      };
+    });
+    // only once it is open: a refused connection fails above, and the page
+    // can turn to the device's own listening at once
     ws.onerror = () => {
       if (!this.closed) this.events.onError("lost");
     };
@@ -608,22 +743,40 @@ export class CloudListener implements Listener {
       this.release();
       if (!told) this.events.onClose();
     };
-
-    await new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new ListenFailure("unavailable")), 8000);
-      ws.onopen = () => {
-        clearTimeout(timer);
-        resolve();
-      };
-    });
     if (this.closed || !this.ctx || !this.stream) return;
 
     if (this.ctx.state !== "running") await this.ctx.resume().catch(() => {});
     this.source = this.ctx.createMediaStreamSource(this.stream);
     this.processor = this.ctx.createScriptProcessor(4096, 1, 1);
+    // A computer set to the wrong microphone opens it and hears nothing, which
+    // would otherwise look like patient listening.
+    let quiet = choosesMic() ? 0 : -1;
+    let tried = false;
+    let said = false;
     this.processor.onaudioprocess = (e) => {
       if (ws.readyState !== WebSocket.OPEN) return;
       const input = e.inputBuffer.getChannelData(0);
+      const now = loudest(input);
+      step = "open";
+      peak = Math.max(peak, now);
+      this.events.onLevel?.(now);
+      if (quiet >= 0) {
+        quiet += e.inputBuffer.duration;
+        if (now > QUIET_LEVEL) {
+          quiet = -1;
+          this.dropSpares();
+        } else if (this.trySpares(now)) {
+          quiet = -1;
+        } else if (!tried && quiet > TRY_OTHERS_AFTER) {
+          tried = true;
+          // one they picked is theirs to change
+          if (/^(~|$)/.test(savedMic())) void this.openSpares(audio);
+        } else if (!said && quiet > SAY_SILENT_AFTER) {
+          // the others stay open, ready for the first word
+          said = true;
+          this.events.onError("silent");
+        }
+      }
       const pcm = new Int16Array(input.length);
       for (let i = 0; i < input.length; i++) {
         const v = Math.max(-1, Math.min(1, input[i]));
@@ -637,6 +790,60 @@ export class CloudListener implements Listener {
     mute.gain.value = 0;
     this.processor.connect(mute);
     mute.connect(this.ctx.destination);
+    this.events.onMic?.();
+  }
+
+  /**
+   * Nothing heard yet: listen on the computer's other microphones too, and
+   * move to whichever one hears them. Only how loud each is gets looked at;
+   * nothing from a spare is sent anywhere.
+   */
+  private async openSpares(audio: MediaTrackConstraints) {
+    // by name: the default's name ends with the real one's
+    const using = this.stream?.getAudioTracks()[0]?.label ?? "";
+    for (const d of await listMics()) {
+      // a loopback would hear Barnabas himself
+      if (using.endsWith(d.label) || LOOPBACK.test(d.label)) continue;
+      const stream = await navigator.mediaDevices
+        .getUserMedia({ audio: { ...audio, deviceId: { exact: d.deviceId } } })
+        .catch(() => null);
+      if (!stream) continue;
+      if (this.closed || !this.ctx || !this.spares) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      const source = this.ctx.createMediaStreamSource(stream);
+      const meter = this.ctx.createAnalyser();
+      source.connect(meter);
+      this.spares.push({ id: d.deviceId, stream, source, meter });
+    }
+  }
+
+  /** Move to another microphone if it hears them and this one does not. */
+  private trySpares(now: number): boolean {
+    for (const s of this.spares ?? []) {
+      const samples = new Float32Array(s.meter.fftSize);
+      s.meter.getFloatTimeDomainData(samples);
+      const heard = loudest(samples);
+      if (heard < QUIET_LEVEL * 2 || heard < now * 4 || !this.processor) continue;
+      this.source?.disconnect();
+      this.stream?.getTracks().forEach((t) => t.stop());
+      this.stream = s.stream;
+      this.source = s.source;
+      this.source.connect(this.processor);
+      this.spares = (this.spares ?? []).filter((x) => x !== s);
+      this.dropSpares();
+      savedMic(`~${s.id}`);
+      this.events.onMic?.();
+      return true;
+    }
+    return false;
+  }
+
+  /** This microphone hears them: let the others go. */
+  private dropSpares() {
+    this.spares?.forEach((s) => s.stream.getTracks().forEach((t) => t.stop()));
+    this.spares = null;
   }
 
   finish() {
@@ -655,6 +862,7 @@ export class CloudListener implements Listener {
   }
 
   private release() {
+    this.dropSpares();
     this.processor?.disconnect();
     this.source?.disconnect();
     if (this.processor) this.processor.onaudioprocess = null;
@@ -741,6 +949,8 @@ export class DeviceListener implements Listener {
     rec.onerror = (e) => {
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         this.events.onError("blocked");
+      } else if (e.error === "audio-capture") {
+        this.events.onError("missing");
       } else if (e.error !== "no-speech" && e.error !== "aborted") {
         this.events.onError("unheard");
       }

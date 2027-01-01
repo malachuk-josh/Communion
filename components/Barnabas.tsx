@@ -15,6 +15,8 @@ import {
   ListenFailure,
   chime,
   deviceListeningAvailable,
+  listMics,
+  savedMic,
   deviceVoiceAvailable,
   releaseMic,
   unlockChimes,
@@ -90,6 +92,9 @@ const STARTERS: MessageKey[] = [
 
 const HEARING: Record<ListenError, MessageKey> = {
   blocked: "barnabas.voice.blocked",
+  missing: "barnabas.voice.missing",
+  busy: "barnabas.voice.busy",
+  silent: "barnabas.voice.silent",
   unheard: "barnabas.voice.unheard",
   lost: "barnabas.voice.lost",
   limit: "barnabas.voice.limit",
@@ -167,6 +172,10 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
   const [aloud, setAloud] = useState(false);
   const [interim, setInterim] = useState("");
   const [handsFree, setHandsFree] = useState(false);
+  // a computer's microphones, and the one in use ("" is the computer's own)
+  const [mics, setMics] = useState<MediaDeviceInfo[]>([]);
+  const [micId, setMicId] = useState("");
+  const levelRef = useRef<HTMLMeterElement | null>(null);
   const [voiceNote, setVoiceNote] = useState<MessageKey | null>(null);
   const busyRef = useRef(false);
   /** the reply now being written is one that is being read aloud */
@@ -605,6 +614,21 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
     void sayRef.current(text, { spoken: true });
   }, [busy]);
 
+  const showMics = async () => {
+    setMics(await listMics());
+    setMicId(savedMic().replace("~", ""));
+  };
+
+  const pickMic = (id: string) => {
+    savedMic(id);
+    setMicId(id);
+    setVoiceNote(null);
+    const live = !!listener.current;
+    stopListening();
+    releaseMic();
+    if (live) void startListening(handsFree && cloud);
+  };
+
   const startListening = async (continuous: boolean) => {
     setVoiceNote(null);
     hush();
@@ -618,6 +642,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
     const events: ListenerEvents = {
       onInterim: (words) => {
         setInterim(words);
+        if (words) setVoiceNote((n) => (n === HEARING.silent ? null : n));
         if (!live()) return;
         stayAwake();
         // speaking over him interrupts him (two words, so a cough does not)
@@ -639,6 +664,13 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
         sendSpoken(words);
       },
       onError: (reason) => setVoiceNote(HEARING[reason]),
+      onLevel: (level) => {
+        if (levelRef.current) levelRef.current.value = level;
+      },
+      onMic: () => {
+        setVoiceNote((n) => (n === HEARING.silent ? null : n));
+        void showMics();
+      },
       onClose: () => {
         if (listener.current !== mine) return;
         listener.current = null;
@@ -664,7 +696,8 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
       if (!stillMine) return;
       const reason = err instanceof ListenFailure ? err.reason : "unavailable";
       // the listening service is out of reach: this device's own, a tap a turn
-      if (cloud && reason !== "blocked" && deviceListeningAvailable()) {
+      const noMic = reason === "blocked" || reason === "missing" || reason === "busy";
+      if (cloud && !noMic && deviceListeningAvailable()) {
         fellBack = true;
         mine = new DeviceListener(lang, events);
         listener.current = mine;
@@ -1072,6 +1105,20 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
                     checked={handsFree}
                     onChange={(e) => setFree(e.target.checked)}
                   />
+                </label>
+              )}
+              {canTalk && cloud && mics.length > 1 && (
+                <label className="bn-mics">
+                  {t("barnabas.microphone")}
+                  <select value={mics.some((m) => m.deviceId === micId) ? micId : ""} onChange={(e) => pickMic(e.target.value)}>
+                    <option value="">{t("barnabas.micAuto")}</option>
+                    {mics.map((m) => (
+                      <option key={m.deviceId} value={m.deviceId}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                  {micOn && <meter ref={levelRef} max={0.2} aria-label={t("barnabas.micLevel")} />}
                 </label>
               )}
               </>

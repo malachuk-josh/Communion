@@ -19,6 +19,12 @@ export async function GET(req: Request) {
   if (!(await hasBarnabasVoice(userId))) return sorry("Not found", 404);
   const site = req.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return sorry("Not found", 404);
+  // how far listening got on a computer: a step, a rate, a loudness, a count
+  const report = new URL(req.url).searchParams.get("report");
+  if (report !== null) {
+    if (/^[\w.-]{1,60}$/.test(report)) console.log("barnabas: listening reached", report);
+    return new NextResponse(null, { status: 204 });
+  }
   const set = await resolvedBarnabas();
   if (!set.talk || !listening.configured()) return sorry("not-ready", 503);
   if (!(await takeListen(userId!))) return sorry("day-limit", 429);
