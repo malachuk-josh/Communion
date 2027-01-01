@@ -9,7 +9,7 @@ import { guestId } from "@/lib/client";
 import { DEFAULT_PAUSE_MS, clampPause } from "@/lib/barnabasChoices";
 
 /** Which set of thinking lines this is (lib/barnabasVoice FILLERS). */
-const FILLER_VERSION = 3;
+const FILLER_VERSION = 4;
 
 /* ======================= Speaking ======================= */
 
