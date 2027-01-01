@@ -102,7 +102,7 @@ const HEARING: Record<ListenError, MessageKey> = {
 };
 
 /** How many thinking sounds he has in each language (lib/barnabasVoice FILLERS). */
-const FILLER_COUNT = { en: 7, es: 7 };
+const FILLER_COUNT = { en: 5, es: 5 };
 /** Wait this long before a thinking sound; if his words come sooner, skip it. */
 const FILLER_DELAY_MS = 250;
 /** Hands-free: let the microphone go after this long with nothing said. */
