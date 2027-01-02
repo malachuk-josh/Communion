@@ -287,13 +287,21 @@ body {
     linear-gradient(165deg, #171a3c, #0a0b18 70%);
 }
 
-/* The Word with nothing behind it, for comparing: /?glass=plain, and
-   /?glass=full to go back. See app/layout.tsx. */
-html.reading[data-glass="plain"] .bg-scene {
+/* The Word has nothing behind it: the glass is for the app around the
+   scripture, and the page itself is left plain. In grey the strip under the
+   phone's clock stays black, as it is everywhere else. */
+html.reading .bg-scene,
+html.reading[data-theme="white"] .bg-scene {
   background: linear-gradient(var(--bg-0), var(--bg-0));
 }
 
-html.reading[data-glass="plain"][data-theme="light"] .bg-scene {
+html.reading[data-theme="grey"] .bg-scene {
+  background:
+    linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0) env(safe-area-inset-top, 0px)),
+    linear-gradient(var(--bg-0), var(--bg-0));
+}
+
+html.reading[data-theme="light"] .bg-scene {
   background:
     var(--paper-grain) 0 0 / 180px 180px,
     linear-gradient(175deg, var(--bg-1), var(--bg-0) 72%);
@@ -370,17 +378,8 @@ html.reading .app-scroll::-webkit-scrollbar {
   flex: 0 0 auto;
   z-index: 20;
   padding-top: env(safe-area-inset-top, 0px);
-  /* Opaque, and no blur at all — see the note over the bottom bar. In The Word
-     the scripture is full-bleed and runs edge to edge directly beneath this
-     bar, and at the old 0.55 the blurred lines came through as soft grey
-     smears beside each nav label, reading as a badly-aligned drop shadow.
-
-     0.97 was the first cure and not quite the whole one. Three percent sounds
-     like nothing, and is nothing for most pairs of colours — but this is
-     near-white type on near-black ground, which is the worst case there is:
-     the leak was faint and the letterforms were still perfectly legible
-     through the bar, and a header you can read a genealogy through is not a
-     header. Opaque means opaque. */
+  /* Clear, and safe to be: the page scrolls in .app-scroll below this bar,
+     never under it, so what shows through is the scene and not the text. */
   background: linear-gradient(180deg, var(--pane-lo), transparent);
   border-bottom: 1px solid var(--glass-border);
 }
@@ -717,10 +716,10 @@ html.reading .app-scroll::-webkit-scrollbar {
 }
 
 /* ---- floating bottom nav (mobile) ---- */
-/* PREVIEW: the bars are blurred glass again, to be tried on a real iPhone.
-   The note below is why they were made solid; the page has scrolled inside
-   .app-scroll since then, which may have removed the cause. If a bar drifts,
-   give it --bar and no backdrop-filter. */
+/* The bars are blurred glass again. The note below is why they were once made
+   solid; the page has scrolled inside .app-scroll since then, so the bar is no
+   longer over a scrolling document. If one ever drifts on an iPhone, give it
+   --bar and no backdrop-filter. */
 /*
  * The bar floats up the page, part three — and this time nothing is left to
  * move it.
