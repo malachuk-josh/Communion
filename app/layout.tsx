@@ -81,7 +81,9 @@ export default function RootLayout({
               // The default is White for somebody new; a reader who was here
               // before it, and never chose, keeps the Grey they were shown
               // and is offered White once (components/ThemePrompt)
-              'var t,w=null;try{t=localStorage.getItem("communion.theme");w=localStorage.getItem("communion.welcomed")}catch(e){t=null}try{if(t!=="dark"&&t!=="light"&&t!=="white"&&t!=="grey"){t=w==="1"?"grey":"white";try{localStorage.setItem("communion.theme",t);if(t==="white")localStorage.setItem("communion.themeAsked","1")}catch(e){}}if(t!=="dark")document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="light"?"#f3e8cf":t==="white"?"#ffffff":t==="grey"?"#000000":"#0b0d1a")}catch(e){}',
+              'var t,w=null;try{t=localStorage.getItem("communion.theme");w=localStorage.getItem("communion.welcomed")}catch(e){t=null}try{if(t!=="dark"&&t!=="light"&&t!=="white"&&t!=="grey"){t=w==="1"?"grey":"white";try{localStorage.setItem("communion.theme",t);if(t==="white")localStorage.setItem("communion.themeAsked","1")}catch(e){}}if(t!=="dark")document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="light"?"#f3e8cf":t==="white"?"#ffffff":t==="grey"?"#000000":"#0b0d1a")}catch(e){}' +
+              // preview only: /?glass=plain keeps The Word's page plain
+              'try{var g=new URLSearchParams(location.search).get("glass");if(g)localStorage.setItem("communion.glass",g);if(localStorage.getItem("communion.glass")==="plain")document.documentElement.dataset.glass="plain"}catch(e){}',
           }}
         />
         <LanguageProvider>

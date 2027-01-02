@@ -16,7 +16,22 @@
      note above .bottom-nav — so it has to sit close to the ambient scene
      behind it rather than borrow from it. */
   --bar: rgb(19, 22, 45);
-  --radius: 20px;
+  --radius: 26px;
+  /*
+   * The glass. A pane is clear, lit along its top edge and thick at its rim,
+   * and bends the pools of colour the scene is painted with — see .bg-scene.
+   * What lies over text (the bars, the sheets, the dialogs) has --pane-thick
+   * under it as well, so that it can still be read.
+   */
+  --pane: linear-gradient(145deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.1));
+  --pane-edge: rgba(255, 255, 255, 0.2);
+  --pane-hi: rgba(255, 255, 255, 0.5);
+  --pane-lo: rgba(255, 255, 255, 0.14);
+  --pane-thick: rgba(20, 22, 50, 0.72);
+  --pane-sheet: rgba(24, 26, 58, 0.74);
+  --pane-drop: 0 18px 40px rgba(3, 4, 18, 0.42);
+  --pane-drop-small: 0 6px 16px -6px rgba(0, 0, 0, 0.28);
+  --pane-colour: saturate(1.45);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   /* Published by ViewportInsets (lib/viewport.tsx) once it has measured the
@@ -81,6 +96,15 @@ html {
   --violet: #5d4fc0;
   --wj: #9c2b1c;
   --bar: rgb(243, 232, 207);
+  --pane: linear-gradient(145deg, rgba(255, 252, 243, 0.6), rgba(255, 248, 230, 0.14) 46%, rgba(255, 250, 236, 0.34));
+  --pane-edge: rgba(255, 255, 255, 0.6);
+  --pane-hi: rgba(255, 255, 255, 0.95);
+  --pane-lo: rgba(255, 250, 236, 0.5);
+  --pane-thick: rgba(252, 245, 228, 0.66);
+  --pane-sheet: rgba(252, 245, 228, 0.8);
+  --pane-drop: 0 14px 34px rgba(92, 58, 16, 0.22);
+  --pane-drop-small: 0 6px 16px -6px rgba(92, 58, 16, 0.3);
+  --pane-colour: saturate(1.15);
   --paper-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxODAnIGhlaWdodD0nMTgwJz48ZmlsdGVyIGlkPSdkJyB4PScwJyB5PScwJyB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9J3NSR0InPjxmZVR1cmJ1bGVuY2UgdHlwZT0nZnJhY3RhbE5vaXNlJyBiYXNlRnJlcXVlbmN5PScuOScgbnVtT2N0YXZlcz0nMycgc2VlZD0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAuMjkgIDAgMCAwIDAgLjE5ICAwIDAgMCAwIC4wOCAgMC44MDAgMCAwIDAgLTAuNDQ4Jy8+PC9maWx0ZXI+PGZpbHRlciBpZD0nbCcgeD0nMCcgeT0nMCcgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSdzUkdCJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjknIG51bU9jdGF2ZXM9JzMnIHNlZWQ9JzknIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9JzAgMCAwIDAgMSAgMCAwIDAgMCAuOTggIDAgMCAwIDAgLjkyICAtMC43MjAgMCAwIDAgMC4zMDInLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjZCknLz48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbCknLz48L3N2Zz4=");
 }
 
@@ -88,49 +112,16 @@ html {
   color-scheme: light;
 }
 
-/* the page: edges darkened by handling, the tooth, the mottling of age, a
-   little more light where the eye rests, and the parchment under all of it */
+/* the page: the tooth, and pools of amber on the parchment for the glass to
+   bend */
 :root:is([data-theme="light"], [data-theme="white"]) .bg-scene {
   background:
-    radial-gradient(135% 100% at 50% 40%, transparent 58%, rgba(120, 80, 32, 0.1) 82%, rgba(96, 62, 22, 0.2) 100%),
     var(--paper-grain) 0 0 / 180px 180px,
-    url("./textures/parchment-mottle.png") 0 0 / 640px 640px,
-    radial-gradient(95% 65% at 50% 36%, rgba(255, 251, 240, 0.5), transparent 72%),
-    linear-gradient(175deg, var(--bg-1), var(--bg-0) 72%);
-}
-
-/*
- * And the page has to be allowed to show. The scene sits at z-index -1, and
- * <body> is filled with --bg-0; because <html> carries a colour of its own,
- * the body's fill is not handed up to the canvas but drawn in the body's own
- * box — above everything at z-index -1. So whatever was painted on the scene
- * was never seen, in any theme: this one's parchment arrived as a flat colour
- * until the body stood aside. Only here, for now — the other two themes look
- * the way their readers know them, and showing their scenes would change that.
- */
-:root:is([data-theme="light"], [data-theme="white"]) body {
-  background: transparent;
-}
-
-/*
- * The header and the bottom bar are opaque on purpose (see .nav), so the page
- * cannot show through them — they get the same tooth laid over their own
- * colour instead, a little fainter, as a strip of the same sheet. Drawn
- * underneath their contents rather than as part of their background, so
- * nothing here touches the backgrounds those rules were careful about. The
- * chapter arrows beside the bar are painted like it, and take its grain too.
- */
-:root:is([data-theme="light"], [data-theme="white"]) .nav::before,
-:root:is([data-theme="light"], [data-theme="white"]) .bottom-nav::before,
-:root:is([data-theme="light"], [data-theme="white"]) .chap-arrow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--paper-grain) 0 0 / 180px 180px;
-  opacity: 0.8;
-  pointer-events: none;
-  z-index: -1;
+    radial-gradient(17rem 15rem at 88% 9%, rgba(226, 150, 52, 0.5), transparent 70%),
+    radial-gradient(16rem 17rem at 4% 36%, rgba(206, 120, 70, 0.34), transparent 70%),
+    radial-gradient(18rem 17rem at 98% 62%, rgba(178, 132, 58, 0.44), transparent 70%),
+    radial-gradient(18rem 14rem at 12% 97%, rgba(222, 140, 60, 0.46), transparent 70%),
+    linear-gradient(175deg, #f6ead0, #ecdcba 72%);
 }
 
 /* installed app, light theme: the transparent status bar shows white text,
@@ -141,29 +132,9 @@ html {
       180deg,
       rgba(43, 33, 18, 0.88) 0,
       rgba(43, 33, 18, 0.88) env(safe-area-inset-top, 0px),
-      rgba(247, 240, 224, 0.7) env(safe-area-inset-top, 0px)
+      transparent env(safe-area-inset-top, 0px)
     );
   }
-}
-
-/* a fresher leaf laid on the old one: the same tooth through it, softened by
-   the blur, and its own edges a shade darker than its middle */
-:root:is([data-theme="light"], [data-theme="white"]) .glass {
-  box-shadow:
-    0 12px 30px rgba(92, 64, 26, 0.14),
-    inset 0 0 22px rgba(150, 108, 48, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-
-/* A leaf held up off the page. Dialogs, the navigator and the sheets that
-   rise from the bottom were the same see-through glass as a card, and seen
-   through the scrim behind them that came out a muddy beige — on the very
-   surfaces where commentary and the devotional are read. Nearly opaque, and
-   the lightest parchment in the app. */
-:root:is([data-theme="light"], [data-theme="white"]) .glass.modal,
-:root:is([data-theme="light"], [data-theme="white"]) .glass.side-panel,
-:root:is([data-theme="light"], [data-theme="white"]) .glass.lex-sheet {
-  background: rgba(249, 242, 224, 0.9);
 }
 
 :root:is([data-theme="light"], [data-theme="white"]) input,
@@ -211,11 +182,12 @@ html {
 
 :root[data-theme="grey"] .bg-scene {
   background:
-    linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0) 170px),
-    radial-gradient(52rem 36rem at 82% -8%, rgba(255, 255, 255, 0.06), transparent 62%),
-    radial-gradient(44rem 30rem at -12% 32%, rgba(255, 255, 255, 0.045), transparent 60%),
-    radial-gradient(40rem 34rem at 55% 118%, rgba(255, 255, 255, 0.05), transparent 65%),
-    linear-gradient(160deg, var(--bg-1), var(--bg-0) 55%);
+    linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0) env(safe-area-inset-top, 0px)),
+    radial-gradient(17rem 15rem at 88% 9%, rgba(255, 255, 255, 0.27), transparent 70%),
+    radial-gradient(16rem 17rem at 4% 36%, rgba(255, 255, 255, 0.16), transparent 70%),
+    radial-gradient(18rem 17rem at 98% 62%, rgba(255, 255, 255, 0.2), transparent 70%),
+    radial-gradient(18rem 14rem at 12% 97%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(165deg, #1b1c1f, #08090a 75%);
 }
 
 /* Photographs are the only thing left in the app that arrives with a colour
@@ -233,6 +205,9 @@ html {
 
 :root[data-theme="grey"] {
   --bar: rgb(16, 17, 19);
+  --pane-thick: rgba(26, 27, 31, 0.72);
+  --pane-sheet: rgba(34, 35, 39, 0.76);
+  --pane-drop: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 /*
@@ -259,8 +234,10 @@ body {
 
 body {
   font-family: var(--sans);
-  background: var(--bg-0);
-  color: var(--ink);
+  /* clear: the scene is at z-index -1, and a fill here would hide it. Said
+     outright, because Next's own not-found page paints the body white. */
+  background: transparent !important;
+  color: var(--ink) !important;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   /* header, then the scroller taking the rest */
@@ -303,10 +280,23 @@ body {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(52rem 36rem at 82% -8%, rgba(139, 127, 240, 0.28), transparent 62%),
-    radial-gradient(44rem 30rem at -12% 32%, rgba(229, 180, 91, 0.16), transparent 60%),
-    radial-gradient(40rem 34rem at 55% 118%, rgba(64, 120, 200, 0.2), transparent 65%),
-    linear-gradient(160deg, var(--bg-1), var(--bg-0) 55%);
+    radial-gradient(18rem 15rem at 92% 17%, rgba(139, 112, 255, 0.42), transparent 70%),
+    radial-gradient(16rem 17rem at 4% 36%, rgba(229, 160, 70, 0.34), transparent 70%),
+    radial-gradient(18rem 17rem at 98% 62%, rgba(52, 120, 226, 0.5), transparent 70%),
+    radial-gradient(18rem 14rem at 12% 97%, rgba(150, 80, 220, 0.48), transparent 70%),
+    linear-gradient(165deg, #171a3c, #0a0b18 70%);
+}
+
+/* The Word with nothing behind it, for comparing: /?glass=plain, and
+   /?glass=full to go back. See app/layout.tsx. */
+html.reading[data-glass="plain"] .bg-scene {
+  background: linear-gradient(var(--bg-0), var(--bg-0));
+}
+
+html.reading[data-glass="plain"][data-theme="light"] .bg-scene {
+  background:
+    var(--paper-grain) 0 0 / 180px 180px,
+    linear-gradient(175deg, var(--bg-1), var(--bg-0) 72%);
 }
 
 a {
@@ -391,7 +381,7 @@ html.reading .app-scroll::-webkit-scrollbar {
      the leak was faint and the letterforms were still perfectly legible
      through the bar, and a header you can read a genealogy through is not a
      header. Opaque means opaque. */
-  background: var(--bar);
+  background: linear-gradient(180deg, var(--pane-lo), transparent);
   border-bottom: 1px solid var(--glass-border);
 }
 
@@ -495,6 +485,8 @@ html.reading .app-scroll::-webkit-scrollbar {
 /* the Discover switch is a page-level control, not a nav trinket */
 .discover-tabs {
   margin: -4px 0 10px;
+  background: var(--pane);
+  border-color: var(--pane-edge);
 }
 
 .discover-tabs button {
@@ -508,6 +500,12 @@ html.reading .app-scroll::-webkit-scrollbar {
   white-space: nowrap;
   font-size: 0.95rem;
   padding: 10px 14px;
+}
+
+/* the segment that is on is a pane of its own, laid in the other */
+.discover-tabs button.active {
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--pane-lo), inset 0 1px 1px -0.5px var(--pane-hi);
 }
 
 /*
@@ -542,8 +540,8 @@ html.reading .app-scroll::-webkit-scrollbar {
   font-family: var(--serif);
   font-size: 0.95rem;
   color: var(--gold);
-  background: var(--gold-soft);
-  border: 1px solid var(--glass-border);
+  background: var(--pane);
+  border: 1px solid var(--pane-edge);
   border-radius: 999px;
   padding: 4px 14px;
   white-space: nowrap;
@@ -634,9 +632,9 @@ html.reading .app-scroll::-webkit-scrollbar {
 }
 
 .theme-toggle {
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--pane-edge);
   border-radius: 999px;
-  background: var(--glass);
+  background: var(--pane);
   color: var(--ink-dim);
   font: inherit;
   font-size: 1.09rem;
@@ -719,6 +717,10 @@ html.reading .app-scroll::-webkit-scrollbar {
 }
 
 /* ---- floating bottom nav (mobile) ---- */
+/* PREVIEW: the bars are blurred glass again, to be tried on a real iPhone.
+   The note below is why they were made solid; the page has scrolled inside
+   .app-scroll since then, which may have removed the cause. If a bar drifts,
+   give it --bar and no backdrop-filter. */
 /*
  * The bar floats up the page, part three — and this time nothing is left to
  * move it.
@@ -814,14 +816,10 @@ html.reading .app-scroll::-webkit-scrollbar {
    apart from the page. */
 nav.bottom-nav.glass {
   background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.07),
-      rgba(255, 255, 255, 0.02)
-    ),
-    var(--bar);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+    var(--pane),
+    var(--pane-thick);
+  backdrop-filter: blur(14px) var(--pane-colour);
+  -webkit-backdrop-filter: blur(14px) var(--pane-colour);
 }
 
 /* The copyright line a borrowed translation is shown under. Quiet, but never
@@ -847,7 +845,7 @@ nav.bottom-nav.glass {
   gap: 3px;
   min-width: 56px;
   padding: 7px 9px;
-  border-radius: 16px;
+  border-radius: 999px;
   font-size: 0.64rem;
   line-height: 1;
   white-space: nowrap;
@@ -863,6 +861,7 @@ nav.bottom-nav.glass {
 .bottom-nav a.active {
   background: var(--gold-soft);
   color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--pane-lo), inset 0 1px 1px -0.5px var(--pane-hi);
 }
 
 @media (min-width: 640px) {
@@ -1524,14 +1523,48 @@ html.welcoming {
 
 /* ---- glass primitives ---- */
 .glass {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
+  background: var(--pane);
+  border: 1px solid var(--pane-edge);
   border-radius: var(--radius);
-  backdrop-filter: blur(24px) saturate(1.4);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(26px) var(--pane-colour);
+  -webkit-backdrop-filter: blur(26px) var(--pane-colour);
   box-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    var(--pane-drop),
+    inset 0 1.5px 1px -0.5px var(--pane-hi),
+    inset 1px 0 1px -0.5px var(--pane-lo),
+    inset -1px 0 1px -0.5px var(--pane-lo),
+    inset 0 -1.5px 1px -0.5px var(--pane-lo),
+    inset 0 0 20px -4px var(--pane-lo);
+}
+
+/* a pane laid over the page: thick enough to read on */
+.glass.modal,
+.glass.side-panel,
+.glass.lex-sheet {
+  background: var(--pane), var(--pane-sheet);
+}
+
+/* a strip that scrolls sideways cuts off what hangs over its edge, so the
+   shadow of a pane in one stays within it */
+.topic-grid,
+.shelf-row {
+  --pane-drop: 0 3px 6px -3px rgba(0, 0, 0, 0.3);
+  --pane-drop-small: 0 3px 6px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* The small panes. Not blurred: what is behind them is the scene or a card,
+   which has nothing sharp in it to soften, and a phone pays for every blur. */
+.btn,
+.chip,
+.type-card,
+.theme-toggle,
+.nav-passage,
+.discover-tabs {
+  box-shadow:
+    var(--pane-drop-small),
+    inset 0 1.5px 1px -0.5px var(--pane-hi),
+    inset 0 -1.5px 1px -0.5px var(--pane-lo),
+    inset 0 0 12px -4px var(--pane-lo);
 }
 
 .card {
@@ -1561,8 +1594,8 @@ h1.page-title {
   justify-content: center;
   gap: 8px;
   border-radius: 12px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-strong);
+  border: 1px solid var(--pane-edge);
+  background: var(--pane);
   color: var(--ink);
   font: inherit;
   font-size: 0.92rem;
@@ -1590,6 +1623,10 @@ h1.page-title {
   border-color: rgba(229, 180, 91, 0.6);
   color: #221604;
   font-weight: 600;
+  box-shadow:
+    0 8px 20px -6px rgba(200, 140, 40, 0.5),
+    inset 0 1.5px 1px -0.5px rgba(255, 250, 225, 0.95),
+    inset 0 -2px 3px -1px rgba(120, 70, 0, 0.35);
 }
 
 .btn-primary:hover {
@@ -2128,8 +2165,10 @@ mark {
   position: sticky;
   top: -1px;
   z-index: 2;
-  /* opaque, not translucent: the book rows slide underneath it */
-  background: var(--bg-0);
+  /* thick, and blurred: the book rows slide underneath it */
+  background: var(--pane), var(--pane-sheet);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .bn-book {
@@ -2458,14 +2497,10 @@ mark {
 .chap-arrow.glass,
 .panel-tab.glass {
   background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.07),
-      rgba(255, 255, 255, 0.02)
-    ),
-    var(--bar);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+    var(--pane),
+    var(--pane-thick);
+  backdrop-filter: blur(14px) var(--pane-colour);
+  -webkit-backdrop-filter: blur(14px) var(--pane-colour);
 }
 
 .chap-arrow-l {
@@ -3597,8 +3632,8 @@ mark {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
+  background: var(--pane);
+  border: 1px solid var(--pane-edge);
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 0.84rem;
@@ -4926,6 +4961,7 @@ button.compare-pick:last-child {
 }
 
 .lex-count-btn {
+  background: var(--pane);
   cursor: pointer;
   font: inherit;
   font-size: 0.78rem;
@@ -5192,9 +5228,9 @@ button.compare-pick:last-child {
 .type-card {
   text-align: left;
   padding: 14px;
-  border-radius: 14px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
+  border-radius: 22px;
+  border: 1px solid var(--pane-edge);
+  background: var(--pane);
   color: var(--ink);
   font: inherit;
   cursor: pointer;
@@ -5273,6 +5309,10 @@ button.compare-pick:last-child {
   font: inherit;
   font-size: 0.94rem;
   font-weight: 700;
+  box-shadow:
+    0 8px 20px -6px rgba(200, 140, 40, 0.5),
+    inset 0 1.5px 1px -0.5px rgba(255, 250, 225, 0.95),
+    inset 0 -2px 3px -1px rgba(120, 70, 0, 0.35);
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -10242,18 +10282,26 @@ input.one-slider {
   --violet: #55565c;
   --wj: #b3261e;
   --bar: rgb(255, 255, 255);
+  --pane: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.1) 46%, rgba(255, 255, 255, 0.3));
+  --pane-edge: rgba(22, 23, 28, 0.15);
+  --pane-hi: #fff;
+  --pane-lo: rgba(255, 255, 255, 0.8);
+  --pane-thick: rgba(255, 255, 255, 0.6);
+  --pane-sheet: rgba(255, 255, 255, 0.78);
+  --pane-drop: 0 14px 34px rgba(22, 23, 28, 0.18), 0 1px 3px rgba(22, 23, 28, 0.12);
+  --pane-drop-small: 0 6px 16px -6px rgba(22, 23, 28, 0.28);
+  --pane-colour: saturate(1.2);
   --paper-grain: none;
   color-scheme: light;
 }
 
 :root[data-theme="white"] .bg-scene {
-  background: #fff;
-}
-
-:root[data-theme="white"] .nav::before,
-:root[data-theme="white"] .bottom-nav::before,
-:root[data-theme="white"] .chap-arrow::before {
-  display: none;
+  background:
+    radial-gradient(17rem 15rem at 88% 9%, rgba(120, 126, 142, 0.5), transparent 70%),
+    radial-gradient(16rem 17rem at 4% 36%, rgba(130, 134, 148, 0.4), transparent 70%),
+    radial-gradient(18rem 17rem at 98% 62%, rgba(120, 126, 142, 0.46), transparent 70%),
+    radial-gradient(18rem 14rem at 12% 97%, rgba(120, 126, 142, 0.46), transparent 70%),
+    #fbfbfc;
 }
 
 @media (display-mode: standalone) {
@@ -10262,20 +10310,9 @@ input.one-slider {
       180deg,
       rgba(22, 23, 28, 0.9) 0,
       rgba(22, 23, 28, 0.9) env(safe-area-inset-top, 0px),
-      #fff env(safe-area-inset-top, 0px)
+      transparent env(safe-area-inset-top, 0px)
     );
   }
-}
-
-:root[data-theme="white"] .glass {
-  box-shadow: 0 1px 3px rgba(22, 23, 28, 0.06);
-}
-
-:root[data-theme="white"] .glass.modal,
-:root[data-theme="white"] .glass.side-panel,
-:root[data-theme="white"] .glass.lex-sheet {
-  background: #fff;
-  box-shadow: 0 10px 40px rgba(22, 23, 28, 0.18);
 }
 
 :root[data-theme="white"] input,
