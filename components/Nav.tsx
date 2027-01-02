@@ -104,6 +104,20 @@ export default function Nav() {
     jumpToTop();
   }, [pathname]);
 
+  // How tall the header is, for what has to start underneath it (Maps, on a
+  // wide screen). Measured, because it folds differently by width and by who
+  // is signed in.
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const seen = new ResizeObserver(() =>
+      document.documentElement.style.setProperty("--nav-h", `${nav.getBoundingClientRect().height}px`)
+    );
+    seen.observe(nav);
+    return () => seen.disconnect();
+  }, []);
+
   /**
    * Warm the tabs either side of this one.
    *
@@ -401,7 +415,7 @@ export default function Nav() {
 
   return (
     <>
-      <nav className="nav">
+      <nav className="nav" ref={navRef}>
         <div className="nav-inner">
           <Link href="/" className="brand" onClick={wordClick}>
             Communion
