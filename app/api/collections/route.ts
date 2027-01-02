@@ -11,8 +11,8 @@ export async function POST(req: Request) {
   if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const body = (await req.json().catch(() => null)) as { name?: string } | null;
-  const name = body?.name?.trim().slice(0, 80);
+  const body = (await req.json().catch(() => null)) as { name?: unknown } | null;
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 80) : "";
   if (!name) {
     return NextResponse.json({ error: "Name required" }, { status: 400 });
   }

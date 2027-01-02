@@ -91,7 +91,13 @@ const SHELL_ROUTES = [
   // the atlas: its lists and maps are data under /maps/ (DATA_PATHS above),
   // and this is the page that draws them
   "/maps",
-  "/menu/settings",
+  // at its own address: the old one only sends people here, and an answer
+  // that came by way of another address cannot open a page
+  "/settings",
+  "/menu/about",
+  "/menu/journal/barnabas",
+  "/finding-life",
+  "/finding-life/es",
   // one page for every Bookshelf book and every part of one, so a book saved
   // for offline reading opens with no signal (see components/BookView)
   "/bookshelf",
@@ -102,13 +108,45 @@ const BUILD_MARK = "/__shell-build";
 /** …and where the data cache records which dataset version it holds. */
 const DATA_MARK = "/__data-stamp";
 
+/**
+ * The scripts and styles a page is made of.
+ *
+ * A page kept without them opens with no signal to "Something went wrong":
+ * they used to be kept only once the page had been opened, so the Bookshelf,
+ * saved on the day the app was installed, still could not be read on a plane.
+ * They are named in the page itself, and a name carries its content's hash,
+ * so one already held is never fetched again.
+ */
+async function cacheParts(cache, page) {
+  const names = new Set(
+    page.match(/static\/(?:chunks|css)\/[^"'\\\s?<>]+\.(?:js|css)(?:\?dpl=[\w-]+)?/g) || []
+  );
+  await Promise.all(
+    [...names].map(async (name) => {
+      const url = `/_next/${name}`;
+      try {
+        if (await cache.match(url, { ignoreSearch: true })) return;
+        const res = await fetch(url);
+        if (res.ok) await cache.put(url, res);
+      } catch {
+        // kept the first time the page is opened instead
+      }
+    })
+  );
+}
+
 /** Store what we can; a route that won't load must not sink the others. */
 async function cacheEach(cache, urls) {
   await Promise.all(
     urls.map(async (url) => {
       try {
         const res = await fetch(url, { cache: "reload" });
-        if (res.ok) await cache.put(url, res);
+        if (!res.ok || res.redirected) return;
+        const page = (res.headers.get("content-type") || "").includes("text/html")
+          ? await res.clone().text()
+          : "";
+        await cache.put(url, res);
+        if (page) await cacheParts(cache, page);
       } catch {
         // this one fills in the first time it is visited instead
       }
@@ -409,6 +447,11 @@ async function networkFirst(request, cacheName) {
   } catch (err) {
     const hit = await cache.match(request);
     if (hit) return hit;
+    // a script's name is its content: whichever deploy it was stored under
+    if (new URL(request.url).pathname.startsWith("/_next/static/")) {
+      const same = await cache.match(request, { ignoreSearch: true });
+      if (same) return same;
+    }
     // A page reached with a query it was never stored under — a Bookshelf
     // book's part, /bookshelf?b=…&p=… — is the same page as the one that was.
     if (request.mode === "navigate") {

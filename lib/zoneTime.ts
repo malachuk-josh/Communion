@@ -41,3 +41,14 @@ export function dayIn(timeZone: string | undefined): string {
     return new Date().toISOString().slice(0, 10);
   }
 }
+
+/** Whether this names a time zone, as a browser would give it. */
+export function isZone(value: unknown): value is string {
+  if (typeof value !== "string" || !value || value.length > 64) return false;
+  try {
+    new Intl.DateTimeFormat("en-CA", { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}

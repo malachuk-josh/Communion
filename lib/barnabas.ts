@@ -301,6 +301,10 @@ export interface Conversation {
   messages: unknown[];
   /** what the reader sees */
   shown: ShownTurn[];
+  /** the day he was last told it is, on the reader's calendar */
+  day?: string;
+  /** his last reply was cut short, and he has not been told */
+  cut?: true;
 }
 
 export async function readConversation(userId: string): Promise<Conversation | null> {

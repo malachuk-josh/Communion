@@ -19,6 +19,7 @@ import { seedDefaultCollections } from "@/lib/defaultCollections";
 import { isPlanId } from "@/lib/planReminders";
 import { readingLabel } from "@/lib/plans";
 import { listWall } from "@/lib/wall";
+import { dayIn } from "@/lib/zoneTime";
 
 /** The same ceilings the Journal's own routes hold to. */
 const MAX_BOOKMARKS = 200;
@@ -387,21 +388,19 @@ function habit(days: Record<string, string>, kind: "r", today: string): Habit {
 }
 
 /** The plans they are walking and where they stand, and how often they have read. */
-export async function readingOf(userId: string, lang: ScriptureLang): Promise<ReadingView> {
+export async function readingOf(
+  userId: string,
+  lang: ScriptureLang,
+  /** the day it is where they are, when their device has said */
+  day?: string
+): Promise<ReadingView> {
   const kv = db();
   const [rawPlans, rawDays, profile] = await Promise.all([
     kv.hgetall(keys.userPlans(userId)),
     kv.hgetall(keys.userDays(userId)),
     kv.hgetall(keys.user(userId)),
   ]);
-  let today = dayOf(new Date());
-  try {
-    today = new Intl.DateTimeFormat("en-CA", {
-      timeZone: profile?.planReminderTz || "UTC",
-    }).format(new Date());
-  } catch {
-    // a zone this runtime does not know: the server's day stands
-  }
+  const today = day ?? dayIn(profile?.planReminderTz);
   const plans: ReadingView["plans"] = [];
   for (const [id, count] of Object.entries(rawPlans ?? {})) {
     if (!isPlanId(id)) continue;

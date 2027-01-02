@@ -108,6 +108,8 @@ export interface ShownTurn {
   text: string;
   /** devotionals this reply saved or changed */
   links?: { id: string; title: string }[];
+  /** it ended before he had finished: he went quiet, or ran out of time */
+  cut?: "stopped" | "slow";
 }
 
 /** What a share link shows: the piece as it was when it was last shared. */

@@ -88,7 +88,7 @@ export async function POST(req: Request) {
       updates.planReminderHour = String(hour);
     }
   }
-  if (body.planReminderTz !== undefined) {
+  if (typeof body.planReminderTz === "string") {
     updates.planReminderTz = body.planReminderTz.slice(0, 64);
   }
   if (Object.keys(updates).length > 0) {

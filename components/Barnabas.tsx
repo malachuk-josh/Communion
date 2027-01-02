@@ -123,7 +123,24 @@ const REASONS: Record<string, MessageKey> = {
   "not-ready": "barnabas.notReady",
   declined: "barnabas.declined",
   "too-long": "barnabas.full",
+  stopped: "barnabas.stopped",
+  slow: "barnabas.slow",
 };
+
+/** What is said under a reply that ended before he had finished. */
+const CUT: Record<NonNullable<ShownTurn["cut"]>, MessageKey> = {
+  stopped: "barnabas.cutStopped",
+  slow: "barnabas.cutSlow",
+};
+
+/** The time zone this device is in, so that his today is theirs. */
+function zone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 /**
  * Barnabas: a conversation that builds devotionals, and the devotionals it
@@ -151,6 +168,9 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
     writeLocal(FOLDED, on ? "1" : "0");
   };
   const [status, setStatus] = useState<BarnabasStatus | null>(null);
+  /** the server could not be asked, and how many times it has been */
+  const [unreached, setUnreached] = useState(false);
+  const [asks, setAsks] = useState(0);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [devotionals, setDevotionals] = useState<DevotionalCard[] | null>(null);
   const [sermons, setSermons] = useState<SermonCard[] | null>(null);
@@ -238,11 +258,26 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
         setTalk(s.talk ?? "");
         if (s.on || s.library) loadDevotionals();
       })
-      .catch(() => live && setStatus({ on: false }));
+      .catch(() => {
+        if (!live) return;
+        // not being able to ask is not being told no
+        setUnreached(true);
+      });
     return () => {
       live = false;
     };
-  }, [loadDevotionals]);
+  }, [loadDevotionals, asks]);
+
+  // out of reach when the page opened: ask again when the signal is back
+  useEffect(() => {
+    if (!unreached) return;
+    const again = () => {
+      setUnreached(false);
+      setAsks((n) => n + 1);
+    };
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, [unreached]);
 
   // keep the newest words in view while he is speaking
   useEffect(() => {
@@ -459,6 +494,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
           text: said,
           lang,
           fresh,
+          tz: zone(),
           // only the first thing said after opening him from a devotional
           devotional: about && !aboutSent.current ? about : undefined,
           ...(spoken ? { spoken: true } : {}),
@@ -516,6 +552,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
             navigate?: string;
             changed?: string;
             end?: boolean;
+            cut?: ShownTurn["cut"];
             talk?: string;
             left?: number;
             error?: string;
@@ -567,7 +604,10 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
             }));
           } else if (msg.end) {
             ended = true;
-            update({ doing: undefined, state: undefined });
+            const cut = msg.cut;
+            update({ doing: undefined, state: undefined, ...(cut ? { cut } : {}) });
+            // they may be listening rather than looking
+            if (cut && spoken) setVoiceNote(CUT[cut]);
             if (msg.talk) setTalk(msg.talk);
             if (typeof msg.left === "number") {
               const left = msg.left;
@@ -773,7 +813,16 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
     return (
       <div>
         {back}
-        <p className="cal-hint">{t("common.loading")}</p>
+        {unreached ? (
+          <>
+            <h1 className="page-title">{t("barnabas.name")}</h1>
+            <div className="glass card jr-empty">
+              <p>{t("barnabas.unreached")}</p>
+            </div>
+          </>
+        ) : (
+          <p className="cal-hint">{t("common.loading")}</p>
+        )}
       </div>
     );
   }
@@ -969,6 +1018,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
                     {turn.state === "failed" && (
                       <p className="cal-hint">{t(turn.note ?? "barnabas.failed")}</p>
                     )}
+                    {turn.cut && !turn.state && <p className="cal-hint">{t(CUT[turn.cut])}</p>}
                     {status.voice &&
                       talk &&
                       turn.text &&

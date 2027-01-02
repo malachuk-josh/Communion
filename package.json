@@ -28,5 +28,10 @@
     "@types/react-dom": "^19",
     "@types/web-push": "^3.6.4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    }
   }
 }

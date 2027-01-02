@@ -19,7 +19,7 @@ export async function POST(
   const { id } = await params;
   const kv = db();
   const collections = (await kv.hgetall(keys.userCollections(userId))) ?? {};
-  if (!(id in collections)) {
+  if (!Object.hasOwn(collections, id)) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
   const coll = JSON.parse(collections[id]) as { name: string; share?: string };
@@ -113,7 +113,7 @@ export async function DELETE(
   const { id } = await params;
   const kv = db();
   const collections = (await kv.hgetall(keys.userCollections(userId))) ?? {};
-  if (!(id in collections)) {
+  if (!Object.hasOwn(collections, id)) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
   const coll = JSON.parse(collections[id]) as { name: string; share?: string };

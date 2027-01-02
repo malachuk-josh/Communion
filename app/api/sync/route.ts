@@ -106,7 +106,7 @@ export async function POST(req: Request) {
    * inside the reminder sweep — one bad profile taking down everybody's
    * reminders for that run.
    */
-  const claimedTz = body.tz?.slice(0, 64);
+  const claimedTz = typeof body.tz === "string" ? body.tz.slice(0, 64) : undefined;
   if (claimedTz) {
     try {
       new Intl.DateTimeFormat("en-CA", { timeZone: claimedTz });

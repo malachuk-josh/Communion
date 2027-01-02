@@ -12,14 +12,14 @@ export async function PATCH(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const { id } = await params;
-  const body = (await req.json().catch(() => null)) as { name?: string } | null;
-  const name = body?.name?.trim().slice(0, 80);
+  const body = (await req.json().catch(() => null)) as { name?: unknown } | null;
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 80) : "";
   if (!name) {
     return NextResponse.json({ error: "Name required" }, { status: 400 });
   }
   const kv = db();
   const existing = (await kv.hgetall(keys.userCollections(userId))) ?? {};
-  if (!(id in existing)) {
+  if (!Object.hasOwn(existing, id)) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
   const entry = JSON.parse(existing[id]) as { name: string; share?: string };
@@ -40,7 +40,7 @@ export async function DELETE(
   const { id } = await params;
   const kv = db();
   const existing = (await kv.hgetall(keys.userCollections(userId))) ?? {};
-  if (!(id in existing)) {
+  if (!Object.hasOwn(existing, id)) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
   /*

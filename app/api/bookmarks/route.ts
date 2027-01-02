@@ -125,7 +125,7 @@ export async function PATCH(req: Request) {
   }
   const entry = parseEntry(existing[body.key]);
   if (body.label !== undefined) {
-    const label = body.label.trim().slice(0, 120);
+    const label = String(body.label).trim().slice(0, 120);
     if (label) entry.l = label;
     else delete entry.l;
   }

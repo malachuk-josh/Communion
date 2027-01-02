@@ -51,6 +51,8 @@ import {
 export interface ToolContext {
   userId: string;
   lang: ScriptureLang;
+  /** the day it is where they are */
+  today?: string;
 }
 
 export interface ToolResult {
@@ -75,7 +77,7 @@ export const PAGES: Record<string, string> = {
   barnabas: "/menu/journal/barnabas",
   maps: "/maps",
   bookshelf: "/bookshelf",
-  settings: "/menu/settings",
+  settings: "/settings",
 };
 
 const ok = (
@@ -1059,7 +1061,7 @@ export async function runTool(
     }
 
     if (name === "my_reading") {
-      const r = await readingOf(ctx.userId, ctx.lang);
+      const r = await readingOf(ctx.userId, ctx.lang, ctx.today);
       return ok({
         ...r,
         ...(r.plans.length ? {} : { plans_note: "They are not on a reading plan." }),
