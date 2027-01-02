@@ -23,8 +23,10 @@ const heading = Spinnaker({
   preload: false,
   variable: "--fl-heading",
 });
+// Every weight, in the one file they all share. Asked for 400 and 600 by name,
+// Google now and then answers with an address the build cannot read, and the
+// whole deployment fails.
 const body = EB_Garamond({
-  weight: ["400", "600"],
   subsets: ["latin"],
   display: "swap",
   preload: false,

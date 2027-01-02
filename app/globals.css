@@ -11393,6 +11393,10 @@ body:has(.bn-dock) .back-pill {
   color: var(--fl-pale);
 }
 
+/* the heaviest the tract is set in */
+.fl strong {
+  font-weight: 600;
+}
 /* the home screen's gold button, in the app's lettering rather than the tract's */
 .fl .share-pill {
   margin-top: 8px;
