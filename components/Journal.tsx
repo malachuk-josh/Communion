@@ -1064,7 +1064,7 @@ export default function Journal() {
 
       {/* everything under the tab row, which is what moves when a swipe
           changes the tab (components/Nav) */}
-      <div className="tab-pane">
+      <div className={`tab-pane${tab === "notes" ? " jr-notes" : ""}`}>
       {tab === "notes" &&
         (noteBooks.length === 0 ? (
           <Empty message={t("journal.noNotes")} href="/" cta={t("journal.openWord")} />

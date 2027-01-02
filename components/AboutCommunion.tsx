@@ -13,15 +13,21 @@ export default function AboutCommunion() {
       <BackToMenu />
       <h1 className="page-title">{t("settings.about")}</h1>
       <div className="glass card about-card">
-        <blockquote className="founding-verse">
-          {t("verse.founding")}
-          <cite>{t("verse.foundingRef")}</cite>
-        </blockquote>
-        <p>{t("about.p1")}</p>
-        <p>{t("about.p2")}</p>
-
-        <PromoVideo />
-        <SharePill row />
+        {/* the words, then the film; side by side on a desktop */}
+        <div className="about-intro">
+          <div className="about-words">
+            <blockquote className="founding-verse">
+              {t("verse.founding")}
+              <cite>{t("verse.foundingRef")}</cite>
+            </blockquote>
+            <p>{t("about.p1")}</p>
+            <p>{t("about.p2")}</p>
+          </div>
+          <div className="about-film">
+            <PromoVideo />
+            <SharePill row />
+          </div>
+        </div>
 
         <AboutTour />
 

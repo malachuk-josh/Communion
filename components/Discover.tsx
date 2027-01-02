@@ -169,14 +169,21 @@ export default function Discover() {
         )
       ) : (
         <>
-          <VerseOfDay />
-          {/* to Finding Life: the gospel in one page, to read and to send */}
-          <div className="share-pill-row">
-            <Link href="/finding-life" className="share-pill">
-              <Icon name="cross" /> {t("menu.gospel")}
-            </Link>
+          {/* one under the other on a phone, side by side on a desktop */}
+          <div className="home-top">
+            <div className="home-day">
+              <VerseOfDay />
+              {/* to Finding Life: the gospel in one page, to read and to send */}
+              <div className="share-pill-row">
+                <Link href="/finding-life" className="share-pill">
+                  <Icon name="cross" /> {t("menu.gospel")}
+                </Link>
+              </div>
+            </div>
+            <div className="home-topics">
+              <TopicsSection />
+            </div>
           </div>
-          <TopicsSection />
           {/* the books, above the plans: reading materials sit together, and
               the covers are seen before the long list of plans */}
           <Bookshelf />

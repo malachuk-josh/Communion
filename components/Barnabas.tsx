@@ -811,7 +811,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
 
   if (!status) {
     return (
-      <div>
+      <div className="bn">
         {back}
         {unreached ? (
           <>
@@ -828,7 +828,7 @@ export default function Barnabas({ away = false }: { away?: boolean }) {
   }
   if (!status.on && !status.library) {
     return (
-      <div>
+      <div className="bn">
         {back}
         <h1 className="page-title">{t("barnabas.name")}</h1>
         <div className="glass card jr-empty">

@@ -3029,7 +3029,8 @@ export default function Reader({
             key={`${bookNr}-${ch}`}
             className={`scripture${study ? " study" : ""}`}
             style={{
-              fontSize: `${pt}pt`,
+              // larger on a monitor, in step with its wider column
+              fontSize: `calc(${pt}pt * var(--read-k, 1))`,
               WebkitTextStrokeWidth: strokeOf(weight),
               fontFamily: faceStack(face),
             }}

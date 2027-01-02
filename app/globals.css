@@ -7329,7 +7329,7 @@ button.compare-pick:last-child {
   font-family: var(--bk-text), var(--serif);
   /* the reader's own text size from The Word, a touch larger because
      Goudy's letters sit small on their body */
-  font-size: calc(var(--bk-size, 14pt) * 1.08);
+  font-size: calc(var(--bk-size, 14pt) * 1.08 * var(--read-k, 1));
   line-height: 1.6;
   color: var(--ink);
   text-align: justify;
@@ -11682,5 +11682,282 @@ body:has(.bn-dock) .back-pill {
   .fl section,
   .fl-hero {
     padding: 60px 64px;
+  }
+}
+
+/* ==========================================================================
+ * The desktop.
+ *
+ * Every page was a phone's column in the middle of the screen. Here the pages
+ * take the header's width, and what was a stack of cards is set side by side.
+ * Nothing in this section reaches a phone or an upright tablet.
+ *
+ * What is read keeps its measure. The Word, a book, a devotional and a
+ * conversation with Barnabas stay in a column a line can be followed across;
+ * on a monitor the column and the type grow together (--read-k), so a line
+ * holds about as many words as it always did.
+ * ========================================================================== */
+@media (min-width: 1000px) {
+  :root {
+    --page-w: 1280px;
+    --read-w: 880px;
+    --read-k: 1;
+  }
+
+  .page,
+  .nav-inner {
+    max-width: var(--page-w);
+  }
+
+  html.reading .page,
+  .page:has(.bn, .bn-day, .bn-outline) {
+    max-width: var(--read-w);
+  }
+
+  .bk-part {
+    max-width: calc(42rem * var(--read-k));
+  }
+
+  /* a switch between tabs is a control, not a banner */
+  .discover-tabs {
+    max-width: 560px;
+  }
+
+  /* ---- Home ---- */
+  .home-top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .home-day {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-day .votd {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px;
+  }
+
+  .home-day .votd-text {
+    font-size: 1.55rem;
+  }
+
+  .home-topics .section-head {
+    margin-top: 0;
+  }
+
+  /* the strips that were pushed sideways are laid out whole */
+  .topic-grid,
+  .shelf-row {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-auto-columns: auto;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .shelf-row {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  }
+
+  .plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* ---- lists of cards: two abreast ---- */
+  .menu-tiles,
+  .atlas-list,
+  .wall-list,
+  .pr-list,
+  .jr-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .menu-tiles,
+  .atlas-list {
+    align-items: stretch;
+  }
+
+  /* the rule that spaces stacked cards would push every card but the first
+     down a step */
+  .menu-tiles .card + .card,
+  .plan-grid .card + .card,
+  .wall-list .card + .card,
+  .pr-list .card + .card {
+    margin-top: 0;
+  }
+
+  /* a collection is put in order by dragging up and down, which needs the one
+     column; so does a list with a single thing in it */
+  .jr-list:has(.jr-grip),
+  .jr-list:has(> :only-child),
+  .wall-list:has(> :only-child),
+  .pr-list:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* notes are filed by book, mostly one or two to each, so it is the books
+     that go two abreast */
+  .jr-notes:has(> .jr-group ~ .jr-group) {
+    columns: 2;
+    column-gap: 24px;
+  }
+
+  /* inside the group, so both columns start level */
+  .jr-notes .jr-group {
+    margin-top: 0;
+    padding-top: 22px;
+  }
+
+  .jr-notes .jr-list {
+    display: block;
+  }
+
+  .jr-notes .jr-row {
+    break-inside: avoid;
+  }
+
+  .jr-notes .jr-row + .jr-row {
+    margin-top: 10px;
+  }
+
+  .jr-notes .jr-group-head {
+    break-after: avoid;
+  }
+
+  /* the verses hung below the prayers */
+  .pr-list + .wall-list,
+  .prayer-section + .wall-list {
+    margin-top: 28px;
+  }
+
+  /* the ribbon runs the width of the page; what hangs from it stays in reach */
+  .tl-era,
+  .tl-reading {
+    max-width: 880px;
+  }
+
+  /* ---- Settings ---- */
+  .settings-page {
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+
+  .settings-page.set-screen {
+    max-width: var(--read-w);
+  }
+
+  /* ---- a book's own page ---- */
+  .bk-home {
+    grid-template-columns: 320px minmax(0, 46rem);
+    gap: 40px;
+  }
+
+  /* not the same list in the side panel, which is as narrow as a phone */
+  .bk-toc ul:not(.side-panel *) {
+    columns: 2;
+    column-gap: 40px;
+  }
+
+  .bk-toc li {
+    break-inside: avoid;
+  }
+
+  /* ---- About ---- */
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 56px;
+    align-items: center;
+    padding: 16px 40px 8px 24px;
+  }
+
+  .about-words {
+    max-width: 46rem;
+    font-size: 1.12rem;
+  }
+
+  .about-card > p {
+    max-width: 52rem;
+  }
+
+  .about-card .about-list {
+    columns: 2;
+    column-gap: 48px;
+  }
+
+  .about-list li {
+    break-inside: avoid;
+  }
+
+  .tour-page {
+    max-width: none;
+  }
+
+  /* ---- Finding Life ---- */
+  .fl {
+    max-width: 960px;
+  }
+
+  .fl section,
+  .fl-hero {
+    padding-inline: 120px;
+  }
+
+  /* ---- what a shared link opens ---- */
+  .get-page {
+    max-width: 640px;
+  }
+}
+
+/* A large monitor: the page grows again, and the type that is read with it. */
+@media (min-width: 1800px) {
+  :root {
+    --page-w: 1560px;
+    --read-w: 1040px;
+    --read-k: 1.18;
+  }
+
+  .home-day .votd-text {
+    font-size: 1.8rem;
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .shelf-row {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .atlas-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The map's controls: a panel in the middle, not a band across the screen, and
+   down where the phone's tab bar would have been. */
+@media (min-width: 640px) {
+  .one-map:not(.over) .one-dock {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .one-dock {
+    width: min(100% - 16px, 1040px);
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 }
